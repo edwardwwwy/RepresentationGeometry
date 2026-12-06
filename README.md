@@ -60,11 +60,13 @@ This supports conditional reuse of an activation edit, not the existence of a un
 
 ## Does a similar gap appear in vision?
 
-The notebooks return to two earlier image experiments. In **ResNet-18**, a clean image gives a reference for repairing its corrupted representation. On the same 1,000 CIFAR-10 test images with colour removed and blur added, one four-dimensional subspace restored **12.0%** of the displacement energy and another **15.6%**. Restoring the smaller component reduced classification cross-entropy more (**0.393 vs 0.228**). For each corruption on its own, the energy and loss rankings agreed. [ResNet experiment and data](archive/vision/representation_adaptation.ipynb)
+In **ResNet-18**, a clean image gives a reference for repairing its corrupted representation. On the same 1,000 CIFAR-10 test images with colour removed and blur added, one four-dimensional subspace restored **12.0%** of the displacement energy and another **15.6%**. Restoring the smaller component reduced classification cross-entropy more (**0.393 vs 0.228**). For each corruption on its own, the energy and loss rankings agreed. [ResNet experiment and data](archive/vision/representation_adaptation.ipynb)
 
 Those repairs had different lengths. In **DeiT-Tiny**, a second comparison held each image’s total patch-update length fixed. Removing directions to which the breed classifier was sensitive reduced the mean squared change in its centred logits to **0.00362**, compared with **0.02738** after removing equally many random directions. A separate test of trained models showed why stable scores and good predictions deserve separate checks: the unrestricted update improved both segmentation and true-breed cross-entropy over training the segmentation head alone. [DeiT experiment and data](archive/vision/pet_interference.ipynb)
 
-Sections 7 and 8 of the [English research notebook](language_reuse_en.ipynb) recompute both comparisons from the archived arrays on CPU. The three models use different interventions and readouts. Whether a single geometry could account for all three remains open.
+**Can another readout distinguish repairs that give identical class probabilities?** A third experiment kept each image’s four predicted correction coefficients fixed and varied how they were written into ResNet’s pooled representation. The writes differed only in the null space of the centred classification head. On 1,000 held-out grayscale and blurred images, one such write reduced a frozen readout’s mean squared error for the original image’s red–blue balance from **0.014895 to 0.013829**. All ten class probabilities agreed across writes. With blur alone, hidden reconstruction improved again, but the colour readout showed no clear gain. [Null-space experiment and data](archive/vision/reuse_check.ipynb)
+
+Sections 7–9 show the actual image transformations and a pet segmentation example, then recompute the three comparisons from archived arrays on CPU. [English research notebook](language_reuse_en.ipynb)
 
 ## Further questions
 

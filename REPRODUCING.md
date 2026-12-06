@@ -12,6 +12,8 @@ git describe --tags --exact-match HEAD
 
 Access to the private repository is required for the GitHub download. The checkout selects the exact presentation used for review.
 
+The three later visual comparisons are on `main`. To reproduce them, select `main` in a clone and run the notebooks below. The CIFAR-10 and Oxford-IIIT Pet examples are included as PNGs. The numerical comparisons use the [archived per-image arrays](archive/vision/study/) and [shared NumPy code](vision_readout.py).
+
 ## Read and execute offline
 
 Using Python 3.13, install `requirements.txt` and open any of the three notebooks in JupyterLab. The default cells read the committed JSON and NPZ files. They require no model download or GPU. For a noninteractive run from the repository root:
@@ -23,6 +25,8 @@ python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel
 ```
 
 Nbconvert writes executed copies under `replay/`. Rebuild the README figure with `python figures/plot_language_reuse.py`.
+
+To regenerate the two example PNGs on `main` from the source images and archived masks, use the [original vision environment](archive/vision/requirements.txt) and run `python figures/vision_examples.py --data-root <torchvision-data-directory>` from the repository root. Add `--download` to populate a fresh data directory. [Sample selection and plotting code](figures/vision_examples.py)
 
 ## Replay from pretrained weights
 

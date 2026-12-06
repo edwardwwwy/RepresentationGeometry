@@ -73,3 +73,39 @@ def deit_task_scores():
         ce = _image_cross_entropy(run["old_logits"], run["test_breeds"]).mean(axis=(0, 2))
         return {arm: (iou[families.index(arm)], ce[families.index(arm)])
                 for arm in ("head", "free", "safe")}
+
+
+def null_space_reuse():
+    """Rebuild the three score-preserving writes and evaluate both frozen readouts."""
+    with np.load(STUDY / "upstream_objective.npz", allow_pickle=False) as head:
+        weights, bias = head["W"], head["b"]
+    with np.load(STUDY / "reuse_readout.npz", allow_pickle=False) as probe:
+        slope, intercept = probe["slope"], probe["intercept"].item()
+
+    rows = []
+    max_score_gap = max_prob_gap = 0.0
+    with np.load(STUDY / "score_lift.npz", allow_pickle=False) as run:
+        clean, chroma = run["clean"], run["chroma"]
+        left, right = run["left"], run["right"]
+        input_mean, mean_shift = run["mean_x"], run["mean_d"]
+        # The archive stores a right factor only for the three rank-four methods.
+        methods = run["methods"].tolist()[2:]
+        assert methods == ["visible", "target_lift", "forecast_lift"]
+        for i, condition in enumerate(run["conditions"].tolist()):
+            damaged = run[condition].astype(np.float64)
+            z = (damaged - input_mean[i]) @ left[i]  # four coefficients per image
+            hidden = damaged + mean_shift[i] + z @ right[i]
+            logits = hidden @ weights.T + bias
+            centred = logits - logits.mean(axis=-1, keepdims=True)
+            prob = np.exp(centred - np.logaddexp.reduce(centred, axis=-1, keepdims=True))
+            max_score_gap = max(max_score_gap, np.abs(centred - centred[:1]).max())
+            max_prob_gap = max(max_prob_gap, np.abs(prob - prob[:1]).max())
+            predictions = hidden @ slope + intercept
+            image_hidden_mse = ((hidden - clean) ** 2).mean(axis=-1)
+            np.testing.assert_allclose(predictions, run["color"][i, 2:], rtol=0, atol=1e-10)
+            np.testing.assert_allclose(image_hidden_mse, run["hidden"][i, 2:], rtol=0, atol=1e-10)
+            colour_mse = ((predictions - chroma) ** 2).mean(axis=1)
+            hidden_mse = image_hidden_mse.mean(axis=1)
+            for method, h_error, c_error in zip(methods, hidden_mse, colour_mse, strict=True):
+                rows.append((condition, method, h_error, c_error))
+    return rows, max_score_gap, max_prob_gap
