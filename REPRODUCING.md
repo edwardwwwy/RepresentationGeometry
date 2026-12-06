@@ -57,6 +57,20 @@ python verify_language_replay.py
 
 `rows.json` 的顺序对应 `scores.npz` 的提示轴；`opposite` 指向同一事实下相反问句的行。读取 `arms` 可以找到各项干预在记录中的位置。`margin` 始终用较大者的人名 logit 减较小者的人名 logit，Notebook 再按提问方向统一正负。第三轮拟合提示只记录自然前向，其他干预在拟合行用 NaN 或 −1 占位。模型直接改问、借真实状态替换、配平逐题步长以及只从拟合集取得的固定写入，在代码中有独立读数。四个错号向量的事后反向检查也保留在归档内。
 
+## V2.0 发布验收
+
+在独立克隆的两个新内核中分别运行了整本 Notebook。在上述参考设备上，归档路径约 3 秒，使用本地官方权重重放同样的三轮约 107 秒（均不含安装和下载）。两条路径都重现了提交中的 9 张表和 3 幅内嵌图；三份 JSON 共 **1,344 条提示记录**，三份 NPZ 共 **57 个数组**，均与归档逐项一致。首页图从归档重画后的 SHA-256 为 `344384858fb8dcc0713171f5f36d412edc1c6b38f4e568da9e79ad5219060f49`。这里的提示记录数包括拟合题与不同条件下的重复目标题。
+
+[GitHub Release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0.0) 附带 `RepresentationGeo-language-V2.0.bundle` 与 `SHA256SUMS.txt`。下载并对照 SHA-256 后，可在不访问 GitHub 的情况下恢复发布历史：
+
+```sh
+git clone --branch language-geometry-v2.0.0 RepresentationGeo-language-V2.0.bundle RepresentationGeo-language-V2-offline
+cd RepresentationGeo-language-V2-offline
+git describe --tags --exact-match HEAD
+```
+
+这个克隆包含当时跟踪的展示代码、逐题数据、研究分支和历史标签。无需权重即可使用归档路径；要从模型重放，仍需准备已校验的 Qwen 官方权重。
+
 ## 恢复 V1.0 阶段
 
 当前项目按两个展示阶段阅读。**V1.0 阶段**是视觉模型与受限适配的前期探索；**V2.0 阶段**是本次正式发布的语言模型研究。Git 中也留有视觉阶段内部使用过的版本号。
