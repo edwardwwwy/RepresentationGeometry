@@ -1,54 +1,73 @@
 # Representation Geometry and Reuse in a Language Model
 
-**Undergraduate research project · Qwen2.5-1.5B**
+*Undergraduate research project · Qwen2.5-1.5B*
 
-**[Read the Research Notebook](language_reuse_en.ipynb)**
+Language models represent text as vectors in a high-dimensional space. This project asks whether a change in meaning corresponds to a recurring geometric direction, and whether such a direction can be reused in a different context.
 
-## Overview
+**[Read the research notebook](language_reuse_en.ipynb)**
 
-Language models represent text as high-dimensional vectors. This project explores the relationship between the geometry of these representations and the behaviour of the model: whether directions in hidden space capture shared information, whether they can be reused across contexts, and whether geometric similarity reflects functional similarity.
+## From language to geometry
 
-## Research questions
+Consider two types of comparison:
 
-- Do related changes in a question produce consistent directions in hidden space?
-- Can a direction estimated from one set of questions influence predictions on new questions?
-- Does geometric alignment predict how strongly a direction affects model behaviour?
+| Fact | Question | Correct answer |
+| --- | --- | --- |
+| Alice is taller than Emma. | Who is taller? | Alice |
+| Alice is taller than Emma. | Who is shorter? | Emma |
+| Diana is older than Marie. | Who is older? | Diana |
+| Diana is older than Marie. | Who is younger? | Marie |
 
-## Experimental approach
+Height and age describe different properties, but switching from *taller* to *shorter* and from *older* to *younger* has something in common: both changes reverse which person should be selected without changing the stated fact.
 
-Consider the statement **Alice is taller than Emma.** Changing *Who is taller?* to *Who is shorter?* reverses the correct answer without altering the stated fact. The resulting change in hidden states provides a simple way to study representation geometry and reuse.
+For a language model, changing the question also changes its hidden-state vectors. Subtracting the states for the two questions gives a displacement in hidden space. Averaging these displacements across different names and fact formulations produces an estimated direction.
 
-| Stage | Method |
-| --- | --- |
-| Observe | Extract paired hidden states from the frozen Qwen2.5-1.5B model. |
-| Measure | Estimate shared directions and compare them with cosine similarity. |
-| Intervene | Add or subtract a direction in hidden space, keeping text and weights fixed. |
-| Test reuse | Apply the directions to unseen names, rephrased questions and age comparisons. |
+The **height-derived direction** is estimated from height questions; the **age-derived direction** is estimated in the same way from age questions.
 
-Interventions are performed after Transformer block 14 and evaluated using changes in the relative scores of candidate answers. Matched-length and reversed-sign controls help separate directional effects from general perturbations.
+## Testing whether a direction can be reused
 
-## Key findings
+If the height direction captures something shared with other comparisons, could it also influence the answer to an age question?
 
-**1. Geometry and function can disagree.** Age-derived directions are more closely aligned with natural changes on age questions, yet height-derived directions produce a larger mean shift in answer scores at matched intervention lengths. One sign-flipped control exceeds both.
+For example, keep the prompt asking *Who is older?* unchanged, but modify its intermediate representation in the direction associated with switching from *taller* to *shorter*. Then let the rest of the model make its prediction. Does Marie become more likely relative to Diana?
 
-![Geometric alignment versus answer-score changes on held-out age questions](figures/language_reuse.png)
+The experiments begin by intervening at the final token. The weak effect of this intervention motivates further investigation of the receiving context and of earlier token positions. The subsequent experiments modify four consecutive positions, from the comparative word to the answer colon, after Transformer block 14. The model's weights remain frozen throughout, and test names are held out from direction estimation.
 
-*Left: cosine alignment at four token positions. Right: change in candidate-answer log odds under equal-length interventions, averaged over 96 age questions. The paired test question supplies the displacement lengths for this comparison.*
+## Does geometric similarity predict functional effect?
 
-[Figure code](figures/plot_language_reuse.py) · [Prompt-level data](study/language_suffix)
+On age questions, compare the height-derived and age-derived directions using two measurements:
 
-**2. Representation reuse depends on context.** With worked examples, fixed height-derived vectors influence age-question predictions more strongly in the intended direction than in reverse (+2.464 vs +0.379 in mean log-odds change). Without examples, the corresponding difference on height questions nearly disappears.
+- **Geometric alignment:** How closely does each direction resemble the actual hidden-state displacement produced by naturally switching the age question? Cosine similarity measures this alignment.
+- **Functional effect:** If the model is moved along each direction by the same distance at each token position, how much does its answer preference change?
 
-**Takeaway:** Euclidean cosine alone does not determine the functional effect of an activation direction. Reuse is possible in the studied settings, but it depends on context and intervention position.
+The second measurement is the increase in log odds of the name answering the opposite question, relative to the other name. A positive value means that the opposite answer gains support; it does not necessarily become the most likely prediction.
 
-## Scope and further research
+![Geometric alignment and functional effect of height- and age-derived directions](figures/language_reuse.png)
 
-The evidence covers one frozen model, one intermediate layer and controlled English comparisons. It does not establish a unique semantic axis, broad transfer learning or the full mechanism of natural reasoning.
+**Left:** The age direction is closer to the natural age-question displacement at all four positions. At the comparative word, its mean cosine similarity is 0.904, compared with 0.485 for the height direction.
 
-A natural next question is whether geometry informed by downstream computation can better describe functional relationships between hidden representations. [Park, Choe & Veitch (ICML 2024)](https://proceedings.mlr.press/v235/park24c.html) offers a theoretical starting point for future replication and investigation.
+**Right:** Yet on the same 96 age questions, equal-length intervention along the height directions produces a larger mean change in answer preference (+2.60 versus +2.22).
+
+The crosses represent four length-matched controls formed by reversing part of the fitting data's displacement signs. One reaches +2.90, exceeding both estimated directions. This prevents a stronger claim that the height direction uniquely encodes a shared comparison operation.
+
+**The central observation is that greater geometric similarity does not necessarily imply a greater functional effect.** The model's subsequent computations matter.
+
+The equal-length comparison uses the natural displacement lengths measured from paired test questions. It isolates the choice of direction at those lengths, rather than demonstrating transfer without access to the paired question.
+
+## Reuse depends on context
+
+A separate experiment uses the original fitted height vectors without access to the opposite test states. On age questions with worked examples, the mean gain is +2.464 in the intended direction versus +0.379 for the reverse direction. Removing the worked examples from height questions makes the forward and reverse effects nearly indistinguishable (+0.277 versus +0.254).
+
+This supports conditional reuse of an activation edit, not the existence of a universal semantic axis.
+
+## Further questions
+
+Cosine similarity describes a geometric relationship between vectors, but does not account for how the model uses them. Could a geometry informed by the model's downstream response better describe functional similarity?
+
+[Park, Choe & Veitch (ICML 2024), *The Linear Representation Hypothesis and the Geometry of Large Language Models*](https://proceedings.mlr.press/v235/park24c.html) offers a theoretical starting point for further investigation.
+
+The current evidence is limited to one frozen model, one layer and controlled English comparison tasks. It does not establish broad task transfer or reproduce that paper's proposed metric.
 
 ## Research materials
 
-[Research Notebook](language_reuse_en.ipynb) — Research questions, experimental methods, findings and discussion.
+[Research notebook](language_reuse_en.ipynb) — Full investigation, figures and results.
 
-Source code, experimental data and [reproduction instructions](REPRODUCING.md) are available in this repository. The notebook includes the executed results and figures for direct reading.
+[Experimental data](study/language_suffix/) · [Figure code](figures/plot_language_reuse.py) · [Reproduction instructions](REPRODUCING.md)
