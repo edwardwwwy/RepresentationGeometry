@@ -1,34 +1,41 @@
-# 语言模型中的表征几何与迁移复用
+# Representation geometry and reuse in a language model
 
-**V2.0 正式展示 · 从空间与几何角度探索表征学习**
+**V2.0 · An undergraduate research project on Qwen2.5-1.5B**
 
-**[阅读主 Notebook：从“谁更高”开始](language_reuse.ipynb)** · [运行与复现](REPRODUCING.md) · [V1.0 阶段的视觉探索](archive/vision/README.md)
+[Read the English research notebook](language_reuse_en.ipynb) · [中文主 Notebook](language_reuse.ipynb) · [中文研究记录](language_research_log_zh.ipynb)
 
-“Alice 比 Emma 高。”把“谁更高”改成“谁更矮”，答案应该从 Alice 变成 Emma。Qwen2.5-1.5B 在两种问法下却读到同一个答案冒号。我想知道，这个位置的 1,536 维向量怎样记录刚才的问题，以及从一批句子估计的变化方向，能否在另一批句子里被模型使用。
+*Alice is taller than Emma. Who is taller?* Change the question to *Who is shorter?* and the correct answer changes, although the final token, the colon in `Answer:`, stays the same. I started by asking where this change of question goes in hidden space. I then asked a harder question: **if I measure a direction on one set of names and write it into another sentence, will the model actually use it?**
 
-### 跟着三个问题读
+### The experiment
 
-1. **能看出问法变了吗？** 在第 14 个 Transformer 块，我把同一事实的两种问法配对，估计从“问矮”到“问高”的方向。换成新姓名，隐藏状态依然沿相似方向移动。48 条身高事实中，直接改问使 44 条的候选分数差朝预期方向移动，只有 6 条换了全词表首选。
-2. **方向写回去，模型就会用吗？** 在另一批身高题上，先给四个已解示例，同一事实的正反两问都严格答对的次数从 6/48 增至 42/48。这时从其他姓名估计的方向比等长错号对照更能影响读数，但只写入冒号，90 道原本严格答对的题里只有 3 道在两个人名之间改判。
-3. **能把身高题的方向借给年龄题吗？** 我把写入范围从冒号扩展到问题末尾的四个位置，将从身高题得到的四个向量及其步长一起固定。在带示例的新年龄题上，正向写入把相反答案相对另一人名的对数优势提高 **2.464**，同题反向写入提高 **0.379**。这些固定的写入也用于同一批身高题：带示例时正反向分别为 **2.682 / 0.799**，去掉示例后为 **0.277 / 0.254**。
+I froze the 28-block base model. At the output of block 14, each token has a 1,536-dimensional residual vector. For each measured position I averaged the paired difference between high-end and low-end questions on eight fitting name pairs. I then added or subtracted that direction on held-out names and let the remaining blocks compute the next token. I measured both **cosine alignment** with natural changes and **change in the log odds of the two candidate names**. Reversing the sign on the same prompt helps distinguish directional use from a perturbation that simply weakens an initially confident answer.
 
-![年龄题中，年龄方向在四个位置都更贴近真实位移，但身高方向对两个候选人名的相对分数影响更大。](figures/language_reuse.png)
+### What changed my interpretation
 
-上图单独检验**方向**。在 48 条年龄事实的 96 个正反问句中，我借用相反问句的状态，让不同方法在每道题的每个位置写入相同长度。年龄方向与实际位移在四处都更接近，却比身高方向产生更小的平均分数变化（**2.220 对 2.599**）。四个错号对照中有一个达到 **2.895**；事后检查同题正反写入的半差，它也几乎追平身高方向（**1.089 对 1.104**）。几何相似度、写入效果及答案是否改判，需要分别检验。[绘图代码](figures/plot_language_reuse.py) · [逐题数据](study/language_suffix/)
+- **A readable direction can have little influence at a given position.** On 48 held-out height facts, rewriting the question moved the name scores in the expected direction on 44 facts, yet changed the vocabulary-wide top token on only six. In a fresh four-example context, the colon direction beat the mean of four length-matched controls on 11 of 12 name pairs. Writing it flipped the strict two-name choice on only 3 of the 90 initially correct prompts.
+- **Reuse depends on where and in what context the update arrives.** I fixed four position-specific height vectors, including their magnitudes, using the fitting prompts alone. On age questions with worked examples, writing them in the intended orientation moved the opposite-answer log odds by **+2.464**, compared with **+0.379** in reverse. On the *same height questions* with and without examples, the forward/reverse values were **+2.682 / +0.799** and **+0.277 / +0.254**, respectively.
+- **Fitting the observed geometry and influencing the output gave different rankings.** On age questions, the age-derived directions aligned more closely with the natural changes at all four positions. When writes had the same length at each position of each prompt, the height-derived directions moved the name scores further, **+2.599 vs +2.220**. One sign-flipped control reached **+2.895**. Its sign-sensitive effect in a post-hoc forward/reverse check was close to that of the height directions (**1.089 vs 1.104**, half-differences). The results support conditional reuse; several orientations can influence this readout.
 
-### 怎样理解这里的“复用”
+![On held-out age questions, the age directions align better with all four natural shifts, while the height directions produce a larger mean change in name scores. One sign-flipped control is stronger than either.](figures/language_reuse.png)
 
-我把其他句子中估出的激活变化写进一个**权重始终冻结**的模型，再观察后续计算输出的两个候选人名分数。研究对象是隐藏表征在推理过程中的复用。传统迁移学习通常考察预训练知识如何帮助学习目标任务，本项目没有估计目标任务微调的收益。实验覆盖一个基座模型、一个中间层和受控的英语比较问句。身高到年龄只检验了一种新关系，结论的范围也限于这些条件。
+*Left:* mean cosines over 48 age facts. *Right:* mean log-odds changes over 96 questions. For this particular comparison, the opposite question supplies each position’s true displacement length. The fixed-vector experiment in the second bullet can be run without seeing that opposite question. [Plot source](figures/plot_language_reuse.py) · [Prompt-level data](study/language_suffix/)
 
-### 运行与版本
+Here **reuse** means transporting an activation change at inference time. All weights stayed fixed, and the experiments estimate no gain from fine-tuning on a target task. The cross-relation evidence covers height and age in one model, at one layer, on counterbalanced English prompts. Demonstrations also change sequence length, format and baseline competence. The remaining question is whether a measure that accounts for the downstream computation would explain functional differences better than Euclidean cosine. Park, Choe and Veitch give a theoretical entry point for a later replication. [ICML 2024 paper](https://proceedings.mlr.press/v235/park24c.html)
 
-网页中的 Notebook 已保留全部输出。从仓库根目录执行以下命令，即可在本地从归档数据重算所有表和图；默认模式无需下载权重。
+### Reading and reproduction
+
+| Material | What to look for |
+| --- | --- |
+| [English research notebook](language_reuse_en.ipynb) | Review the question, definitions, interventions and counterexample with executable figures and results. |
+| [中文主 Notebook](language_reuse.ipynb) | Follow the first-person investigation, including the unexpected name-position bias and the decisions it motivated. |
+| [中文研究记录 Notebook](language_research_log_zh.ipynb) | Reconstruct the prompts, token alignment, residual writes and checks from the implementation and Git evidence. |
+| [Reproduction and recovery](REPRODUCING.md) | Run the saved analyses offline, replay the frozen model, compare every archived array or recover a fixed checkpoint. |
+
+The notebooks open with saved outputs. To recompute the displays from the included records, run from the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m jupyter lab language_reuse.ipynb
+python -m jupyter lab language_reuse_en.ipynb
 ```
 
-从冻结权重重新执行相同三轮、核对逐题结果和恢复固定版本的命令，见[复现与版本说明](REPRODUCING.md)。[V2.0 正式标签](https://github.com/edwardwwwy/RepresentationGeo/tree/language-geometry-v2.0.0)
-
-V1.0 阶段从 ResNet 的表征位移、有限适配容量一路探索到 DeiT 的共享读出。七本视觉 Notebook、其代码、数据和依赖聚集在 [archive/vision](archive/vision/README.md)；更早的研究保存在[原始探索归档](archive/2026-12-research/README.md)。历史 Git 标签 `v1.0.0` 和 `v2.0.0` 分别指向视觉阶段的两个原始检查点。语言模型正式版使用独立标签 **`language-geometry-v2.0.0`**。
+[**Final V2.0 release**](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) · [Earlier visual studies and their notebooks](archive/vision/README.md) · [Pre-restructure research archive](archive/2026-12-research/README.md)

@@ -1,86 +1,68 @@
-# 复现 V2.0 与恢复历史版本
+# Reproducing and recovering the V2.0 portfolio
 
-[主 Notebook](language_reuse.ipynb) 使用真实的 Qwen2.5-1.5B 前向记录。打开已执行的文件可以直接阅读。下面两条路径分别从已有激活和从官方权重开始，使用完全相同的试题与评价规则。
+The three reader-facing notebooks use the same model code, fit/test splits, intervention arms and archived forward passes. The presentations differ in depth and audience. The [Chinese research log](language_research_log_zh.ipynb) follows the implementation and validation in detail.
 
-## 从发布标签开始
+## Start from the final snapshot
 
 ```sh
-git clone --branch language-geometry-v2.0.0 https://github.com/edwardwwwy/RepresentationGeo.git RepresentationGeo-language-V2
-cd RepresentationGeo-language-V2
+git clone --branch language-geometry-v2.0-final https://github.com/edwardwwwy/RepresentationGeo.git RepresentationGeo-V2
+cd RepresentationGeo-V2
 git describe --tags --exact-match HEAD
 ```
 
-该标签对应语言模型 V2.0 的固定快照。当前仓库的默认分支也以这份语言模型研究为正式入口。有访问权限的账户可以克隆私有仓库。
+Access to the private repository is required for the GitHub download. The checkout selects the exact presentation used for review.
 
-## 路径一：用归档数据运行整本 Notebook
+## Read and execute offline
 
-使用 Python 3.13，在仓库根目录运行：
+Using Python 3.13, install `requirements.txt` and open any of the three notebooks in JupyterLab. The default cells read the committed JSON and NPZ files. They require no model download or GPU. For a noninteractive run from the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m jupyter lab language_reuse.ipynb
-```
-
-选择安装了这些依赖的 Python 内核，第一格代码保留 `rerun_model = False`，再从新内核运行全部单元。此路径只读 `study/`，无需 GPU、Transformers 或模型权重。终端也可以运行整本并保留一份带输出的副本：
-
-```sh
 python -m ipykernel install --user --name reprgeo-language --display-name "RepresentationGeo V2"
-python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=reprgeo-language --output-dir=replay language_reuse.ipynb
+python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=reprgeo-language --output-dir=replay language_reuse_en.ipynb language_reuse.ipynb language_research_log_zh.ipynb
 ```
 
-单独重画首页的年龄题对照图可运行 `python figures/plot_language_reuse.py`。
+Nbconvert writes executed copies under `replay/`. Rebuild the README figure with `python figures/plot_language_reuse.py`.
 
-## 路径二：从冻结模型重跑同一实验
+## Replay from pretrained weights
 
-```sh
-python -m pip install -r requirements-language.txt
-python -m jupyter lab language_reuse.ipynb
-```
+1. Install `python -m pip install -r requirements-language.txt` into the same environment. For a GPU replay, use a CUDA build of PyTorch compatible with the device.
+2. Open [the Chinese main notebook](language_reuse.ipynb) in that environment. In its first code cell set `rerun_model = True` and run all cells from a new kernel. This runs the three published experiments, preserves the reference data in `study/` and writes predictions to the corresponding directories in `replay/`.
+3. Run `python verify_language_replay.py` from the root. It checks the complete row records and every NPZ field, including shape, dtype and NaNs in matching unused fit slots. It checks the arrays themselves, independent of zip metadata.
 
-使用上面的内核，将第一格代码的 `rerun_model` 设为 `True`，从头运行全部单元。三轮数据分别写进 `replay/language_reuse/`、`replay/language_examples/` 和 `replay/language_suffix/`，参考数据保存在 `study/`。不需要训练或微调模型。第一次模型运行会通过 Hugging Face 下载约 3.1 GB 的官方权重；有离线副本时，在启动 Jupyter 前把环境变量 `GEOMETRY_QWEN_DIR` 指向该模型目录。加载器会核对权重、词表与配置的 SHA-256。[官方固定版本](https://huggingface.co/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323) · [加载与校验代码](language_model.py)
+For a shorter hands-on check on the reference GPU, set `check_live_batch = True` in section 3 of the Chinese research log. It follows the first eight prompts through the tokenizer, the block-14 hook and the candidate logits, and compares the computed values with the reference batch. Section 8 of the log also exposes the three full replay calls and verifier in one cell.
 
-参考配置为 Windows、Python 3.13.13、PyTorch 2.12.0+cu130、Transformers 4.57.3、RTX 5070 Ti Laptop GPU、bfloat16、SDPA，批量为 8。需要 GPU 时先安装与驱动兼容的 CUDA 版 PyTorch 2.12 并确认 `torch.cuda.is_available()`。CPU 分支使用 float32；硬件、精度或批量改变时，尤其是接近平局的人名，可能得到不同的分数和首选。使用参考配置重跑后，执行：
+The loader obtains about 3.1 GB of public Qwen weights and tokenizer files on first use. For an offline full replay, set `GEOMETRY_QWEN_DIR` to the pinned model directory *before* starting Jupyter. The loader checks seven file hashes. Reference setup: Windows, Python 3.13.13, PyTorch 2.12.0+cu130, Transformers 4.57.3, RTX 5070 Ti Laptop, bfloat16, SDPA and batches of eight. CPU execution uses float32. Exact reproducibility across other devices, precisions or batch sizes can differ, especially for tied candidate scores. [Pinned model revision](https://huggingface.co/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323) · [Weight and tokenizer checks](language_model.py)
 
-```sh
-python verify_language_replay.py
-```
+## Data and code map
 
-此命令比较三份 JSON 的完整条目，并对 NPZ 内的每个同名数组逐项检查，允许在相同的占位位置出现 NaN。它核对数值内容，压缩容器自身的写入时间不影响结果。
-
-## 如何定位一条结果
-
-| 研究步骤 | 逐条输入和输出 | 对应实现 |
+| Stage | Inputs and raw outputs | Implementation |
 | --- | --- | --- |
-| 两种问法与冒号表征，448 条提示 | [原始数据](study/language_reuse/) | [提示构造](language_prompts.py) · [单位置干预](language_intervention.py) |
-| 有无四个解题示例，256 条提示 | [有示例与无示例的同题对照](study/language_examples/) | 同一单位置前向流程，调用 `make_demonstration_rows` |
-| 四个位置的写入与跨关系复用，640 条提示（256 条拟合、384 条检验） | [表征、方向与逐题分数](study/language_suffix/) | [分词与位置对齐](language_suffix_prompts.py) · [多位置干预](language_suffix.py) |
+| Single-position question contrast | [448 prompts](study/language_reuse/) | [Prompt generation](language_prompts.py), [block-14 residual capture and intervention](language_intervention.py) |
+| Matched prompts with and without four demonstrations | [256 prompts](study/language_examples/) | Same forward pass with `make_demonstration_rows` |
+| Four-position transport across contexts | [640 prompts](study/language_suffix/), including 256 fit and 384 held out | [Token alignment](language_suffix_prompts.py), [intervention arms and checks](language_suffix.py) |
 
-`rows.json` 的顺序对应 `scores.npz` 的提示轴；`opposite` 指向同一事实下相反问句的行。读取 `arms` 可以找到各项干预在记录中的位置。`margin` 始终用较大者的人名 logit 减较小者的人名 logit，Notebook 再按提问方向统一正负。第三轮拟合提示只记录自然前向，其他干预在拟合行用 NaN 或 −1 占位。模型直接改问、借真实状态替换、配平逐题步长以及只从拟合集取得的固定写入，在代码中有独立读数。四个错号向量的事后反向检查也保留在归档内。
+The `rows.json` order is the prompt axis. In `scores.npz`, `opposite` indexes the opposite question on the same fact. The stored `margin` is the higher-end person's logit minus the lower-end person's logit. [Shared readout code](language_readout.py) orients each edit towards the answer to the opposite question. The complete record includes fit prompts, explicit controls, ties and negative results. In stage three only clean states/scores were recorded on fitting rows; other arms have NaN or −1 placeholders there. The reversed sign-flip controls in the age discussion were a post-hoc check. Sources for the pre-outcome decisions are linked in the notebooks.
 
-## V2.0 发布验收
+## Release archive and history
 
-在独立克隆的两个新内核中分别运行了整本 Notebook。在上述参考设备上，归档路径约 3 秒，使用本地官方权重重放同样的三轮约 107 秒（均不含安装和下载）。两条路径都重现了提交中的 9 张表和 3 幅内嵌图；三份 JSON 共 **1,344 条提示记录**，三份 NPZ 共 **57 个数组**，均与归档逐项一致。首页图从归档重画后的 SHA-256 为 `344384858fb8dcc0713171f5f36d412edc1c6b38f4e568da9e79ad5219060f49`。这里的提示记录数包括拟合题与不同条件下的重复目标题。
-
-[GitHub Release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0.0) 附带 `RepresentationGeo-language-V2.0.bundle` 与 `SHA256SUMS.txt`。下载并对照 SHA-256 后，可在不访问 GitHub 的情况下恢复发布历史：
+The [final V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) includes a Git bundle and `SHA256SUMS.txt`. Compare the downloaded bundle with the listed SHA-256, then recover it without contacting GitHub:
 
 ```sh
-git clone --branch language-geometry-v2.0.0 RepresentationGeo-language-V2.0.bundle RepresentationGeo-language-V2-offline
-cd RepresentationGeo-language-V2-offline
+git clone --branch language-geometry-v2.0-final RepresentationGeo-V2.0-final.bundle RepresentationGeo-V2-offline
+cd RepresentationGeo-V2-offline
 git describe --tags --exact-match HEAD
 ```
 
-这个克隆包含当时跟踪的展示代码、逐题数据、研究分支和历史标签。无需权重即可使用归档路径；要从模型重放，仍需准备已校验的 Qwen 官方权重。
+The bundle includes the tracked data, code, reachable history, branches present at sealing, and earlier tags. The unmodified official model weights are obtained separately for a model replay.
 
-## 恢复 V1.0 阶段
-
-当前项目按两个展示阶段阅读。**V1.0 阶段**是视觉模型与受限适配的前期探索；**V2.0 阶段**是本次正式发布的语言模型研究。Git 中也留有视觉阶段内部使用过的版本号。
-
-| 希望恢复的内容 | Git 引用 |
+| Snapshot | Git ref |
 | --- | --- |
-| 最早的实验与模型检查点 | `v0.1.0-research-archive` |
-| 视觉项目首次正式封存 | `v1.0.0` |
-| 视觉阶段的逐图修复与估计能力检查点 | `v2.0.0`（历史标签） |
-| 原视觉复用与 DeiT 双任务研究完成时的仓库布局 | `a9b6efd093494f1df376059f266a31f1260cb336` |
-| 本次语言模型正式展示 | **`language-geometry-v2.0.0`** |
+| Final bilingual V2.0 portfolio | **`language-geometry-v2.0-final`** |
+| Earlier Qwen V2.0 checkpoint and its original Chinese materials | [`language-geometry-v2.0.0`](https://github.com/edwardwwwy/RepresentationGeo/tree/language-geometry-v2.0.0) |
+| Visual studies, including the original complete DeiT layout | `a9b6efd093494f1df376059f266a31f1260cb336` |
+| Visual-stage checkpoints, and the earlier exploratory archive | `v1.0.0`, `v2.0.0`, `v0.1.0-research-archive` |
 
-在单独克隆中可用 `git switch --detach <标签或提交>` 恢复当时的完整目录结构。发布前已在独立克隆中实际检出这些历史阶段，另外抽查了表征复用提交 `acea8c6`；V1.0 六份参考数据的 SHA-256、旧版离线 Git bundle 及 DeiT 的七本 Notebook 和归档文件均已校验。阅读整理后的视觉材料或运行旧代码，从[视觉目录](archive/vision/README.md)进入。
+These names preserve the ordering of the actual Git history. Use the language-prefixed final tag for the portfolio. The [V1.0-stage visual notebooks](archive/vision/README.md) and their historical refs remain available.
+
+`main` serves the reviewed portfolio. The separate `codex/functional-geometry` branch starts at this final commit for any later work on metrics or paper replications. Future Chinese research narratives can link to their corresponding executable technical logs and reuse the same calculation code. Ordinary exploratory commits can stay on that branch until a later presentation is deliberately selected.

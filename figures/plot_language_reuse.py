@@ -1,7 +1,7 @@
 """Rebuild the README figure from the archived four-position Qwen experiment."""
 
-import json
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -10,34 +10,33 @@ import numpy as np
 
 
 FIGURES = Path(__file__).resolve().parent
-STUDY = FIGURES.parent / "study" / "language_suffix"
+sys.path.insert(0, str(FIGURES.parent))
+from language_readout import fields, read_run, signed_gains
+
 HEIGHT = "#007673"
 AGE = "#8a5079"
 TEXT = "#203039"
 
 
 def age_results():
-    rows = json.loads((STUDY / "rows.json").read_text(encoding="utf-8"))
-    age = np.array([row["panel"] == "age" for row in rows])
-    ask_older = np.array([row["ask_high"] for row in rows])
+    rows, data = read_run("language_suffix", FIGURES.parent / "study")
+    age = fields(rows, "panel") == "age"
+    ask_older = fields(rows, "ask_high")
     # Each fact has two questions. Orient each natural displacement as older minus younger.
     once_per_fact = np.flatnonzero(age & ask_older)
-    with np.load(STUDY / "scores.npz", allow_pickle=False) as data:
-        opposite = data["opposite"][once_per_fact]
-        states = data["h"].astype(float)
-        change = states[once_per_fact] - states[opposite]
-        unit_change = change / np.linalg.norm(change, axis=-1, keepdims=True)
-        alignments = {}
-        for task in ("height", "age"):
-            direction = data["directions"][data["panels"].tolist().index(task)].astype(float)
-            unit_direction = direction / np.linalg.norm(direction, axis=-1, keepdims=True)
-            alignments[task] = (unit_change * unit_direction).sum(axis=-1).mean(axis=0)
+    opposite = data["opposite"][once_per_fact]
+    states = data["h"].astype(float)
+    change = states[once_per_fact] - states[opposite]
+    unit_change = change / np.linalg.norm(change, axis=-1, keepdims=True)
+    alignments = {}
+    for task in ("height", "age"):
+        direction = data["directions"][data["panels"].tolist().index(task)].astype(float)
+        unit_direction = direction / np.linalg.norm(direction, axis=-1, keepdims=True)
+        alignments[task] = (unit_change * unit_direction).sum(axis=-1).mean(axis=0)
 
-        # Each signed effect is the change in log odds of the opposite question's answer.
-        margins = dict(zip(data["arms"].tolist(), data["margin"][:, age].astype(float)))
-        sign = np.where(ask_older[age], -1, 1)
-        gains = {arm: np.mean(sign * (margins[arm] - margins["clean"]))
-                 for arm in ("source", "native", "null0", "null1", "null2", "null3")}
+    signed = signed_gains(rows, data)
+    gains = {arm: signed[arm][age].mean()
+             for arm in ("source", "native", "null0", "null1", "null2", "null3")}
     return alignments, gains
 
 
