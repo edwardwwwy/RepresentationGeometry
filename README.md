@@ -1,6 +1,6 @@
 # Representation Geometry in Language Models
 
-*Undergraduate research project · Qwen2.5-1.5B*
+*Undergraduate research project · Qwen2.5-1.5B, with a follow-up in vision*
 
 Language models represent text as vectors in a high-dimensional space. This project asks whether a change in meaning corresponds to a recurring geometric direction, and whether such a direction can be reused in a different context.
 
@@ -58,16 +58,26 @@ A separate experiment uses the original fitted height vectors without access to 
 
 This supports conditional reuse of an activation edit, not the existence of a universal semantic axis.
 
+## Does a similar gap appear in vision?
+
+The notebooks return to two earlier image experiments. In **ResNet-18**, a clean image gives a reference for repairing its corrupted representation. On the same 1,000 CIFAR-10 test images with colour removed and blur added, one four-dimensional subspace restored **12.0%** of the displacement energy and another **15.6%**. Restoring the smaller component reduced classification cross-entropy more (**0.393 vs 0.228**). For each corruption on its own, the energy and loss rankings agreed. [ResNet experiment and data](archive/vision/representation_adaptation.ipynb)
+
+Those repairs had different lengths. In **DeiT-Tiny**, a second comparison held each image’s total patch-update length fixed. Removing directions to which the breed classifier was sensitive reduced the mean squared change in its centred logits to **0.00362**, compared with **0.02738** after removing equally many random directions. A separate test of trained models showed why stable scores and good predictions deserve separate checks: the unrestricted update improved both segmentation and true-breed cross-entropy over training the segmentation head alone. [DeiT experiment and data](archive/vision/pet_interference.ipynb)
+
+Sections 7 and 8 of the [English research notebook](language_reuse_en.ipynb) recompute both comparisons from the archived arrays on CPU. The three models use different interventions and readouts. Whether a single geometry could account for all three remains open.
+
 ## Further questions
 
 Cosine similarity describes a geometric relationship between vectors, but does not account for how the model uses them. Could a geometry informed by the model's downstream response better describe functional similarity?
 
 [Park, Choe & Veitch (ICML 2024), *The Linear Representation Hypothesis and the Geometry of Large Language Models*](https://proceedings.mlr.press/v235/park24c.html) offers a theoretical starting point for further investigation.
 
-The current evidence is limited to one frozen model, one layer and controlled English comparison tasks. It does not establish broad task transfer or reproduce that paper's proposed metric.
+The language evidence is limited to one frozen model, one layer and controlled English comparison tasks. The visual extension does not test that paper's proposed metric or establish broad task transfer.
 
 ## Research materials
 
 [Research notebook](language_reuse_en.ipynb) — Full investigation, figures and results.
 
 [Experimental data](study/language_suffix/) · [Figure code](figures/plot_language_reuse.py) · [Reproduction instructions](REPRODUCING.md)
+
+[Language-only snapshot before the vision extension](https://github.com/edwardwwwy/RepresentationGeo/tree/8cab93b5fd5124ba9adb054c36766b1b076a4fbd) · [Archived V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final)
