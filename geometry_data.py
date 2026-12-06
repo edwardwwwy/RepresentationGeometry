@@ -125,3 +125,39 @@ def middle_maps(front, raw, ids, condition):
 def tail_vectors(tail, maps):
     """Apply the frozen network tail to cached feature maps in batches of 64."""
     return torch.cat([tail(batch).cpu() for batch in maps.split(64)])
+
+
+def make_objective_splits(raw_train, raw_test, study_dir=Path("study")):
+    """Return fresh fit and test indices for the upstream-objective pilot."""
+    study_dir = Path(study_dir)
+    used_train, used_test = _binary_used_ids(study_dir)
+    for filename, train_fields in [
+        ("subspace_crossover.npz", ("head_ids", "axes_ids", "fit_ids")),
+        ("task_value.npz", ("cal_ids", "fit_ids")),
+    ]:
+        with np.load(study_dir / filename, allow_pickle=False) as run:
+            used_train = np.concatenate([used_train, *(run[key] for key in train_fields)])
+            used_test = np.concatenate([used_test, run["test_ids"]])
+
+    splits = {}
+    for name, dataset, used, count, seed, digest in [
+        ("fit", raw_train, used_train, 100, 61101,
+         "d096bd78e239e7009b09e624802448a044ce1f71a800859b4844987f334a5dea"),
+        ("test", raw_test, used_test, 80, 61102,
+         "8cc7a3399d4606476ea4a7180dd077d46976a123f8db69637f0c8e02a3c0adab"),
+    ]:
+        labels = np.asarray(dataset.targets)
+        rng = np.random.default_rng(seed)
+        parts = []
+        for label in range(10):
+            pool = np.setdiff1d(np.flatnonzero(labels == label), used)
+            if name == "fit":
+                parts.append(rng.permutation(pool)[:count])
+            else:
+                parts.append(rng.choice(pool, count, replace=False))
+        indices = rng.permutation(np.concatenate(parts))
+        assert len(np.unique(indices)) == len(indices) and not np.intersect1d(indices, used).size
+        np.testing.assert_array_equal(np.bincount(labels[indices], minlength=10), [count] * 10)
+        assert sha256(indices.astype("<i8").tobytes()).hexdigest() == digest, name
+        splits[name] = indices
+    return splits
