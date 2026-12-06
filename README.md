@@ -1,46 +1,68 @@
-# Representation geometry and reuse in a language model
+# Representation Geometry and Reuse in a Language Model
 
-Undergraduate research project · Qwen2.5-1.5B base
+**Undergraduate research project · Qwen2.5-1.5B**
 
-Changing *Who is taller?* to *Who is shorter?* leaves the stated fact intact but reverses the answer. **Can the hidden-state change associated with that edit be reused on new questions?** On age questions, age-derived directions matched the natural change in hidden state more closely than height-derived directions did. Yet the height directions had a larger effect on the answer scores.
+[English Research Notebook](language_reuse_en.ipynb) · [Reproduction Guide](REPRODUCING.md) · [中文研究笔记](language_reuse.ipynb)
 
-[English research notebook](language_reuse_en.ipynb) · [Reproduction guide](REPRODUCING.md)
+## Overview
 
-## From a question edit to a prediction
+Language models represent text as high-dimensional vectors. This project explores the relationship between the geometry of these representations and the behaviour of the model: whether directions in hidden space capture shared information, whether they can be reused across contexts, and whether geometric similarity reflects functional similarity.
 
-Each fact came with two questions, such as *Who is older?* and *Who is younger?* At each token position studied, the difference between the two hidden states after block 14 of 28 was averaged over eight name pairs. This gave a direction to test on 12 held-out name pairs, balancing name order and question orientation.
+## Research questions
 
-With the text and weights fixed, the intervention added or subtracted a fitted vector and let the remaining blocks predict the next token. A positive score means the edit increased the log odds of the name answering the *opposite* question relative to the other name. Editing only the final colon of `Answer:` flipped just 3 of 90 initially correct two-name choices on height prompts with examples. The next test included the comparative word and the three tokens that followed it.
+- Do related changes in a question produce consistent directions in hidden space?
+- Can a direction estimated from one set of questions influence predictions on new questions?
+- Does geometric alignment predict how strongly a direction affects model behaviour?
 
-## Geometric alignment and behavioral effect on age questions
+## Experimental approach
 
-![Age directions have higher cosine alignment at all four positions. Height directions produce a larger mean shift in answer log odds. One sign-flipped control exceeds both.](figures/language_reuse.png)
+Consider the statement **Alice is taller than Emma.** Changing *Who is taller?* to *Who is shorter?* reverses the correct answer without altering the stated fact. The resulting change in hidden states provides a simple way to study representation geometry and reuse.
 
-*The left panel shows mean cosine alignment across 48 age facts. The right shows the mean change in log odds across the corresponding 96 questions after editing all four positions together. Each position’s edit length came from the paired question and was the same for all directions.* [Figure code](figures/plot_language_reuse.py) · [Prompt-level data](study/language_suffix/)
+| Stage | Method |
+| --- | --- |
+| Observe | Extract paired hidden states from the frozen Qwen2.5-1.5B model. |
+| Measure | Estimate shared directions and compare them with cosine similarity. |
+| Intervene | Add or subtract a direction in hidden space, keeping text and weights fixed. |
+| Test reuse | Apply the directions to unseen names, rephrased questions and age comparisons. |
 
-The four crosses show controls fitted after reversing the contributions of half the donor name pairs. One control moved the scores further than either fitted direction (+2.895). In a post-hoc check, its sensitivity to reversing the edit was close to that of the height directions. Several orientations could therefore influence this readout.
+Interventions are performed after Transformer block 14 and evaluated using changes in the relative scores of candidate answers. Matched-length and reversed-sign controls help separate directional effects from general perturbations.
 
-## Reusing fixed directions across contexts
+## Key findings
 
-A separate test fixed both direction and length from the height fitting prompts alone. It applied the same four vectors to every test question and compared the two signs on each prompt.
+**1. Geometry and function can disagree.** Age-derived directions are more closely aligned with natural changes on age questions, yet height-derived directions produce a larger mean shift in answer scores at matched intervention lengths. One sign-flipped control exceeds both.
 
-| Test prompts | Mean log-odds change, intended sign | Same prompts, reversed sign |
-| --- | ---: | ---: |
-| Height, with four worked examples | +2.682 | +0.799 |
-| Same height questions, without examples | +0.277 | +0.254 |
-| Age, with four worked examples | +2.464 | +0.379 |
+![Geometric alignment versus answer-score changes on held-out age questions](figures/language_reuse.png)
 
-The intended sign had a larger effect on age questions with examples. On height questions, removing the examples nearly erased the difference between signs. Prompt length, format and baseline accuracy changed together, so the comparison does not isolate which feature of the context mattered. Here *reuse* means applying an activation edit during inference. These results cover one layer of one frozen model on controlled English comparisons.
+*Left: cosine alignment at four token positions. Right: change in candidate-answer log odds under equal-length interventions, averaged over 96 age questions. The paired test question supplies the displacement lengths for this comparison.*
 
-## Reproducing the analysis
+[Figure code](figures/plot_language_reuse.py) · [Prompt-level data](study/language_suffix)
 
-The notebooks open with saved outputs. To recompute the analysis on CPU from the archived data, run from the repository root with Python 3.13.
+**2. Representation reuse depends on context.** With worked examples, fixed height-derived vectors influence age-question predictions more strongly in the intended direction than in reverse (+2.464 vs +0.379 in mean log-odds change). Without examples, the corresponding difference on height questions nearly disappears.
 
-```sh
+**Takeaway:** Euclidean cosine alone does not determine the functional effect of an activation direction. Reuse is possible in the studied settings, but it depends on context and intervention position.
+
+## Scope and further research
+
+The evidence covers one frozen model, one intermediate layer and controlled English comparisons. It does not establish a unique semantic axis, broad transfer learning or the full mechanism of natural reasoning.
+
+A natural next question is whether geometry informed by downstream computation can better describe functional relationships between hidden representations. [Park, Choe & Veitch (ICML 2024)](https://proceedings.mlr.press/v235/park24c.html) offers a theoretical starting point for future replication and investigation.
+
+## Research materials and reproducibility
+
+| Material | Contents |
+| --- | --- |
+| [English research notebook](language_reuse_en.ipynb) | Research questions, methods and results |
+| [Chinese research narrative](language_reuse.ipynb) | The progression of the investigation |
+| [Chinese technical research log](language_research_log_zh.ipynb) | Implementation, experiment records and numerical checks |
+| [Reproduction guide](REPRODUCING.md) | Environment, archived data, model replay and recovery |
+
+All notebooks include executed outputs. To recompute the analysis from archived data on CPU (Python 3.13):
+
+```bash
 python -m pip install -r requirements.txt
 python -m jupyter lab language_reuse_en.ipynb
 ```
 
-As a check on the four-position intervention, replacing all four states with their counterparts from the opposite question reproduced its full next-token logits on all 384 held-out prompts. A replay of the three experiments from pinned weights on the reference hardware reproduced all 1,344 prompt records and 57 archived arrays. [Replay and verification](REPRODUCING.md) · [中文研究主线](language_reuse.ipynb) · [中文研究记录](language_research_log_zh.ipynb)
+Full replay from pinned model weights matched 1,344 prompt records and 57 archived arrays on the reference hardware.
 
-[Archived V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) · [Earlier vision studies](archive/vision/README.md) · [Research archive](archive/2026-12-research/README.md)
+[Archived V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) · [Earlier visual-model investigations](archive/vision/README.md)
