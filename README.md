@@ -1,4 +1,4 @@
-# Exploring Representation Geometry in Language Models
+# Representation Geometry in Language Models
 
 *Undergraduate research project · Qwen2.5-1.5B*
 
