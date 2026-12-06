@@ -1,0 +1,649 @@
+{
+  "seed": 381588,
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.16.3",
+  "dense_dimensions": [
+    8,
+    3
+  ],
+  "response_in_budget_eigenbasis": [
+    [
+      0.5509392585561591,
+      -0.4817735308502322,
+      0.2776157612719327,
+      0.04946189523247799,
+      -0.5488281136924736,
+      1.1158321986992952,
+      -0.3265475480834688,
+      0.15992900831919887
+    ],
+    [
+      -0.4817735308502322,
+      -0.029083988319674466,
+      0.029644013461359586,
+      -0.16780049795926708,
+      -0.9413377012724502,
+      0.4763091782551329,
+      -1.2536015533684546,
+      0.2563346298153504
+    ],
+    [
+      0.2776157612719327,
+      0.029644013461359586,
+      -1.1707121622214351,
+      1.6569198296720362,
+      0.576564661544865,
+      -0.5166370088007204,
+      0.12245881139910197,
+      -0.7080357641446063
+    ],
+    [
+      0.04946189523247799,
+      -0.16780049795926708,
+      1.6569198296720362,
+      -0.05212840213804782,
+      -0.04535026615273885,
+      -0.5141335715285199,
+      0.2762201439439128,
+      0.969707615282424
+    ],
+    [
+      -0.5488281136924736,
+      -0.9413377012724502,
+      0.576564661544865,
+      -0.04535026615273885,
+      0.12161292953656862,
+      -0.14908453001493713,
+      -0.9412997200286113,
+      -0.08573808296409147
+    ],
+    [
+      1.1158321986992952,
+      0.4763091782551329,
+      -0.5166370088007204,
+      -0.5141335715285199,
+      -0.14908453001493713,
+      -0.1522195150559485,
+      0.06806838253037853,
+      -1.212906006282791
+    ],
+    [
+      -0.3265475480834688,
+      -1.2536015533684546,
+      0.12245881139910197,
+      0.2762201439439128,
+      -0.9412997200286113,
+      0.06806838253037853,
+      -0.6156094348156177,
+      -0.9472744246079914
+    ],
+    [
+      0.15992900831919887,
+      0.2563346298153504,
+      -0.7080357641446063,
+      0.969707615282424,
+      -0.08573808296409147,
+      -1.212906006282791,
+      -0.9472744246079914,
+      0.25990281103500984
+    ]
+  ],
+  "dense_cases": [
+    {
+      "cutoff_gap": 1.25,
+      "eigenvalues": [
+        5.0,
+        4.0,
+        3.0,
+        1.75,
+        1.35,
+        0.9,
+        0.51,
+        0.25
+      ],
+      "coefficient": 4.017182130285369,
+      "log_slope_smallest_three": 0.49999628580573574,
+      "measurements": [
+        {
+          "deficit": 0.125,
+          "target_budget": 11.874999999999998,
+          "upper": {
+            "response": 0.7925525809411422,
+            "dual": 0.792552580941134,
+            "multiplier": 5.739401596983949,
+            "budget_residual": -8.881784197001252e-15,
+            "certificate_gap": 8.215650382226158e-15
+          },
+          "upper_for_negative_response": {
+            "response": 1.9942875744622826,
+            "dual": 1.9942875744622555,
+            "multiplier": 5.036818450888937,
+            "budget_residual": -8.881784197001252e-15,
+            "certificate_gap": 2.708944180085382e-14
+          },
+          "frontier_width": 2.786840155403425,
+          "sqrt_width_ratio": 0.9831873920663649,
+          "mirror_width": 2.185231718925627,
+          "mirror_share": 0.7841252447466945,
+          "mirror_budget_residual": 3.552713678800501e-15
+        },
+        {
+          "deficit": 0.0125,
+          "target_budget": 11.987499999999999,
+          "upper": {
+            "response": -0.19629006671102103,
+            "dual": -0.1962900667111569,
+            "multiplier": 18.24446254798236,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.3586354263850353e-13
+          },
+          "upper_for_negative_response": {
+            "response": 1.0910919921412947,
+            "dual": 1.091091992141287,
+            "multiplier": 17.42441819850956,
+            "budget_residual": 0.0,
+            "certificate_gap": 7.771561172376096e-15
+          },
+          "frontier_width": 0.8948019254302737,
+          "sqrt_width_ratio": 0.9982771972663578,
+          "mirror_width": 0.695496518844882,
+          "mirror_share": 0.7772631004458848,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 0.00125,
+          "target_budget": 11.998749999999998,
+          "upper": {
+            "response": -0.5066363630981419,
+            "dual": -0.5066363630982096,
+            "multiplier": 57.0764052283047,
+            "budget_residual": 0.0,
+            "certificate_gap": 6.772360450213455e-14
+          },
+          "upper_for_negative_response": {
+            "response": 0.7900369498848774,
+            "dual": 0.7900369498845521,
+            "multiplier": 56.24467654954253,
+            "budget_residual": 0.0,
+            "certificate_gap": 3.2529534621517087e-13
+          },
+          "frontier_width": 0.2834005867867355,
+          "sqrt_width_ratio": 0.9998272893143112,
+          "mirror_width": 0.22007602591920294,
+          "mirror_share": 0.7765545880284802,
+          "mirror_budget_residual": 0.0
+        },
+        {
+          "deficit": 0.000125,
+          "target_budget": 11.999874999999998,
+          "upper": {
+            "response": -0.6039882985660967,
+            "dual": -0.6039882985669465,
+            "multiplier": 179.67638755153806,
+            "budget_residual": 0.0,
+            "certificate_gap": 8.497647030480948e-13
+          },
+          "upper_for_negative_response": {
+            "response": 0.6936213653994592,
+            "dual": 0.6936213653989398,
+            "multiplier": 178.84349232367725,
+            "budget_residual": 3.552713678800501e-15,
+            "certificate_gap": 5.193623309196482e-13
+          },
+          "frontier_width": 0.08963306683336247,
+          "sqrt_width_ratio": 0.9999827246434521,
+          "mirror_width": 0.0695985982801196,
+          "mirror_share": 0.7764835092556958,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 1.25e-05,
+          "target_budget": 11.999987499999998,
+          "upper": {
+            "response": -0.63467923302388,
+            "dual": -0.6346792330250537,
+            "multiplier": 567.3126508295994,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.1737277816337155e-12
+          },
+          "upper_for_negative_response": {
+            "response": 0.6630241382145418,
+            "dual": 0.6630241382154054,
+            "multiplier": 566.4796390497302,
+            "budget_residual": 0.0,
+            "certificate_gap": 8.636424908559093e-13
+          },
+          "frontier_width": 0.028344905190661795,
+          "sqrt_width_ratio": 0.9999982725504001,
+          "mirror_width": 0.022009149913091552,
+          "mirror_share": 0.7764763990229344,
+          "mirror_budget_residual": 3.552713678800501e-15
+        },
+        {
+          "deficit": 1.2499999999999999e-06,
+          "target_budget": 11.999998749999998,
+          "upper": {
+            "response": -0.6443746413474384,
+            "dual": -0.6443746413533518,
+            "multiplier": 1793.1078861255266,
+            "budget_residual": 0.0,
+            "certificate_gap": 5.913380896060971e-12
+          },
+          "upper_for_negative_response": {
+            "response": 0.6533381013449353,
+            "dual": 0.6533381013432518,
+            "multiplier": 1792.2748615169367,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.6835421945415874e-12
+          },
+          "frontier_width": 0.008963459997496925,
+          "sqrt_width_ratio": 0.9999998289909366,
+          "mirror_width": 0.00695990875702357,
+          "mirror_share": 0.7764756867289134,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        }
+      ]
+    },
+    {
+      "cutoff_gap": 0.2,
+      "eigenvalues": [
+        5.0,
+        4.0,
+        3.0,
+        2.8,
+        1.35,
+        0.9,
+        0.51,
+        0.25
+      ],
+      "coefficient": 15.559101302882215,
+      "log_slope_smallest_three": 0.4999920997622091,
+      "measurements": [
+        {
+          "deficit": 0.020000000000000004,
+          "target_budget": 11.98,
+          "upper": {
+            "response": 0.5186143993300008,
+            "dual": 0.5186143993302608,
+            "multiplier": 29.293373920776993,
+            "budget_residual": 1.7763568394002505e-15,
+            "certificate_gap": 2.6001423236721166e-13
+          },
+          "upper_for_negative_response": {
+            "response": 1.6325600567258312,
+            "dual": 1.6325600567257084,
+            "multiplier": 20.58781404243236,
+            "budget_residual": -7.105427357601002e-15,
+            "certificate_gap": 1.2279066652354231e-13
+          },
+          "frontier_width": 2.151174456055832,
+          "sqrt_width_ratio": 0.9640696008947559,
+          "mirror_width": 0.9283577748547623,
+          "mirror_share": 0.43155857129175,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 0.002,
+          "target_budget": 11.998,
+          "upper": {
+            "response": -0.28777586959725043,
+            "dual": -0.28777586959677137,
+            "multiplier": 91.99822595736107,
+            "budget_residual": 1.7763568394002505e-15,
+            "certificate_gap": 4.79061235125755e-13
+          },
+          "upper_for_negative_response": {
+            "response": 0.9908014164992709,
+            "dual": 0.9908014164990391,
+            "multiplier": 82.46628273176097,
+            "budget_residual": 1.7763568394002505e-15,
+            "certificate_gap": 2.318145675417327e-13
+          },
+          "frontier_width": 0.7030255469020205,
+          "sqrt_width_ratio": 0.9963315054209327,
+          "mirror_width": 0.29390782780060665,
+          "mirror_share": 0.41806137642615154,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 0.0002,
+          "target_budget": 11.9998,
+          "upper": {
+            "response": -0.5363704611078497,
+            "dual": -0.5363704611077083,
+            "multiplier": 283.4094847456289,
+            "budget_residual": -3.552713678800501e-15,
+            "certificate_gap": 1.4144241333724494e-13
+          },
+          "upper_for_negative_response": {
+            "response": 0.7594232381456958,
+            "dual": 0.7594232381457005,
+            "multiplier": 273.8125809201104,
+            "budget_residual": 0.0,
+            "certificate_gap": 4.6629367034256575e-15
+          },
+          "frontier_width": 0.2230527770378461,
+          "sqrt_width_ratio": 0.9996325548213097,
+          "mirror_width": 0.09295241297856915,
+          "mirror_share": 0.4167283376292491,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 2e-05,
+          "target_budget": 11.99998,
+          "upper": {
+            "response": -0.6134814482787425,
+            "dual": -0.6134814482811635,
+            "multiplier": 886.721986067143,
+            "budget_residual": 0.0,
+            "certificate_gap": 2.4209523274976164e-12
+          },
+          "upper_for_negative_response": {
+            "response": 0.6840402639595041,
+            "dual": 0.6840402639572858,
+            "multiplier": 877.1187505895015,
+            "budget_residual": 0.0,
+            "certificate_gap": 2.2183366255035253e-12
+          },
+          "frontier_width": 0.07055881568076161,
+          "sqrt_width_ratio": 0.9999632496673541,
+          "mirror_width": 0.029394468993278244,
+          "mirror_share": 0.41659527175557265,
+          "mirror_budget_residual": 3.552713678800501e-15
+        },
+        {
+          "deficit": 2.0000000000000003e-06,
+          "target_budget": 11.999998,
+          "upper": {
+            "response": -0.6376905907321764,
+            "dual": -0.6376905907454784,
+            "multiplier": 2793.955764734823,
+            "budget_residual": 3.552713678800501e-15,
+            "certificate_gap": 1.330202614724385e-11
+          },
+          "upper_for_negative_response": {
+            "response": 0.6600039854331645,
+            "dual": 0.6600039854165516,
+            "multiplier": 2784.351897676178,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.6612933251280992e-11
+          },
+          "frontier_width": 0.022313394700988143,
+          "sqrt_width_ratio": 0.9999963258875031,
+          "mirror_width": 0.009295357859443354,
+          "mirror_share": 0.4165819671998054,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 2e-07,
+          "target_budget": 11.9999998,
+          "upper": {
+            "response": -0.6453278624165144,
+            "dual": -0.6453278624685481,
+            "multiplier": 8824.96827049113,
+            "budget_residual": 0.0,
+            "certificate_gap": 5.203371067352691e-11
+          },
+          "upper_for_negative_response": {
+            "response": 0.652384000695917,
+            "dual": 0.6523840007575927,
+            "multiplier": 8815.364517100206,
+            "budget_residual": 0.0,
+            "certificate_gap": 6.167577559779147e-11
+          },
+          "frontier_width": 0.007056138279402546,
+          "sqrt_width_ratio": 0.9999996309316487,
+          "mirror_width": 0.0029394505853075348,
+          "mirror_share": 0.41658063786647087,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        }
+      ]
+    },
+    {
+      "cutoff_gap": 0.025,
+      "eigenvalues": [
+        5.0,
+        4.0,
+        3.0,
+        2.975,
+        1.35,
+        0.9,
+        0.51,
+        0.25
+      ],
+      "coefficient": 111.65161975161683,
+      "log_slope_smallest_three": 0.4999896907228058,
+      "measurements": [
+        {
+          "deficit": 0.0025000000000000005,
+          "target_budget": 11.9975,
+          "upper": {
+            "response": 0.4650640033973251,
+            "dual": 0.4650640033974014,
+            "multiplier": 223.16765977219964,
+            "budget_residual": 0.0,
+            "certificate_gap": 7.627232179174825e-14
+          },
+          "upper_for_negative_response": {
+            "response": 1.5453324114596747,
+            "dual": 1.5453324114580482,
+            "multiplier": 137.20335045228572,
+            "budget_residual": 1.7763568394002505e-15,
+            "certificate_gap": 1.6264767310758543e-12
+          },
+          "frontier_width": 2.010396414857,
+          "sqrt_width_ratio": 0.9513037123212108,
+          "mirror_width": 0.3317774416493269,
+          "mirror_share": 0.16503085620202237,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 0.00025,
+          "target_budget": 11.99975,
+          "upper": {
+            "response": -0.3053610578914575,
+            "dual": -0.3053610578954249,
+            "multiplier": 702.4488364553738,
+            "budget_residual": 0.0,
+            "certificate_gap": 3.967381978497997e-12
+          },
+          "upper_for_negative_response": {
+            "response": 0.9704379260231396,
+            "dual": 0.9704379260256246,
+            "multiplier": 614.8455946504675,
+            "budget_residual": 0.0,
+            "certificate_gap": 2.485012196018488e-12
+          },
+          "frontier_width": 0.6650768681316821,
+          "sqrt_width_ratio": 0.9951976307352453,
+          "mirror_width": 0.10493248501299979,
+          "mirror_share": 0.15777497315125932,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        },
+        {
+          "deficit": 2.5e-05,
+          "target_budget": 11.999975,
+          "upper": {
+            "response": -0.542145874990388,
+            "dual": -0.5421458750024613,
+            "multiplier": 2154.117752071466,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.2073231303588727e-11
+          },
+          "upper_for_negative_response": {
+            "response": 0.7533752028022778,
+            "dual": 0.7533752028029994,
+            "multiplier": 2066.4148122212046,
+            "budget_residual": 0.0,
+            "certificate_gap": 7.216449660063518e-13
+          },
+          "frontier_width": 0.21122932781188974,
+          "sqrt_width_ratio": 0.999520503586144,
+          "mirror_width": 0.033183047395062726,
+          "mirror_share": 0.15709488705381805,
+          "mirror_budget_residual": 0.0
+        },
+        {
+          "deficit": 2.5e-06,
+          "target_budget": 11.9999975,
+          "upper": {
+            "response": -0.615334541419629,
+            "dual": -0.6153345414059004,
+            "multiplier": 6725.757312551632,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.3728573833304836e-11
+          },
+          "upper_for_negative_response": {
+            "response": 0.6821599600249446,
+            "dual": 0.6821599600370973,
+            "multiplier": 6638.044829558526,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.2152723272151889e-11
+          },
+          "frontier_width": 0.06682541860531566,
+          "sqrt_width_ratio": 0.9999520575076373,
+          "mirror_width": 0.010493416191856952,
+          "mirror_share": 0.15702731701290457,
+          "mirror_budget_residual": 0.0
+        },
+        {
+          "deficit": 2.5000000000000004e-07,
+          "target_budget": 11.99999975,
+          "upper": {
+            "response": -0.6382794454874037,
+            "dual": -0.6382794454693794,
+            "multiplier": 21176.618853272572,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.802424876018449e-11
+          },
+          "upper_for_negative_response": {
+            "response": 0.6594124101341021,
+            "dual": 0.659412410139339,
+            "multiplier": 21088.905374615,
+            "budget_residual": 0.0,
+            "certificate_gap": 5.236922007156863e-12
+          },
+          "frontier_width": 0.02113296464669845,
+          "sqrt_width_ratio": 0.9999952035423388,
+          "mirror_width": 0.0033183100423087586,
+          "mirror_share": 0.15702056468575837,
+          "mirror_budget_residual": 3.552713678800501e-15
+        },
+        {
+          "deficit": 2.5e-08,
+          "target_budget": 11.999999975,
+          "upper": {
+            "response": -0.6455143659444659,
+            "dual": -0.6455143661005422,
+            "multiplier": 66872.38125606591,
+            "budget_residual": 0.0,
+            "certificate_gap": 1.560763740471316e-10
+          },
+          "upper_for_negative_response": {
+            "response": 0.6521972250727255,
+            "dual": 0.6521972250193357,
+            "multiplier": 66784.67001613622,
+            "budget_residual": 0.0,
+            "certificate_gap": 5.338973707580408e-11
+          },
+          "frontier_width": 0.006682859128259611,
+          "sqrt_width_ratio": 0.9999995323344414,
+          "mirror_width": 0.001049341786874658,
+          "mirror_share": 0.15701988725713775,
+          "mirror_budget_residual": 1.7763568394002505e-15
+        }
+      ]
+    }
+  ],
+  "zero_cross_block": {
+    "budget_spectrum": [
+      3,
+      2,
+      1
+    ],
+    "response_diagonal": [
+      1,
+      -1,
+      1
+    ],
+    "measurements": [
+      {
+        "deficit": 0,
+        "target_budget": 3,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "width": 0.0
+      },
+      {
+        "deficit": 0.001,
+        "target_budget": 2.999,
+        "minimum": 0.9980000000000002,
+        "maximum": 1.0,
+        "width": 0.0019999999999997797
+      },
+      {
+        "deficit": 0.01,
+        "target_budget": 2.99,
+        "minimum": 0.9800000000000003,
+        "maximum": 1.0,
+        "width": 0.019999999999999685
+      },
+      {
+        "deficit": 0.1,
+        "target_budget": 2.9,
+        "minimum": 0.7999999999999994,
+        "maximum": 1.0,
+        "width": 0.20000000000000062
+      },
+      {
+        "deficit": 1,
+        "target_budget": 2,
+        "minimum": -1.0,
+        "maximum": 1.0000000000000002,
+        "width": 2.0
+      }
+    ]
+  },
+  "tied_cutoff": {
+    "budget_spectrum": [
+      3,
+      3,
+      1
+    ],
+    "response_diagonal": [
+      2,
+      -1,
+      0
+    ],
+    "measurements": [
+      {
+        "deficit": 0,
+        "target_budget": 3,
+        "minimum": -1.0,
+        "maximum": 2.0,
+        "width": 3.0
+      },
+      {
+        "deficit": 0.001,
+        "target_budget": 2.999,
+        "minimum": -0.9995000000000002,
+        "maximum": 1.9990000000000003,
+        "width": 2.9985000000000004
+      },
+      {
+        "deficit": 0.01,
+        "target_budget": 2.99,
+        "minimum": -0.9950000000000001,
+        "maximum": 1.9900000000000002,
+        "width": 2.9850000000000003
+      },
+      {
+        "deficit": 0.1,
+        "target_budget": 2.9,
+        "minimum": -0.9499999999999998,
+        "maximum": 1.8999999999999997,
+        "width": 2.8499999999999996
+      }
+    ]
+  }
+}

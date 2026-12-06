@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>相同的低秩更新预算，谁得到这一步？</title>
+  <style>
+
+html {
+line-height: 1.65;
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 55em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">学习目录</h2>
+<ul>
+<li><a href="#谁得到低秩更新的第一步" id="toc-谁得到低秩更新的第一步">谁得到低秩更新的第一步？</a>
+<ul>
+<li><a href="#从世界动作模型的表征失配到-cnn-与-transformer-的等预算实验" id="toc-从世界动作模型的表征失配到-cnn-与-transformer-的等预算实验">从世界动作模型的表征失配，到
+CNN 与 Transformer 的等预算实验</a></li>
+</ul></li>
+<li><a href="#1--旧实验改变了我们要问的问题" id="toc-1--旧实验改变了我们要问的问题">1 ·
+旧实验改变了我们要问的问题</a></li>
+<li><a href="#2--制造一个可以单独改变的视觉因素" id="toc-2--制造一个可以单独改变的视觉因素">2 ·
+制造一个可以单独改变的视觉因素</a></li>
+<li><a href="#3--从零推到第一步" id="toc-3--从零推到第一步">3 ·
+从零推到第一步</a></li>
+<li><a href="#4--怎样在几千个权重里找到这样的两条路" id="toc-4--怎样在几千个权重里找到这样的两条路">4 ·
+怎样在几千个权重里找到这样的两条路？</a></li>
+<li><a href="#5--把公式插进两种真实架构" id="toc-5--把公式插进两种真实架构">5 · 把公式插进两种真实架构</a></li>
+<li><a href="#6--先锁定方向再看未见图像" id="toc-6--先锁定方向再看未见图像">6 · 先锁定方向，再看未见图像</a></li>
+<li><a href="#7--追加一个真正配平实际步长的试验" id="toc-7--追加一个真正配平实际步长的试验">7 ·
+追加一个真正配平实际步长的试验</a></li>
+<li><a href="#8--换个读出模型还记着数字吗" id="toc-8--换个读出模型还记着数字吗">8 ·
+换个读出，模型还记着数字吗？</a></li>
+<li><a href="#9--去掉人工提示条再看真实图像" id="toc-9--去掉人工提示条再看真实图像">9 ·
+去掉人工提示条，再看真实图像</a></li>
+<li><a href="#10--在公开预训练的残差网络上直接量到少受伤" id="toc-10--在公开预训练的残差网络上直接量到少受伤">10 ·
+在公开预训练的残差网络上，直接量到“少受伤”</a></li>
+<li><a href="#11--换成服装标签方向优势还在吗" id="toc-11--换成服装标签方向优势还在吗">11 ·
+换成服装标签，方向优势还在吗？</a></li>
+<li><a href="#12--怎样继续什么结果会改变项目排序" id="toc-12--怎样继续什么结果会改变项目排序">12 ·
+怎样继续，什么结果会改变项目排序？</a></li>
+</ul>
+</nav>
+<div id="rg-001" class="cell markdown">
+<h1 id="谁得到低秩更新的第一步">谁得到低秩更新的第一步？</h1>
+<h2 id="从世界动作模型的表征失配到-cnn-与-transformer-的等预算实验">从世界动作模型的表征失配，到
+CNN 与 Transformer 的等预算实验</h2>
+<p><strong>研究与教学笔记 · 2026 年 12 月 6 日</strong></p>
+<p>把同一个已经学过分类的网络复制两份。让两份网络看完全相同的图像，只允许同一层沿两个方向更新。两者迈出的步子一样长，平均训练损失也以相同速率下降。少数组图像会得到同样的改善吗？如果只改变适配器的初始化方向，然后继续训练，40
+步后还能从隐藏表示里读出差异吗？</p>
+<p>从上往下运行大约需要一分钟（取决于机器）。本笔记先画数据、手算两维例子，再真正预训练两个小网络，各复跑一个种子。随后读取完整训练记录，观察新种子、自然图像和失败例子。项目根目录的
+README 提供全量重跑命令。带 <strong>预测</strong>
+的段落说明看结果前的判断；<strong>追加</strong>
+标出看到结果后改动的设计。</p>
+</div>
+<div id="rg-002" class="cell markdown">
+<h3 id="1--旧实验改变了我们要问的问题">1 ·
+旧实验改变了我们要问的问题</h3>
+<p>旧模型同时预测未来的世界与动作。若影响动作的方向在视觉表征中能量很低，有限秩的更新可能优先修复背景。旧线性实验有
+20 个种子，给冻结表征重新训练读出，关键方向的归一化均方误差在训练前为
+<strong>0.883890</strong>，训练后为
+<strong>0.882438</strong>；允许动作梯度通过后降到
+<strong>0.002225</strong>。前一对数值支持“几乎没修复”。若要声称训练主动削弱了信号，必须展示相对同一初始表示的恶化。原来的小型双流模型里，动作漂移下降时，闭环成功率的证据仍然很弱。<a href="docs/origins.md">旧结果、局限与来源</a></p>
+<p>于是把问题拆成三个可观测量。第一，<strong>优化方向</strong>：损失想怎样改变这一层？第二，<strong>样本组学习</strong>：一次更新在未见图像上改善哪一组？第三，<strong>隐藏表征</strong>：把分类头换掉后，另一个读出还能利用什么？同一个“通道”在这三处容易指代不同对象。后面的实验为每个问题指定一个测量。</p>
+</div>
+<div id="rg-003" class="cell code" data-execution_count="1" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:06.207985Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:06.207871Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:11.791048Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:11.790251Z&quot;}">
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (ROOT <span class="op">/</span> <span class="st">&quot;experiments&quot;</span> <span class="op">/</span> <span class="st">&quot;digits.py&quot;</span>).is_file(), <span class="st">&quot;请从项目根目录启动本 Notebook&quot;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> experiments.digits <span class="im">import</span> datasets, DigitNet, run, Q, LR</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> experiments.geometry <span class="im">import</span> mirror_frames, slope</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>torch.set_num_threads(<span class="dv">2</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>torch.use_deterministic_algorithms(<span class="va">True</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> records(filename):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> json.loads((ROOT <span class="op">/</span> <span class="st">&quot;results&quot;</span> <span class="op">/</span> filename).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Python&quot;</span>, sys.version.split()[<span class="dv">0</span>], <span class="st">&quot;· PyTorch&quot;</span>, torch.__version__)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>data, parts <span class="op">=</span> datasets()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;原图数&quot;</span>, {k: <span class="bu">len</span>(v) <span class="cf">for</span> k, v <span class="kw">in</span> parts.items()})</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(<span class="bu">set</span>(np.concatenate(<span class="bu">list</span>(parts.values())))) <span class="op">==</span> <span class="dv">1797</span></span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>Python 3.13.13 · PyTorch 2.12.0+cu130
+原图数 {&#39;source&#39;: 850, &#39;cal&#39;: 200, &#39;adapt&#39;: 300, &#39;probe&#39;: 150, &#39;test&#39;: 297}
+</code></pre>
+</div>
+</div>
+<div id="rg-004" class="cell markdown">
+<h3 id="2--制造一个可以单独改变的视觉因素">2 ·
+制造一个可以单独改变的视觉因素</h3>
+<p><code>load_digits</code> 提供 1,797 幅 8×8
+的真实手写图。取同一张图，把它放在 10×10
+的画布中央，在左边缘或右边缘加一根亮条。偶数的相符位置为左，奇数为右。模型始终预测
+0 到
+9。亮条最多提示奇偶，分不清同奇偶的五个数字。交换亮条位置后，笔迹和标签完全相同，因此可以成对测量模型是否依赖亮条。<a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">数据来源</a>
+· <a href="https://archive.ics.uci.edu/dataset/80/optical%2Brecognition%2Bof%2Bhandwritten%2Bdigits">图像采集与像素含义</a></p>
+<p>每一张原图只分到一个集合，再生成两个版本。源预训练里 97%
+的展示使用相符图；适配时计算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><msub><mi>L</mi><mi>M</mi></msub><mo>+</mo><mn>0.2</mn><msub><mi>L</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">0.8L_M+0.2L_m</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+代表相符组，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+代表冲突组。这个 0.2
+是目标的权重。冲突组均值与相符组均值均基于全体组内图像。测试集有 297
+张原图，两种呈现方式配对。这里按图像划分，无法据此推断新书写者上的表现。</p>
+</div>
+<div id="rg-005" class="cell code" data-execution_count="2" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:11.792597Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:11.792396Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:11.925283Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:11.924679Z&quot;}">
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a, b, y <span class="op">=</span> data[<span class="st">&quot;source&quot;</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">5</span>, figsize<span class="op">=</span>(<span class="fl">7.4</span>, <span class="fl">3.1</span>), layout<span class="op">=</span><span class="st">&quot;constrained&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, images <span class="kw">in</span> <span class="bu">enumerate</span>((a, b)):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        axes[i, j].imshow(images[j, <span class="dv">0</span>], cmap<span class="op">=</span><span class="st">&quot;gray&quot;</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">1</span>, interpolation<span class="op">=</span><span class="st">&quot;nearest&quot;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        axes[i, j].set_xticks([])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        axes[i, j].set_yticks([])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>, j].set_title(<span class="ss">f&quot;digit </span><span class="sc">{</span><span class="bu">int</span>(y[j])<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].set_ylabel(<span class="st">&quot;Aligned&quot;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_ylabel(<span class="st">&quot;Conflict&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div>
+<div class="output display_data">
+<p><img role="img" src="data:image/png;base64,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" /></p>
+</div>
+</div>
+<div id="rg-006" class="cell markdown">
+<h3 id="3--从零推到第一步">3 · 从零推到第一步</h3>
+<p>一层线性映射的输入是列向量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb R^d</annotation></semantics></math>，输出是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Wx</annotation></semantics></math>。矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>∂</mi><mi>L</mi><mi>/</mi><mi>∂</mi><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{ij}=\partial L/\partial W_{ij}</annotation></semantics></math>
+记录改变每个权重对损失的局部影响。两个同形矩阵的内积就是逐元素相乘再求和。一小步
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\Delta W</annotation></semantics></math>
+引起的损失改变近似为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mi>W</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\langle G,\Delta W\rangle_F</annotation></semantics></math>。因此沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">-G</annotation></semantics></math>
+迈步通常能降低损失。</p>
+<p>LoRA 把改变量写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">BA</annotation></semantics></math>。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+行，则任何输入先被压缩成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+个数，再由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+混到输出。我们令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>，使两份网络的初始输出完全相同；让
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+的行正交且单位长度，使方向比较拥有一致的尺度。缩放固定为 1。链式法则给出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>B</mi></msub><mi>L</mi><mo>=</mo><mi>G</mi><msup><mi>A</mi><mi>⊤</mi></msup><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>∇</mi><mi>A</mi></msub><mi>L</mi><mo>=</mo><msup><mi>B</mi><mi>⊤</mi></msup><mi>G</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla_B L=GA^\top,\ \nabla_A L=B^\top G=0</annotation></semantics></math>。无动量
+SGD 学习率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>，因此第一次更新在原权重坐标中<strong>恰好</strong>等于</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>W</mi><mo>=</mo><mi>−</mi><mi>η</mi><mi>G</mi><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><msup><mi>A</mi><mi>⊤</mi></msup><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>P</mi><mi>⊤</mi></msup><mo>=</mo><mi>P</mi><mo>=</mo><msup><mi>P</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta W=-\eta GP,\qquad P=A^\top A,\qquad P^\top=P=P^2.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+把输入投影回适配器能看到的方向。联合目标的每单位步长改善率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><mo>,</mo><mi>G</mi><mi>P</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>G</mi><mi>P</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">b(P)=\langle G,GP\rangle_F=\|GP\|_F^2</annotation></semantics></math>。这也决定真实权重的位移范数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><msqrt><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">\eta\sqrt{b(P)}</annotation></semantics></math>。少数组的改善率是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>G</mi><mi>m</mi></msub><mo>,</mo><mi>G</mi><mi>P</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">m(P)=\langle G_m,GP\rangle_F</annotation></semantics></math>。正数代表损失在这一点往下降。平均下降只固定了
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>，仍允许两个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+有不同符号。</p>
+</div>
+<div id="rg-007" class="cell markdown">
+<p><strong>先手算一次。</strong> 假设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G=\mathrm{diag}(2,1)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>m</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_m=\left(\begin{smallmatrix}0&amp;1/2\\1&amp;0\end{smallmatrix}\right)</annotation></semantics></math>。只保留一条斜线的信息。往右上或右下旋转
+45°，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mo>±</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>±</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">q_\pm=(1,\pm1)/\sqrt2</annotation></semantics></math>。两份更新的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">b=2.5</annotation></semantics></math>；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+分别为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1,-1</annotation></semantics></math>。下方用
+PyTorch
+真正对因子反向传播，再把损失换成一个局部二次函数观察小步长极限。这个例子证明损失方向<strong>可以</strong>翻转，尚未告诉我们实际图像上有多常见。</p>
+</div>
+<div id="rg-008" class="cell code" data-execution_count="3" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:11.926680Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:11.926425Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:11.953407Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:11.952774Z&quot;}">
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> torch.diag(torch.tensor([<span class="fl">2.</span>, <span class="fl">1.</span>], dtype<span class="op">=</span>torch.double))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Gm <span class="op">=</span> torch.tensor([[<span class="fl">0.</span>, <span class="fl">.5</span>], [<span class="fl">1.</span>, <span class="fl">0.</span>]], dtype<span class="op">=</span>torch.double)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Gmaj <span class="op">=</span> (G <span class="op">-</span> Q <span class="op">*</span> Gm) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> Q)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>toy <span class="op">=</span> mirror_frames(Gmaj, Gm, Q, <span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> (<span class="st">&quot;plus&quot;</span>, <span class="st">&quot;minus&quot;</span>):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> toy[name].T.detach().requires_grad_()</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    B <span class="op">=</span> torch.zeros(<span class="dv">2</span>, <span class="dv">1</span>, dtype<span class="op">=</span>torch.double, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    objective <span class="op">=</span> ((B <span class="op">@</span> A) <span class="op">*</span> G).<span class="bu">sum</span>()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    dA, dB <span class="op">=</span> torch.autograd.grad(objective, (A, B))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> eta <span class="kw">in</span> (<span class="fl">.1</span>, <span class="fl">.01</span>):</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        dW <span class="op">=</span> (B <span class="op">-</span> eta<span class="op">*</span>dB) <span class="op">@</span> (A <span class="op">-</span> eta<span class="op">*</span>dA)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        loss_change <span class="op">=</span> (Gm <span class="op">*</span> dW).<span class="bu">sum</span>() <span class="op">+</span> <span class="fl">.5</span> <span class="op">*</span> dW.square().<span class="bu">sum</span>()</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:5s}</span><span class="ss"> η=</span><span class="sc">{</span>eta<span class="sc">:.2f}</span><span class="ss">   联合预算=</span><span class="sc">{</span>slope(G,G,A.T)<span class="sc">:.2f}</span><span class="ss">   &quot;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f&quot;预测改善率=</span><span class="sc">{</span>slope(Gm,G,A.T)<span class="sc">:+.2f}</span><span class="ss">   实测改善/η=</span><span class="sc">{</span><span class="op">-</span>loss_change<span class="sc">.</span>item()<span class="op">/</span>eta<span class="sc">:+.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> dA.<span class="bu">abs</span>().<span class="bu">max</span>() <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(slope(G, G, toy[<span class="st">&quot;plus&quot;</span>]) <span class="op">-</span> slope(G, G, toy[<span class="st">&quot;minus&quot;</span>])) <span class="op">&lt;</span> <span class="fl">1e-12</span></span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>plus  η=0.10   联合预算=2.50   预测改善率=+1.00   实测改善/η=+0.8750
+plus  η=0.01   联合预算=2.50   预测改善率=+1.00   实测改善/η=+0.9875
+minus η=0.10   联合预算=2.50   预测改善率=-1.00   实测改善/η=-1.1250
+minus η=0.01   联合预算=2.50   预测改善率=-1.00   实测改善/η=-1.0125
+</code></pre>
+</div>
+</div>
+<div id="rg-009" class="cell markdown">
+<h3 id="4--怎样在几千个权重里找到这样的两条路">4 ·
+怎样在几千个权重里找到这样的两条路？</h3>
+<p>把联合梯度写成“从输入到输出”的矩阵。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mi>G</mi><mi>⊤</mi></msup><mi>G</mi></mrow><annotation encoding="application/x-tex">S=G^\top G</annotation></semantics></math>
+描述各个输入方向能接住多少联合梯度能量。它的前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+个正交特征向量组成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>，正好最大化联合下降。少数组的数据给出另一个对称矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>G</mi><mi>m</mi><mi>⊤</mi></msubsup><mi>G</mi><mo>+</mo><msup><mi>G</mi><mi>⊤</mi></msup><msub><mi>G</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T=(G_m^\top G+G^\top G_m)/2</annotation></semantics></math>。对称化不改变与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+的迹内积。看
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">TU</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+的正交补上的分量，就知道从联合主方向稍微偏出时，少数组最敏感的偏转方向在哪里。</p>
+<p>实现先在补空间内做奇异值分解。若交叉块为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi mathvariant="normal">Σ</mi><msup><mi>H</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">L\Sigma H^\top</annotation></semantics></math>，在补空间坐标取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msup><mi>H</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">LH^\top</annotation></semantics></math>
+得到单位正交伙伴
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>。使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mo>±</mo></msub><mo>=</mo><mi>U</mi><mrow><mi mathvariant="normal">cos</mi><mo>⁡</mo></mrow><mi>θ</mi><mo>±</mo><mi>V</mi><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">Q_\pm=U\cos\theta\pm V\sin\theta</annotation></semantics></math>
+两种输入基。因为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mi>⊤</mi></msup><mi>S</mi><mi>U</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V^\top S U=0</annotation></semantics></math>，两侧联合预算在<strong>任意</strong>角度相同；少数组则多出符号相反的交叉项。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>45</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta=45^\circ</annotation></semantics></math>，两侧改善率相差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>U</mi><msup><mi>U</mi><mi>⊤</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi><mi>U</mi><msub><mo stretchy="false" form="postfix">∥</mo><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">2\|(I-UU^\top)TU\|_*</annotation></semantics></math>，星号表示奇异值之和。这个差值可以来自“两侧都改善”。判断信息是否真的衰减还要比较各自的初始点。</p>
+<p><strong>一个值得继续研究的量级差异。</strong>
+从联合最优位置偏转一个很小的角度时，联合收益的损失
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+是角度的二阶量，少数组改善率的差却可以是一阶量，即正比于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>D</mi></msqrt><annotation encoding="application/x-tex">\sqrt D</annotation></semantics></math>。当上、下子空间的交叉项消失时，这个首项消失。截断谱隙为零时，甚至可以在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=0</annotation></semantics></math>
+就出现差异。<a href="docs/geometry.md">全局前沿、精确成立条件、退化情形和反例</a></p>
+<p>下面画出两维例子的整条轨迹。同一横坐标的上下两点拥有相同联合预算。真实网络的普通镜像族只采到全部可行子空间的一部分。</p>
+</div>
+<div id="rg-010" class="cell code" data-execution_count="4" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:11.954731Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:11.954613Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:12.194985Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:12.194396Z&quot;}">
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, np.pi<span class="op">/</span><span class="dv">2</span>, <span class="dv">161</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> toy_return(t):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> torch.tensor([[np.cos(t)], [np.sin(t)]], dtype<span class="op">=</span>torch.double)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> slope(G, G, w), slope(Gm, G, w)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>upper <span class="op">=</span> np.array([toy_return(t) <span class="cf">for</span> t <span class="kw">in</span> theta])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>lower <span class="op">=</span> np.array([toy_return(<span class="op">-</span>t) <span class="cf">for</span> t <span class="kw">in</span> theta])</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.2</span>), layout<span class="op">=</span><span class="st">&quot;constrained&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> path, label, color <span class="kw">in</span> [(upper, <span class="st">&quot;plus&quot;</span>, <span class="st">&quot;#147d76&quot;</span>), (lower, <span class="st">&quot;minus&quot;</span>, <span class="st">&quot;#b5532a&quot;</span>)]:</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="dv">4</span><span class="op">-</span>path[:,<span class="dv">0</span>], path[:,<span class="dv">1</span>], color<span class="op">=</span>color, label<span class="op">=</span>label)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, lw<span class="op">=</span><span class="fl">.8</span>, color<span class="op">=</span><span class="st">&quot;gray&quot;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">&quot;Joint budget sacrificed (D)&quot;</span>, ylabel<span class="op">=</span><span class="st">&quot;Minority improvement rate&quot;</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div>
+<div class="output display_data">
+<p><img role="img" src="data:image/png;base64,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" /></p>
+</div>
+</div>
+<div id="rg-011" class="cell markdown">
+<h3 id="5--把公式插进两种真实架构">5 · 把公式插进两种真实架构</h3>
+<p><strong>CNN。</strong> 两层空间卷积把 10×10 的图变成 5×5
+个位置，每个位置有 32 个特征。所有位置共用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>24</mn><mo>×</mo><mn>32</mn></mrow></msup></mrow><annotation encoding="application/x-tex">W\in\mathbb R^{24\times32}</annotation></semantics></math>，逐位置线性映射等价于
+1×1 卷积。其后还有 GELU 非线性、空间展开、48 维表征和十分类头。改变
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+会影响每个位置，分类读出保持冻结。</p>
+<p><strong>Transformer。</strong> 一个 2×2 patch 嵌入产生 25 个 32 维
+token。加入位置向量，经过四头自注意力与残差，再进入 32→64→32 的逐 token
+前馈网络。干预的是其第二个矩阵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>32</mn><mo>×</mo><mn>64</mn></mrow></msup></mrow><annotation encoding="application/x-tex">W\in\mathbb R^{32\times64}</annotation></semantics></math>。它后面还有残差相加、token
+平均、48 维表示和分类头。秩 2 指这次内部权重改变量的秩上限。token
+数、隐藏表示的秩或注意力头数不由这个 2 决定。<a href="experiments/digits.py">实际前向与训练代码</a></p>
+<p>下方先看矩阵形状，再从图像训练起重做两次实验。完整记录在相同数据划分上有
+8
+个种子；这里对第一个种子逐个核对两种方向。浮点平台不同会产生偏离；代码同时打印重跑与存档的差异。</p>
+</div>
+<div id="rg-012" class="cell code" data-execution_count="5" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:12.196673Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:12.196546Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:12.207047Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:12.206425Z&quot;}">
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> DigitNet(arch)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    logits, z <span class="op">=</span> model(data[<span class="st">&quot;source&quot;</span>][<span class="dv">0</span>][:<span class="dv">4</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>arch<span class="sc">:12s}</span><span class="ss">  W=</span><span class="sc">{</span><span class="bu">list</span>(model.layer.weight.shape)<span class="sc">}</span><span class="ss">  隐表示=</span><span class="sc">{</span><span class="bu">list</span>(z.shape)<span class="sc">}</span><span class="ss">  &quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f&quot;logits=</span><span class="sc">{</span><span class="bu">list</span>(logits.shape)<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn           W=[24, 32]  隐表示=[4, 48]  logits=[4, 10]
+transformer   W=[32, 64]  隐表示=[4, 48]  logits=[4, 10]
+</code></pre>
+</div>
+</div>
+<div id="rg-013" class="cell code" data-execution_count="6" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:12.209337Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:12.209218Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.697756Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.697108Z&quot;}">
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>main <span class="op">=</span> records(<span class="st">&quot;digits.json&quot;</span>)[<span class="st">&quot;runs&quot;</span>]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    replay <span class="op">=</span> run(arch, <span class="dv">11</span>, data)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    archived <span class="op">=</span> <span class="bu">next</span>(r <span class="cf">for</span> r <span class="kw">in</span> main <span class="cf">if</span> r[<span class="st">&quot;arch&quot;</span>] <span class="op">==</span> arch <span class="kw">and</span> r[<span class="st">&quot;seed&quot;</span>] <span class="op">==</span> <span class="dv">11</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> arm <span class="kw">in</span> (<span class="st">&quot;plus&quot;</span>, <span class="st">&quot;minus&quot;</span>):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        measured <span class="op">=</span> replay[<span class="st">&quot;arms&quot;</span>][arm][<span class="st">&quot;steps&quot;</span>][<span class="st">&quot;40&quot;</span>][<span class="st">&quot;minor&quot;</span>]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        saved <span class="op">=</span> archived[<span class="st">&quot;arms&quot;</span>][arm][<span class="st">&quot;steps&quot;</span>][<span class="st">&quot;40&quot;</span>][<span class="st">&quot;minor&quot;</span>]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>arch<span class="sc">:12s}</span><span class="ss"> </span><span class="sc">{</span>arm<span class="sc">:5s}</span><span class="ss">  重跑40步冲突CE=</span><span class="sc">{</span>measured<span class="sc">:.7f}</span><span class="ss">   与存档差=</span><span class="sc">{</span>measured<span class="op">-</span>saved<span class="sc">:+.2g}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn          plus   重跑40步冲突CE=0.3965400   与存档差=+0
+cnn          minus  重跑40步冲突CE=0.3932122   与存档差=+0
+</code></pre>
+</div>
+<div class="output stream stdout">
+<pre><code>transformer  plus   重跑40步冲突CE=2.1225414   与存档差=+0
+transformer  minus  重跑40步冲突CE=2.3904622   与存档差=+0
+</code></pre>
+</div>
+</div>
+<div id="rg-014" class="cell markdown">
+<h3 id="6--先锁定方向再看未见图像">6 · 先锁定方向，再看未见图像</h3>
+<p><strong>预测。</strong> 只用 200 张校准原图选方向，再用另 300
+张适配原图的梯度更新；测试集从始至终不参与方向选择和参数拟合。两个适配器从同一预训练网络出发，后续两个因子都可以学习。第
+1 步使用全适配集，第 2–40 步用相同的成对
+minibatch。测试终点为冲突组交叉熵差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mo>−</mo></msub><mo>−</mo><msub><mi>L</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">L_- - L_+</annotation></semantics></math>。正号代表
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>
+镜像较好。交叉熵取正确类别概率的负对数，能看到置信度的小变化；准确率只在第一名改变时变化。<a href="experiments/digits-protocol.md">首次设计</a></p>
+<p>表中的区间是对固定图像上的八个种子作配对 t
+区间，每行先在种子内相减。在八个种子下区间对分布形状敏感，另列出正差数和逐种子数据。两种架构训练前的冲突组准确率已相差很大，这项比较不能把效应差单独归因于注意力。</p>
+</div>
+<div id="rg-015" class="cell code" data-execution_count="7" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.699047Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.698913Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.705237Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.704541Z&quot;}">
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> t</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mean_ci(x):</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.asarray(x, <span class="bu">float</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    half <span class="op">=</span> t.ppf(<span class="fl">.975</span>, <span class="bu">len</span>(x)<span class="op">-</span><span class="dv">1</span>) <span class="op">*</span> x.std(ddof<span class="op">=</span><span class="dv">1</span>)<span class="op">/</span>np.sqrt(<span class="bu">len</span>(x))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (x.mean(), x.mean()<span class="op">-</span>half, x.mean()<span class="op">+</span>half)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> select(rows, arch):</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [r <span class="cf">for</span> r <span class="kw">in</span> rows <span class="cf">if</span> r[<span class="st">&quot;arch&quot;</span>] <span class="op">==</span> arch]</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> digit_gap(row, step, key):</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    arms <span class="op">=</span> row[<span class="st">&quot;arms&quot;</span>]</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> arms[<span class="st">&quot;minus&quot;</span>][<span class="st">&quot;steps&quot;</span>][<span class="bu">str</span>(step)][key] <span class="op">-</span> arms[<span class="st">&quot;plus&quot;</span>][<span class="st">&quot;steps&quot;</span>][<span class="bu">str</span>(step)][key]</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> select(main, arch)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(arch, <span class="st">&quot;初始冲突组准确率&quot;</span>, <span class="bu">round</span>(np.mean([r[<span class="st">&quot;baseline&quot;</span>][<span class="st">&quot;minor_acc&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rows]), <span class="dv">4</span>))</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> step <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">40</span>):</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>        d <span class="op">=</span> np.array([digit_gap(r, step, <span class="st">&quot;minor&quot;</span>) <span class="cf">for</span> r <span class="kw">in</span> rows])</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>        avg, lo, hi <span class="op">=</span> mean_ci(d)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>step<span class="sc">:2d}</span><span class="ss">步   平均差=</span><span class="sc">{</span>avg<span class="sc">:+.6f}</span><span class="ss">  95%区间 [</span><span class="sc">{</span>lo<span class="sc">:+.6f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:+.6f}</span><span class="ss">]   正差=</span><span class="sc">{</span><span class="bu">sum</span>(d<span class="op">&gt;</span><span class="dv">0</span>)<span class="sc">}</span><span class="ss">/8&quot;</span>)</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;  首步逐种子 ΔCE&quot;</span>, np.<span class="bu">round</span>([digit_gap(r, <span class="dv">1</span>, <span class="st">&quot;minor&quot;</span>) <span class="cf">for</span> r <span class="kw">in</span> rows], <span class="dv">6</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn 初始冲突组准确率 0.8645
+   1步   平均差=+0.000195  95%区间 [-0.000119, +0.000509]   正差=5/8
+   8步   平均差=+0.001800  95%区间 [-0.000618, +0.004219]   正差=5/8
+  40步   平均差=+0.006236  95%区间 [-0.003312, +0.015784]   正差=5/8
+  首步逐种子 ΔCE [-0.000185  0.000379  0.00015   0.000286 -0.000114 -0.000296  0.000742
+  0.0006  ]
+transformer 初始冲突组准确率 0.2681
+   1步   平均差=+0.005675  95%区间 [+0.003388, +0.007962]   正差=8/8
+   8步   平均差=+0.044120  95%区间 [+0.025550, +0.062691]   正差=8/8
+  40步   平均差=+0.195961  95%区间 [+0.124450, +0.267472]   正差=8/8
+  首步逐种子 ΔCE [0.008274 0.005498 0.003493 0.007051 0.002762 0.004079 0.003676 0.010566]
+</code></pre>
+</div>
+</div>
+<div id="rg-016" class="cell markdown">
+<p><strong>观察。</strong> Transformer 首步 8/8，40 步仍 8/8。CNN 首步
+5/8，均值接近零。把两种架构合成一次“成功率”会掩盖弱例。另有一个设计上的漏洞：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mo>+</mo></msub><mo>=</mo><msub><mi>b</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">b_+=b_-</annotation></semantics></math>
+对计算它的校准梯度精确成立。实际适配梯度换了图像，这个等式可能失效。看一看偏离有多大。</p>
+</div>
+<div id="rg-017" class="cell code" data-execution_count="8" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.707687Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.707565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.710887Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.710418Z&quot;}">
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> field <span class="kw">in</span> (<span class="st">&quot;cal_joint&quot;</span>, <span class="st">&quot;adapt_joint&quot;</span>):</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        deviations <span class="op">=</span> []</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> r <span class="kw">in</span> select(main, arch):</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>            p, m <span class="op">=</span> [r[<span class="st">&quot;arms&quot;</span>][arm][<span class="st">&quot;diagnostics&quot;</span>][field] <span class="cf">for</span> arm <span class="kw">in</span> (<span class="st">&quot;plus&quot;</span>, <span class="st">&quot;minus&quot;</span>)]</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>            deviations.append(<span class="bu">abs</span>(p<span class="op">-</span>m) <span class="op">/</span> ((p<span class="op">+</span>m)<span class="op">/</span><span class="dv">2</span>))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(arch, field, <span class="ss">f&quot;两侧联合预算相对偏差中位数 </span><span class="sc">{</span>np<span class="sc">.</span>median(deviations)<span class="sc">:.2%}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn cal_joint 两侧联合预算相对偏差中位数 0.00%
+cnn adapt_joint 两侧联合预算相对偏差中位数 33.00%
+transformer cal_joint 两侧联合预算相对偏差中位数 0.00%
+transformer adapt_joint 两侧联合预算相对偏差中位数 23.56%
+</code></pre>
+</div>
+</div>
+<div id="rg-018" class="cell markdown">
+<h3 id="7--追加一个真正配平实际步长的试验">7 ·
+追加一个真正配平实际步长的试验</h3>
+<p>上格偏差在 CNN 上的中位数约 33%，Transformer 约
+24%。解决办法很直接：从<strong>实际更新数据</strong>求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow></msub><annotation encoding="application/x-tex">G_{\mathrm{step}}</annotation></semantics></math>，以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow><mi>⊤</mi></msubsup><msub><mi>G</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{\mathrm{step}}^\top G_{\mathrm{step}}</annotation></semantics></math>
+构造联合主空间；从独立校准集估计少数组梯度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi>m</mi><mo>,</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><annotation encoding="application/x-tex">G_{m,\mathrm{cal}}</annotation></semantics></math>，用两者构造交叉矩阵。这样测试组仍未用来选方向，两侧实际步长也在同一训练批次上配平。有限步真实训练损失还会受到曲率影响。除既有种子外，再训练之前没有使用过的
+101–108 八个初始化。图像仍是原划分。<a href="experiments/step_protocol.md">追加试验设计</a> · <a href="experiments/step_check.py">实现</a></p>
+<p>这是一次样本外预测：选择方向时只知道训练和校准梯度，可以预测哪个方向会给测试集的冲突图带来更多改善。首要设置为秩
+2；另外保留秩 1、4。下面同时核对各方向权重位移与联合预算的相对误差。</p>
+</div>
+<div id="rg-019" class="cell code" data-execution_count="9" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.712020Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.711919Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.718303Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.717827Z&quot;}">
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>extra <span class="op">=</span> records(<span class="st">&quot;step_check.json&quot;</span>)[<span class="st">&quot;runs&quot;</span>]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cohort <span class="kw">in</span> (<span class="st">&quot;original&quot;</span>, <span class="st">&quot;new&quot;</span>):</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        rr <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> select(extra, arch) <span class="cf">if</span> r[<span class="st">&quot;cohort&quot;</span>] <span class="op">==</span> cohort]</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> rank <span class="kw">in</span> (<span class="st">&quot;1&quot;</span>, <span class="st">&quot;2&quot;</span>, <span class="st">&quot;4&quot;</span>):</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>            pairs <span class="op">=</span> [r[<span class="st">&quot;rank_pairs&quot;</span>][rank] <span class="cf">for</span> r <span class="kw">in</span> rr]</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            d <span class="op">=</span> np.array([p[<span class="st">&quot;plus&quot;</span>][<span class="st">&quot;test_gain&quot;</span>] <span class="op">-</span> p[<span class="st">&quot;minus&quot;</span>][<span class="st">&quot;test_gain&quot;</span>] <span class="cf">for</span> p <span class="kw">in</span> pairs])</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>            gaps <span class="op">=</span> [<span class="bu">max</span>(<span class="bu">abs</span>(p[<span class="st">&quot;plus&quot;</span>][k]<span class="op">-</span>p[<span class="st">&quot;minus&quot;</span>][k]) <span class="op">/</span> p[<span class="st">&quot;plus&quot;</span>][k] <span class="cf">for</span> p <span class="kw">in</span> pairs)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> k <span class="kw">in</span> (<span class="st">&quot;budget&quot;</span>,<span class="st">&quot;effective_step_norm&quot;</span>)]</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(arch, cohort, <span class="st">&quot;秩&quot;</span>, rank, <span class="ss">f&quot;ΔCE=</span><span class="sc">{</span>d<span class="sc">.</span>mean()<span class="sc">:+.6f}</span><span class="ss">  正差=</span><span class="sc">{</span><span class="bu">sum</span>(d<span class="op">&gt;</span><span class="dv">0</span>)<span class="sc">}</span><span class="ss">/8&quot;</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>                  <span class="ss">f&quot;  最大预算/步长相对差=</span><span class="sc">{</span>gaps[<span class="dv">0</span>]<span class="sc">:.1e}</span><span class="ss">/</span><span class="sc">{</span>gaps[<span class="dv">1</span>]<span class="sc">:.1e}</span><span class="ss">&quot;</span>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">assert</span> <span class="bu">max</span>(gaps) <span class="op">&lt;</span> <span class="fl">2e-5</span></span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn original 秩 1 ΔCE=+0.000308  正差=7/8  最大预算/步长相对差=1.6e-07/1.2e-07
+cnn original 秩 2 ΔCE=+0.000227  正差=8/8  最大预算/步长相对差=1.2e-07/1.1e-07
+cnn original 秩 4 ΔCE=+0.000121  正差=8/8  最大预算/步长相对差=1.2e-07/1.1e-07
+cnn new 秩 1 ΔCE=+0.000219  正差=7/8  最大预算/步长相对差=1.0e-07/1.1e-07
+cnn new 秩 2 ΔCE=+0.000347  正差=7/8  最大预算/步长相对差=3.7e-07/1.1e-07
+cnn new 秩 4 ΔCE=+0.000245  正差=8/8  最大预算/步长相对差=1.7e-07/1.0e-07
+transformer original 秩 1 ΔCE=+0.004588  正差=7/8  最大预算/步长相对差=1.3e-07/1.4e-07
+transformer original 秩 2 ΔCE=+0.004568  正差=8/8  最大预算/步长相对差=1.2e-07/1.3e-07
+transformer original 秩 4 ΔCE=+0.003002  正差=8/8  最大预算/步长相对差=1.2e-07/9.5e-08
+transformer new 秩 1 ΔCE=+0.005811  正差=8/8  最大预算/步长相对差=1.5e-07/1.2e-07
+transformer new 秩 2 ΔCE=+0.004480  正差=8/8  最大预算/步长相对差=1.7e-07/1.1e-07
+transformer new 秩 4 ΔCE=+0.002825  正差=8/8  最大预算/步长相对差=1.6e-07/1.3e-07
+</code></pre>
+</div>
+</div>
+<div id="rg-020" class="cell markdown">
+<p><strong>另一种解释。</strong> 方向是有意选出来的。实际使用随机 LoRA
+时，也许只要看捕获的联合梯度能量，已经能把方向排得很好。为此，每个检查点另抽
+24
+个随机正交方向。让三个分数分别给它们排序，再比较与一次真实更新后测试组改善排序的一致性。Spearman
+相关系数 +1 表示排序一致。这里按检查点算相关再取平均；把 24 个方向当成
+24 个独立训练模型会高估样本量。</p>
+<p>在新 CNN 种子上，有符号分数和联合能量几乎并列；旧 CNN
+种子上简单能量甚至更好。Transformer
+上有符号分数更有区分度。匹配预算可以制造分歧，不保证在所有自然随机方向里都需要复杂指标。</p>
+</div>
+<div id="rg-021" class="cell code" data-execution_count="10" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.719428Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.719309Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.722860Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.722330Z&quot;}">
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;架构 / 种子批次     联合能量    少数组自身能量   有符号改善率&quot;</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cohort <span class="kw">in</span> (<span class="st">&quot;original&quot;</span>,<span class="st">&quot;new&quot;</span>):</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        rr <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> select(extra, arch) <span class="cf">if</span> r[<span class="st">&quot;cohort&quot;</span>] <span class="op">==</span> cohort]</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        rho <span class="op">=</span> [np.mean([r[<span class="st">&quot;random_spearman&quot;</span>][k] <span class="cf">for</span> r <span class="kw">in</span> rr])</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> k <span class="kw">in</span> (<span class="st">&quot;budget&quot;</span>,<span class="st">&quot;group_energy&quot;</span>,<span class="st">&quot;forecast&quot;</span>)]</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>arch<span class="sc">:12s}</span><span class="ss"> </span><span class="sc">{</span>cohort<span class="sc">:9s}</span><span class="ss">&quot;</span>, <span class="op">*</span>[<span class="ss">f&quot;</span><span class="sc">{</span>v<span class="sc">:8.3f}</span><span class="ss">&quot;</span> <span class="cf">for</span> v <span class="kw">in</span> rho])</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>架构 / 种子批次     联合能量    少数组自身能量   有符号改善率
+cnn          original     0.929    0.878    0.870
+cnn          new          0.907    0.901    0.913
+transformer  original     0.922    0.902    0.979
+transformer  new          0.944    0.947    0.986
+</code></pre>
+</div>
+</div>
+<div id="rg-022" class="cell markdown">
+<h3 id="8--换个读出模型还记着数字吗">8 ·
+换个读出，模型还记着数字吗？</h3>
+<p>损失下降也许只是让原分类头更有信心。为查看中间的 48 维表示
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>，在另外
+150
+张<strong>相符</strong>图像上，用平方损失和固定岭惩罚拟合一个新读出，测试
+297
+张<strong>冲突</strong>图像的十分类准确率。先减去拟合数据的均值，再求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mi>⊤</mi></msup><mi>Z</mi><mo>+</mo><mi>λ</mi><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>Z</mi><mi>⊤</mi></msup><mi>Y</mi></mrow><annotation encoding="application/x-tex">W_{\mathrm{probe}}=(Z^\top Z+\lambda I)^{-1}Z^\top Y</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.01</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mi>⊤</mi></msup><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>48</mn></mrow><annotation encoding="application/x-tex">\lambda=0.01\,\mathrm{tr}(Z^\top Z)/48</annotation></semantics></math>。训练求解只用
+probe
+集。由于拟合图中仍有提示条，这个读出的成绩同时受表示和训练分布影响，只度量这种读出协议下跨标记的可用性。</p>
+<p>另测每张图换标记后的变化。对相符组按样本中心化，用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><msubsup><mi>z</mi><mi>i</mi><mi>M</mi></msubsup><mo>−</mo><msubsup><mi>z</mi><mi>i</mi><mi>m</mi></msubsup><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><msubsup><mi>z</mi><mi>i</mi><mi>M</mi></msubsup><mo>−</mo><msup><mover><mi>z</mi><mo accent="true">‾</mo></mover><mi>M</mi></msup><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_i\|z_i^{M}-z_i^{m}\|^2/\sum_i\|z_i^{M}-\bar z^{M}\|^2</annotation></semantics></math>
+衡量标记引起的相对位移。它对所有坐标一起缩放不敏感，对不等比例的坐标变化仍敏感。最后比较固定符号混合、随机正交及联合主方向三种对照。表中的
+mixed 保留一半的伙伴列符号，与两边拥有同样校准预算；top
+拥有更高联合预算；random 是随机正交秩 2。</p>
+</div>
+<div id="rg-023" class="cell code" data-execution_count="11" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.724182Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.724063Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.728081Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.727441Z&quot;}">
+<div class="sourceCode" id="cb20"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>, <span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    rr <span class="op">=</span> select(main, arch)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(arch, <span class="st">&quot;步40，各列依次为冲突CE / 原头准确率 / 新读出准确率 / 标记相对位移&quot;</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> arm <span class="kw">in</span> (<span class="st">&quot;baseline&quot;</span>, <span class="st">&quot;plus&quot;</span>, <span class="st">&quot;minus&quot;</span>, <span class="st">&quot;mixed&quot;</span>, <span class="st">&quot;top&quot;</span>, <span class="st">&quot;random&quot;</span>):</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        points <span class="op">=</span> [r[<span class="st">&quot;baseline&quot;</span>] <span class="cf">if</span> arm<span class="op">==</span><span class="st">&quot;baseline&quot;</span> <span class="cf">else</span> r[<span class="st">&quot;arms&quot;</span>][arm][<span class="st">&quot;steps&quot;</span>][<span class="st">&quot;40&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rr]</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>arm<span class="sc">:9s}</span><span class="ss">&quot;</span>, <span class="op">*</span>[<span class="ss">f&quot;</span><span class="sc">{</span>np<span class="sc">.</span>mean([x[k] <span class="cf">for</span> x <span class="kw">in</span> points])<span class="sc">:.4f}</span><span class="ss">&quot;</span> <span class="cf">for</span> k <span class="kw">in</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>                              (<span class="st">&quot;minor&quot;</span>,<span class="st">&quot;minor_acc&quot;</span>,<span class="st">&quot;probe_minor_acc&quot;</span>,<span class="st">&quot;cue_displacement&quot;</span>)])</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn 步40，各列依次为冲突CE / 原头准确率 / 新读出准确率 / 标记相对位移
+baseline  0.4584 0.8645 0.6460 0.1930
+plus      0.4239 0.8716 0.6591 0.1855
+minus     0.4301 0.8691 0.6515 0.1888
+mixed     0.4291 0.8712 0.6549 0.1868
+top       0.4112 0.8763 0.6595 0.1834
+random    0.4526 0.8649 0.6473 0.1920
+transformer 步40，各列依次为冲突CE / 原头准确率 / 新读出准确率 / 标记相对位移
+baseline  2.8609 0.2681 0.2252 0.8084
+plus      2.5360 0.2955 0.2374 0.7368
+minus     2.7320 0.2710 0.2239 0.8200
+mixed     2.6085 0.2891 0.2332 0.7619
+top       2.5246 0.3022 0.2323 0.7586
+random    2.8333 0.2715 0.2269 0.8064
+</code></pre>
+</div>
+</div>
+<div id="rg-024" class="cell markdown">
+<p>Transformer 正、负镜像的标记相对位移均值为 0.737 和
+0.820。新读出准确率为 23.74% 和 22.39%，相差 1.35
+个百分点；原头在相同两组模型上分别为 29.55% 和 27.10%。CNN
+的新读出准确率相差 0.76 个百分点。两种架构的联合主方向在第 40
+步平均冲突交叉熵都比正镜像更低。当前结果支持少数组学习和隐藏表征对标记的敏感性可以一同改变。独立任务的信息损失、最佳微调方法以及更长时期的表现都需要别的实验。</p>
+</div>
+<div id="rg-025" class="cell markdown">
+<h3 id="9--去掉人工提示条再看真实图像">9 ·
+去掉人工提示条，再看真实图像</h3>
+<p>CIFAR-10
+保留原来的十个类别。把飞机、汽车、船、卡车归入交通工具，其余六类归入动物。适配目标赋给车辆组的权重仍为
+0.2，官方测试集里车辆的真实比例为 0.4。第一批试验在 30,000
+张灰度图上训练五个
+CNN，然后在彩色图上适配。同一批校准图挑方向、独立彩色小批量做更新、10,000
+张官方测试图计分。它匹配的是校准预算。为了检验域偏移的影响，之后把源预训练也改为彩色。下面展示两个条件所有种子的车辆差值，同时检查第一步相对于初始点的准确率。<a href="docs/cifar-transfer.md">数据与复现</a></p>
+</div>
+<div id="rg-026" class="cell code" data-execution_count="12" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.729432Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.729313Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.734370Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.733891Z&quot;}">
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> src, filename <span class="kw">in</span> ((<span class="st">&quot;灰度&quot;</span>,<span class="st">&quot;cifar_transfer.json&quot;</span>), (<span class="st">&quot;彩色&quot;</span>,<span class="st">&quot;cifar_rgb_control.json&quot;</span>)):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    rr <span class="op">=</span> records(filename)[<span class="st">&quot;runs&quot;</span>]</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> step <span class="kw">in</span> (<span class="st">&quot;1&quot;</span>,<span class="st">&quot;20&quot;</span>,<span class="st">&quot;100&quot;</span>):</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>        pairs <span class="op">=</span> [[r[<span class="st">&quot;test&quot;</span>][arm][step][<span class="st">&quot;vehicles&quot;</span>][<span class="st">&quot;ce&quot;</span>] <span class="cf">for</span> arm <span class="kw">in</span> (<span class="st">&quot;plus&quot;</span>,<span class="st">&quot;minus&quot;</span>)] <span class="cf">for</span> r <span class="kw">in</span> rr]</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>        d <span class="op">=</span> np.array([m <span class="op">-</span> p <span class="cf">for</span> p, m <span class="kw">in</span> pairs])</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(src, <span class="st">&quot;步&quot;</span>, step, <span class="st">&quot;各个 ΔCE&quot;</span>, d.<span class="bu">round</span>(<span class="dv">5</span>), <span class="st">&quot;均值&quot;</span>, <span class="bu">round</span>(<span class="bu">float</span>(d.mean()),<span class="dv">5</span>))</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    accuracies <span class="op">=</span> [np.mean([r[<span class="st">&quot;test&quot;</span>][a][s][<span class="st">&quot;vehicles&quot;</span>][<span class="st">&quot;acc&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rr])</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>                  <span class="cf">for</span> a,s <span class="kw">in</span> ((<span class="st">&quot;plus&quot;</span>,<span class="st">&quot;0&quot;</span>),(<span class="st">&quot;plus&quot;</span>,<span class="st">&quot;1&quot;</span>),(<span class="st">&quot;minus&quot;</span>,<span class="st">&quot;1&quot;</span>))]</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;车辆准确率：初始、正镜像一步、负镜像一步&quot;</span>, np.<span class="bu">round</span>(accuracies,<span class="dv">4</span>))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>灰度 步 1 各个 ΔCE [0.04815 0.06765 0.06134 0.03771 0.04848] 均值 0.05266
+灰度 步 20 各个 ΔCE [0.14483 0.6723  0.33745 0.28652 0.20247] 均值 0.32871
+灰度 步 100 各个 ΔCE [-0.00216  0.19273  0.26372  0.11884  0.01771] 均值 0.11817
+车辆准确率：初始、正镜像一步、负镜像一步 [0.4264 0.4249 0.4168]
+彩色 步 1 各个 ΔCE [0.01537 0.00606 0.0053  0.00236 0.00777] 均值 0.00737
+彩色 步 20 各个 ΔCE [0.0713  0.0311  0.02083 0.00584 0.02771] 均值 0.03136
+彩色 步 100 各个 ΔCE [0.04232 0.02754 0.01186 0.00691 0.01078] 均值 0.01988
+车辆准确率：初始、正镜像一步、负镜像一步 [0.6216 0.6262 0.6236]
+</code></pre>
+</div>
+</div>
+<div id="rg-027" class="cell markdown">
+<p>灰度条件中第一步两侧的车辆准确率都下滑，正镜像保住了其中约 0.81
+个百分点。车辆 CE 首步排序在五次训练中都符合预测，第 100
+步有一次反转。同域彩色条件仍是
+5/5，但效应约缩小七倍。在这项自然组实验中，同一对象没有“车辆和动物”两种呈现方式，所以组损失差不能单独认定为某个视觉特征的增减。</p>
+</div>
+<div id="rg-028" class="cell markdown">
+<h3 id="10--在公开预训练的残差网络上直接量到少受伤">10 ·
+在公开预训练的残差网络上，直接量到“少受伤”</h3>
+<p>为了排除自训小模型独有的现象，把同样的问题交给 torchvision 的
+ImageNet ResNet-18。冻结预训练骨干，在 CIFAR-10
+的独立训练子集上拟合并冻结十分类读出。只更新最后阶段第一个残差块的
+<strong>1×1 跳连投影</strong>，主分支、归一化、相加后的
+ReLU、后续整块和分类读出仍实际参与前向传播。每次用互不相交的图像拟合读出、估计车辆梯度与构造真实训练步。五次抽样共用一个预训练权重和同一个官方测试集。<a href="https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html">官方权重与预处理</a>
+· <a href="docs/resnet-probe.md">完整协议和结果</a></p>
+<p>这次使用第 7
+节的严格预算匹配。预测是车辆测试损失在正镜像下低于负镜像。先问哪一侧更好，再问每一侧是否真的比初始模型好。</p>
+</div>
+<div id="rg-029" class="cell code" data-execution_count="13" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.735284Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.735190Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.739495Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.738799Z&quot;}">
+<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>resnet <span class="op">=</span> records(<span class="st">&quot;resnet_probe.json&quot;</span>)[<span class="st">&quot;runs&quot;</span>]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> field, group <span class="kw">in</span> ((<span class="st">&quot;ce&quot;</span>,<span class="st">&quot;vehicle&quot;</span>),(<span class="st">&quot;accuracy&quot;</span>,<span class="st">&quot;vehicle&quot;</span>),(<span class="st">&quot;ce&quot;</span>,<span class="st">&quot;animal&quot;</span>)):</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    means <span class="op">=</span> []</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> arm <span class="kw">in</span> (<span class="st">&quot;before&quot;</span>,<span class="st">&quot;plus&quot;</span>,<span class="st">&quot;minus&quot;</span>,<span class="st">&quot;top&quot;</span>):</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>        vals <span class="op">=</span> [r[<span class="st">&quot;before&quot;</span>][group][field] <span class="cf">if</span> arm<span class="op">==</span><span class="st">&quot;before&quot;</span> <span class="cf">else</span> r[<span class="st">&quot;frames&quot;</span>][arm][<span class="st">&quot;test&quot;</span>][group][field]</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> r <span class="kw">in</span> resnet]</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>        means.append(np.mean(vals))</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(group, field, <span class="st">&quot;初始 / 正 / 负 / 联合前二&quot;</span>, np.<span class="bu">round</span>(means,<span class="dv">6</span>))</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>diff <span class="op">=</span> [r[<span class="st">&quot;frames&quot;</span>][<span class="st">&quot;minus&quot;</span>][<span class="st">&quot;test&quot;</span>][<span class="st">&quot;vehicle&quot;</span>][<span class="st">&quot;ce&quot;</span>] <span class="op">-</span> r[<span class="st">&quot;frames&quot;</span>][<span class="st">&quot;plus&quot;</span>][<span class="st">&quot;test&quot;</span>][<span class="st">&quot;vehicle&quot;</span>][<span class="st">&quot;ce&quot;</span>]</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> r <span class="kw">in</span> resnet]</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;逐划分车辆 ΔCE&quot;</span>, np.<span class="bu">round</span>(diff,<span class="dv">6</span>))</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>absolute_harm <span class="op">=</span> [r[<span class="st">&quot;frames&quot;</span>][<span class="st">&quot;plus&quot;</span>][<span class="st">&quot;test&quot;</span>][<span class="st">&quot;vehicle&quot;</span>][<span class="st">&quot;ce&quot;</span>] <span class="op">&gt;</span> r[<span class="st">&quot;before&quot;</span>][<span class="st">&quot;vehicle&quot;</span>][<span class="st">&quot;ce&quot;</span>]</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>                 <span class="cf">for</span> r <span class="kw">in</span> resnet]</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;正镜像车辆 CE 相对初始上升&quot;</span>, <span class="bu">sum</span>(absolute_harm), <span class="st">&quot;/&quot;</span>, <span class="bu">len</span>(resnet))</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>vehicle ce 初始 / 正 / 负 / 联合前二 [0.431265 0.436007 0.440327 0.447361]
+vehicle accuracy 初始 / 正 / 负 / 联合前二 [0.87455 0.872   0.8718  0.86805]
+animal ce 初始 / 正 / 负 / 联合前二 [0.711133 0.696891 0.695744 0.686413]
+逐划分车辆 ΔCE [0.00452  0.003403 0.005538 0.003755 0.004385]
+正镜像车辆 CE 相对初始上升 5 / 5
+</code></pre>
+</div>
+</div>
+<div id="rg-030" class="cell markdown">
+<p>车辆 CE 从 0.43126 升到 0.43601（正）或
+0.44033（负）。五次抽样的相对排序都正确，同时五次正镜像的车辆 CE
+都比原来更高。联合前二让平均目标下降更多，车辆 CE 升至
+0.44736。这里有真实的任务损失恶化，也有几何方向对它的缓解。比较的两种镜像在车辆准确率上平均仅差
+0.02 个百分点。一步损失和准确率测到的东西并不完全相同。</p>
+</div>
+<div id="rg-031" class="cell markdown">
+<h3 id="11--换成服装标签方向优势还在吗">11 ·
+换成服装标签，方向优势还在吗？</h3>
+<p>数字上的探针仍在问同一个十分类问题。它无法回答“别的任务能否用上这些表示”。看到原实验后，我们锁定另一项测试：把数字模型冻结，用它们的
+48 维特征区分外套、鞋、包等十种服装。</p>
+<p>取 Fashion-MNIST 官方训练集每类 600 张、完整官方测试集 10,000 张。将
+28×28 面积平均缩小至 8×8，嵌入 10×10
+无标记画布。用训练特征的均值和标准差逐维标准化，然后以岭系数 0.01
+拟合服装分类读出。每个数字检查点分别比较初始、两镜像、联合前二与随机方向。<strong>事前判据</strong>要求平均准确率差为正且至少
+5/8
+种子为正，才记录该架构上出现方向一致性；八个模型共用同一套服装图像。这是已经知道数字结果后的跨任务追加检验。<a href="https://github.com/zalandoresearch/fashion-mnist">数据来源</a> ·
+<a href="docs/transfer-probe.md">设计、分类型结果与重跑</a></p>
+</div>
+<div id="rg-032" class="cell code" data-execution_count="14" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-06T01:34:14.740684Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-06T01:34:14.740586Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-06T01:34:14.747959Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-06T01:34:14.747295Z&quot;}">
+<div class="sourceCode" id="cb26"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>transfer <span class="op">=</span> records(<span class="st">&quot;transfer_probe.json&quot;</span>)[<span class="st">&quot;runs&quot;</span>]</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> arch <span class="kw">in</span> (<span class="st">&quot;cnn&quot;</span>,<span class="st">&quot;transformer&quot;</span>):</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    rr <span class="op">=</span> select(transfer, arch)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> correct(row, arm):</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Sum integer confusion counts to avoid treating roundoff as a win.</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.trace(np.asarray(row[<span class="st">&quot;arms&quot;</span>][arm][<span class="st">&quot;clean&quot;</span>][<span class="st">&quot;confusion_counts&quot;</span>]))</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.array([correct(r,<span class="st">&quot;plus&quot;</span>)<span class="op">-</span>correct(r,<span class="st">&quot;minus&quot;</span>) <span class="cf">for</span> r <span class="kw">in</span> rr])</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(arch, <span class="st">&quot;1万张无标记测试图上多判对的张数（逐种子）&quot;</span>, d)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;  平均准确率差（百分点）&quot;</span>, <span class="bu">round</span>(d.mean()<span class="op">/</span><span class="dv">100</span>,<span class="dv">5</span>), <span class="st">&quot;胜/平/负&quot;</span>,</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>          (<span class="bu">sum</span>(d<span class="op">&gt;</span><span class="dv">0</span>),<span class="bu">sum</span>(d<span class="op">==</span><span class="dv">0</span>),<span class="bu">sum</span>(d<span class="op">&lt;</span><span class="dv">0</span>)))</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> arm <span class="kw">in</span> (<span class="st">&quot;base&quot;</span>,<span class="st">&quot;plus&quot;</span>,<span class="st">&quot;minus&quot;</span>,<span class="st">&quot;top&quot;</span>,<span class="st">&quot;random&quot;</span>):</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> np.mean([r[<span class="st">&quot;arms&quot;</span>][arm][<span class="st">&quot;clean&quot;</span>][<span class="st">&quot;accuracy&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rr])</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>arm<span class="sc">:8s}</span><span class="ss"> </span><span class="sc">{</span>v<span class="sc">:.3%}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<div class="output stream stdout">
+<pre><code>cnn 1万张无标记测试图上多判对的张数（逐种子） [ 9 -7  2 -3 -6 17  2  0]
+  平均准确率差（百分点） 0.0175 胜/平/负 (np.int64(4), np.int64(1), np.int64(3))
+  base     70.584%
+  plus     70.551%
+  minus    70.534%
+  top      70.546%
+  random   70.556%
+transformer 1万张无标记测试图上多判对的张数（逐种子） [  8 -29 -14  47  40  16  21  32]
+  平均准确率差（百分点） 0.15125 胜/平/负 (np.int64(6), np.int64(0), np.int64(2))
+  base     58.060%
+  plus     58.322%
+  minus    58.171%
+  top      58.303%
+  random   58.100%
+</code></pre>
+</div>
+</div>
+<div id="rg-033" class="cell markdown">
+<p>CNN 平均只多 0.0175 个百分点，4 胜、1 平、3
+负，没有达到事前门槛。Transformer 平均多 0.15125 个百分点，6 胜、2
+负，但正镜像仅比联合前二方向多 0.0200
+个百分点。该结果把解释范围缩小了。可以操纵组别学习速度，也能在某些模型上改变提示条敏感性；这仍不足以把正镜像作为得到通用好表征的方法。服装图无标记、分辨率低、探针线性，这些都是该反证适用的条件。</p>
+</div>
+<div id="rg-034" class="cell markdown">
+<h3 id="12--怎样继续什么结果会改变项目排序">12 ·
+怎样继续，什么结果会改变项目排序？</h3>
+<p><strong>与最近工作的关系。</strong> LoRA-GA
+已从初始梯度的奇异向量构造适配器。近期 PivotLoRA
+讨论子空间方向何时重要，MARLA 用难例加权的激活协方差改善最差组，Fair PCA
+已刻画同一秩约束下的双迹权衡。本项目最有价值的候选贡献是固定一次真实训练的总体进展，用独立样本预判哪组承担损失，并向下游追踪预测在哪里失效。当前定向查新不能证明优先权。<a href="docs/related-work.md">17 篇原文与方法对照</a></p>
+<p><strong>我的项目判断。</strong> 三角 Flow Matching
+暂时更适合放在第二主项目位置。它能给出训练时条件与采样时条件错配后的总体分布预测，有解析反例，也有实测反转。本项目已经具备能在公开权重上复查的一步结论，跨任务证据却很小且有架构依赖。下一次提高它优先级的证据应当是：在看结果前，用可测的表征和任务关系，预测<strong>哪一项</strong>新任务会受损、哪一项会保留，并在公开预训练骨干与新的数据来源上同时命中。任务选择若只靠事后解释，项目应当保留为局部优化研究。<a href="docs/research-position.md">项目对比、证据与取舍</a></p>
+<p><strong>若转向 Mamba。</strong>
+选择性状态空间模型在每个位置写入输入，并让状态经过一系列输入相关的转移。用同一个未来递推来承接两种方向写入的状态，同时控制目标
+token、后续输入和读出，就能分开检验“写入时就弱”和“写进去了但之后衰减”。这一架构实验尚未运行。<a href="https://arxiv.org/html/2312.00752v2">原版 Mamba 的算法 2</a> · <a href="docs/research-position.md">可证伪的干预设计</a></p>
+<p><strong>检验是否真正掌握。</strong></p>
+<ol>
+<li>取上面二维例子的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta=0</annotation></semantics></math>。两种镜像重合，试着预测预算、组别改善率和二者差，再用第
+4 节的代码核对。</li>
+<li>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>m</mi></msub><mo>=</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">G_m=G</annotation></semantics></math>，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">T=S</annotation></semantics></math>。证明所有同预算的投影都产生同一组别改善率。解释为什么只有一条总体学习曲线无法检验组间竞争。</li>
+<li>从第 10
+节的原始数据里选一次抽样，分别用“相对另一方向”和“相对初始模型”给车辆交叉熵打分。说明为什么这两个判断可以同时成立。</li>
+<li>观察第 11 节：如果把全部 10,000 张测试图 × 八个种子当成 80,000
+个独立重复，哪些误差相关性就消失在统计里了？怎样通过新数据来源和新任务约束下次实验？</li>
+</ol>
+</div>
+</body>
+</html>

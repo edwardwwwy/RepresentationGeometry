@@ -1,0 +1,449 @@
+{
+  "checkpoint_sha256": {
+    "handover": "0ed49fffb31124a76d514466658c75b48ec3e6a0e14991e1360fdf27f715ec15"
+  },
+  "summary": {
+    "handover": {
+      "world": {
+        "before_plus_minus": [
+          0.054865840234975226,
+          0.05491605709221403,
+          0.054899756776244944
+        ],
+        "predicted_plus_wins": 2,
+        "plus_better_than_start": 1,
+        "minus_better_than_start": 3
+      },
+      "local_pull": {
+        "before_plus_minus": [
+          0.003904759971389393,
+          0.003830428896034283,
+          0.0038905391326976286
+        ],
+        "predicted_plus_wins": 5,
+        "plus_better_than_start": 5,
+        "minus_better_than_start": 6
+      },
+      "teacher16": {
+        "before_plus_minus": [
+          0.014386018823754608,
+          0.014447572741585452,
+          0.014561743649665003
+        ],
+        "predicted_plus_wins": 4,
+        "plus_better_than_start": 4,
+        "minus_better_than_start": 5
+      },
+      "expert_action": {
+        "before_plus_minus": [
+          0.02446295376173847,
+          0.02446467751865125,
+          0.02439856997866191
+        ],
+        "predicted_plus_wins": 2,
+        "plus_better_than_start": 2,
+        "minus_better_than_start": 3
+      },
+      "physical": {
+        "before_plus_minus": [
+          0.0054281894117593765,
+          0.0054319332508991165,
+          0.0054311982821673155
+        ],
+        "predicted_plus_wins": 3,
+        "plus_better_than_start": 3,
+        "minus_better_than_start": 3
+      },
+      "expert_calibration_correct": 4,
+      "rollouts": {
+        "ID": {
+          "n": 960,
+          "start": 245,
+          "plus": 248,
+          "minus": 251,
+          "plus_only": 14,
+          "minus_only": 17
+        },
+        "OOD": {
+          "n": 960,
+          "start": 121,
+          "plus": 127,
+          "minus": 128,
+          "plus_only": 8,
+          "minus_only": 9
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "handover",
+      "cohort_seed": 74001,
+      "before": {
+        "world": 0.05431092178423569,
+        "local_pull": 0.005263170376106244,
+        "teacher16": 0.011246087038645127,
+        "expert_action": 0.029519021476942985,
+        "physical": 0.0051591601222753525
+      },
+      "arms": {
+        "plus": {
+          "predicted_train_gain": 0.0004076247278143358,
+          "predicted_pull_gain": 0.00023104398247332988,
+          "actual_train_gain": 0.0003136356822021,
+          "displacement": 0.02764430083334446,
+          "test": {
+            "world": 0.05431895586692311,
+            "local_pull": 0.005094879652530053,
+            "teacher16": 0.011300628421545993,
+            "expert_action": 0.02974203047056591,
+            "physical": 0.005153604317456484
+          },
+          "predicted_expert_gain": 0.00034811149299995495
+        },
+        "minus": {
+          "predicted_train_gain": 0.0004076247550959889,
+          "predicted_pull_gain": -9.42901197221428e-05,
+          "actual_train_gain": 0.00029836855634736426,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.054282283925203956,
+            "local_pull": 0.005261974895842646,
+            "teacher16": 0.011180810389863906,
+            "expert_action": 0.029656110298485236,
+            "physical": 0.005131393671035767
+          },
+          "predicted_expert_gain": 4.831104361326748e-05
+        }
+      },
+      "rollouts": {
+        "ID": {
+          "n": 160,
+          "start": 47,
+          "plus": 51,
+          "minus": 50,
+          "plus_only": 3,
+          "minus_only": 2
+        },
+        "OOD": {
+          "n": 160,
+          "start": 19,
+          "plus": 21,
+          "minus": 20,
+          "plus_only": 1,
+          "minus_only": 0
+        }
+      }
+    },
+    {
+      "task": "handover",
+      "cohort_seed": 74002,
+      "before": {
+        "world": 0.05500220472276851,
+        "local_pull": 0.002946168483886494,
+        "teacher16": 0.011009544597543199,
+        "expert_action": 0.01853406219793351,
+        "physical": 0.005604668520390987
+      },
+      "arms": {
+        "plus": {
+          "predicted_train_gain": 0.0005480009126536812,
+          "predicted_pull_gain": 0.0004634982030615917,
+          "actual_train_gain": 0.00044392475441176055,
+          "displacement": 0.027644291520118713,
+          "test": {
+            "world": 0.055140983509166595,
+            "local_pull": 0.002882367218407996,
+            "teacher16": 0.01084553206605528,
+            "expert_action": 0.01878505908861786,
+            "physical": 0.005617627874016762
+          },
+          "predicted_expert_gain": -8.156585660873996e-05
+        },
+        "minus": {
+          "predicted_train_gain": 0.0005480009126536812,
+          "predicted_pull_gain": -7.86945708588768e-05,
+          "actual_train_gain": 0.0004595122479562064,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.055100396522902884,
+            "local_pull": 0.0029148001353151874,
+            "teacher16": 0.01094898666641964,
+            "expert_action": 0.018571240182464453,
+            "physical": 0.005603591911494732
+          },
+          "predicted_expert_gain": -2.675364575469373e-05
+        }
+      },
+      "rollouts": {
+        "ID": {
+          "n": 160,
+          "start": 45,
+          "plus": 42,
+          "minus": 45,
+          "plus_only": 2,
+          "minus_only": 5
+        },
+        "OOD": {
+          "n": 160,
+          "start": 16,
+          "plus": 17,
+          "minus": 17,
+          "plus_only": 1,
+          "minus_only": 1
+        }
+      }
+    },
+    {
+      "task": "handover",
+      "cohort_seed": 74003,
+      "before": {
+        "world": 0.05523499177525082,
+        "local_pull": 0.0028667264338160794,
+        "teacher16": 0.011437371600324302,
+        "expert_action": 0.020630353131600297,
+        "physical": 0.005508992820978165
+      },
+      "arms": {
+        "plus": {
+          "predicted_train_gain": 0.0005138538349659465,
+          "predicted_pull_gain": 0.00025077476316099864,
+          "actual_train_gain": 0.00041626190165212906,
+          "displacement": 0.02764429710805416,
+          "test": {
+            "world": 0.05531274442152304,
+            "local_pull": 0.0027532791262436782,
+            "teacher16": 0.011316696911642152,
+            "expert_action": 0.020112772469463223,
+            "physical": 0.005535646341741085
+          },
+          "predicted_expert_gain": 0.000444743322539976
+        },
+        "minus": {
+          "predicted_train_gain": 0.0005138537483990996,
+          "predicted_pull_gain": -9.566610466900784e-05,
+          "actual_train_gain": 0.0004097361976164379,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.05536886525927306,
+            "local_pull": 0.0028370195138975266,
+            "teacher16": 0.011346288189147138,
+            "expert_action": 0.020178866032677246,
+            "physical": 0.00555341225117445
+          },
+          "predicted_expert_gain": 0.0003619383028328986
+        }
+      },
+      "rollouts": {
+        "ID": {
+          "n": 160,
+          "start": 44,
+          "plus": 42,
+          "minus": 42,
+          "plus_only": 1,
+          "minus_only": 1
+        },
+        "OOD": {
+          "n": 160,
+          "start": 22,
+          "plus": 24,
+          "minus": 23,
+          "plus_only": 1,
+          "minus_only": 0
+        }
+      }
+    },
+    {
+      "task": "handover",
+      "cohort_seed": 74004,
+      "before": {
+        "world": 0.054725239479315256,
+        "local_pull": 0.004088829511801319,
+        "teacher16": 0.013712827046196106,
+        "expert_action": 0.022932906307257195,
+        "physical": 0.005220591090619564
+      },
+      "arms": {
+        "plus": {
+          "predicted_train_gain": 0.00048109244879921613,
+          "predicted_pull_gain": 0.000193313266133644,
+          "actual_train_gain": 0.0003896941469671844,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.05471569331317975,
+            "local_pull": 0.003998395366373851,
+            "teacher16": 0.013601419588216233,
+            "expert_action": 0.0229502330726421,
+            "physical": 0.00520684290677309
+          },
+          "predicted_expert_gain": 0.00015027833125118013
+        },
+        "minus": {
+          "predicted_train_gain": 0.00048109240256827876,
+          "predicted_pull_gain": -7.390869455424091e-05,
+          "actual_train_gain": 0.0003728731103668295,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.054748867645685095,
+            "local_pull": 0.004087626336413501,
+            "teacher16": 0.013702655413312516,
+            "expert_action": 0.02292632793117661,
+            "physical": 0.005223301704972982
+          },
+          "predicted_expert_gain": -5.5391129523585805e-05
+        }
+      },
+      "rollouts": {
+        "ID": {
+          "n": 160,
+          "start": 47,
+          "plus": 41,
+          "minus": 49,
+          "plus_only": 0,
+          "minus_only": 8
+        },
+        "OOD": {
+          "n": 160,
+          "start": 26,
+          "plus": 25,
+          "minus": 26,
+          "plus_only": 3,
+          "minus_only": 4
+        }
+      }
+    },
+    {
+      "task": "handover",
+      "cohort_seed": 74005,
+      "before": {
+        "world": 0.05448922369881378,
+        "local_pull": 0.003163347747871065,
+        "teacher16": 0.01856177236721755,
+        "expert_action": 0.027013419089091634,
+        "physical": 0.005541261751204729
+      },
+      "arms": {
+        "plus": {
+          "predicted_train_gain": 0.00036844553232081705,
+          "predicted_pull_gain": 0.0003255361030150162,
+          "actual_train_gain": 0.00025518852198729014,
+          "displacement": 0.027644295245409012,
+          "test": {
+            "world": 0.054561578751114816,
+            "local_pull": 0.0031755641829600565,
+            "teacher16": 0.018537466372917116,
+            "expert_action": 0.02708434910715568,
+            "physical": 0.005529892630875111
+          },
+          "predicted_expert_gain": -0.00016857900364753103
+        },
+        "minus": {
+          "predicted_train_gain": 0.00036844553232081705,
+          "predicted_pull_gain": -5.898192180669535e-05,
+          "actual_train_gain": 0.0002926957633462707,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.054477426981065946,
+            "local_pull": 0.0031524753503932986,
+            "teacher16": 0.01844579897622784,
+            "expert_action": 0.026869764044589496,
+            "physical": 0.005533645860850811
+          },
+          "predicted_expert_gain": 1.18036059466647e-05
+        }
+      },
+      "rollouts": {
+        "ID": {
+          "n": 160,
+          "start": 25,
+          "plus": 28,
+          "minus": 26,
+          "plus_only": 3,
+          "minus_only": 1
+        },
+        "OOD": {
+          "n": 160,
+          "start": 12,
+          "plus": 12,
+          "minus": 14,
+          "plus_only": 0,
+          "minus_only": 2
+        }
+      }
+    },
+    {
+      "task": "handover",
+      "cohort_seed": 74006,
+      "before": {
+        "world": 0.05543245994946725,
+        "local_pull": 0.005100317274855156,
+        "teacher16": 0.020348510292601374,
+        "expert_action": 0.028147960367605196,
+        "physical": 0.0055344621650874615
+      },
+      "arms": {
+        "plus": {
+          "predicted_train_gain": 0.0005374111369785989,
+          "predicted_pull_gain": 6.225703253580147e-05,
+          "actual_train_gain": 0.0004312704254213415,
+          "displacement": 0.027644295245409012,
+          "test": {
+            "world": 0.05544638669137688,
+            "local_pull": 0.005078087829690066,
+            "teacher16": 0.021083693089135935,
+            "expert_action": 0.028113620903462755,
+            "physical": 0.0055479854345321655
+          },
+          "predicted_expert_gain": 6.583170060602002e-05
+        },
+        "minus": {
+          "predicted_train_gain": 0.0005374111783647058,
+          "predicted_pull_gain": -6.556214254580949e-05,
+          "actual_train_gain": 0.00042055602874218473,
+          "displacement": 0.027644293382763863,
+          "test": {
+            "world": 0.05542070032333868,
+            "local_pull": 0.005089338564323611,
+            "teacher16": 0.021745922263018965,
+            "expert_action": 0.02818911138257843,
+            "physical": 0.005541844293475151
+          },
+          "predicted_expert_gain": -3.1897488238938666e-06
+        }
+      },
+      "rollouts": {
+        "ID": {
+          "n": 160,
+          "start": 37,
+          "plus": 44,
+          "minus": 39,
+          "plus_only": 5,
+          "minus_only": 0
+        },
+        "OOD": {
+          "n": 160,
+          "start": 26,
+          "plus": 28,
+          "minus": 28,
+          "plus_only": 2,
+          "minus_only": 2
+        }
+      }
+    }
+  ],
+  "config": {
+    "checkpoint_dir": "wam_reference",
+    "rank": 2,
+    "relative_weight_displacement": 0.005,
+    "rank_layer": "vid_out_head.base.weight",
+    "sigma": 1,
+    "training_criterion": "world pseudo-Huber",
+    "calibration_criterion": "one-step teacher velocity tangent squared",
+    "n_train_cal_test": [
+      80,
+      80,
+      128
+    ],
+    "independent_windows_per_trajectory": 1
+  }
+}

@@ -1,0 +1,1516 @@
+{
+  "date_local": "2026-12-06",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "config": {
+    "teacher_steps": 480,
+    "base_steps": 144,
+    "teacher_episodes": 200,
+    "base_episodes": 32,
+    "pretrain_batch": 64,
+    "teacher_seed": 11,
+    "base_seed": 22,
+    "rank": 4,
+    "adaptation_steps": 20,
+    "batch": 48,
+    "adaptation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "train_contexts": 256,
+    "test_contexts": 192,
+    "evaluate_episodes": 96
+  },
+  "methods": [
+    "SG1",
+    "E2E1",
+    "SG012",
+    "PAW_low",
+    "PAW_high",
+    "PAW_rotated_high"
+  ],
+  "definitions": {
+    "SG1": "World weight 1, action input detached.",
+    "E2E1": "World weight 1, action input attached; same forward graph and losses as SG1.",
+    "SG012": "World weight 0.12, action input detached.",
+    "PAW_low": "SG012 plus 1.4 times original teacher JVP penalty, sigma in [.05,.25].",
+    "PAW_high": "Same penalty, sigma in [.80,1].",
+    "PAW_rotated_high": "PAW_high with residual channel permutation shared across all seeds and steps; additional latent gradient norm matched to genuine JVP on the same batch.",
+    "teacher_plan_action_mse": "16-step frozen teacher endpoint with student versus teacher plan, paired same h and action noise.",
+    "heldout_gradient_cosine": "Before adaptation, cosine of combined first-minibatch training gradient with each independent test metric gradient in trainable parameter coordinates.",
+    "equal_step_delta_mse": "Realized change on the same independent test bank after subtracting 0.03 times the unit training gradient, before any AdamW step."
+  },
+  "sampling": "Fixed histories of base-student rollouts. Train and test use 64 disjoint initial-scene/noise trajectories, seeds 4501 and 8901, sampled uniformly across available history windows. Paired method RNG and initial rank-4 LoRA by adaptation seed; same pretraining once per task. Closed loop uses separate fixed 96-episode ID and OOD banks.",
+  "source_sha256": {
+    "wam_pipeline.py": "8ac34727b38f25e2c8c8fb821047e07a7c946894943a9066bf45bfe2b69878a0",
+    "models.py": "bb2a9b8960f98085bc44993e19a7dcfa822c0916f34a72b85d03be44731d5e11",
+    "envs.py": "5a2148e6d307c3882a521d4ed352e879f2c7404ecbb25c2b38abb9dfcc0b4c02"
+  },
+  "tasks": {
+    "cabinet": {
+      "initial": {
+        "world_mse": 0.304118275642395,
+        "action_mse": 0.04772056266665459,
+        "teacher_plan_action_mse": 0.023647792637348175,
+        "id_success": 0.052083333333333336,
+        "ood_success": 0.0
+      },
+      "teacher": {
+        "id_success": 0.0625,
+        "ood_success": 0.0
+      },
+      "rows": [
+        {
+          "method": "SG1",
+          "seed": 0,
+          "initial_train_grad_norm": 0.11759203672409058,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.22442522644996643,
+            "action_mse": 0.815455973148346,
+            "teacher_plan_action_mse": 0.00646281149238348
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.001128852367401123,
+            "action_mse": -0.003488779067993164,
+            "teacher_plan_action_mse": -1.5215948224067688e-05
+          },
+          "world_mse": 0.25773903727531433,
+          "action_mse": 0.0341230109333992,
+          "teacher_plan_action_mse": 0.022887498140335083,
+          "id_success": 0.041666666666666664,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "E2E1",
+          "seed": 0,
+          "initial_train_grad_norm": 0.1384795606136322,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.21802271902561188,
+            "action_mse": 0.7389569282531738,
+            "teacher_plan_action_mse": 0.20140253007411957
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0010852515697479248,
+            "action_mse": -0.0034141093492507935,
+            "teacher_plan_action_mse": -0.00046534463763237
+          },
+          "world_mse": 0.2733321189880371,
+          "action_mse": 0.03375609964132309,
+          "teacher_plan_action_mse": 0.025358721613883972,
+          "id_success": 0.03125,
+          "ood_success": 0.0
+        },
+        {
+          "method": "SG012",
+          "seed": 0,
+          "initial_train_grad_norm": 0.11248590052127838,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.03009928949177265,
+            "action_mse": 0.8506863117218018,
+            "teacher_plan_action_mse": -0.014640633948147297
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00015303492546081543,
+            "action_mse": -0.003567248582839966,
+            "teacher_plan_action_mse": 3.704242408275604e-05
+          },
+          "world_mse": 0.28204774856567383,
+          "action_mse": 0.03795216605067253,
+          "teacher_plan_action_mse": 0.02480846270918846,
+          "id_success": 0.010416666666666666,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "PAW_low",
+          "seed": 0,
+          "initial_train_grad_norm": 0.1373293399810791,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.12046228349208832,
+            "action_mse": 0.6957418322563171,
+            "teacher_plan_action_mse": 0.09751971811056137
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0005764961242675781,
+            "action_mse": -0.0031561553478240967,
+            "teacher_plan_action_mse": -0.00020126253366470337
+          },
+          "world_mse": 0.30419012904167175,
+          "action_mse": 0.03997935354709625,
+          "teacher_plan_action_mse": 0.027007615193724632,
+          "id_success": 0.020833333333333332,
+          "ood_success": 0.020833333333333332
+        },
+        {
+          "method": "PAW_high",
+          "seed": 0,
+          "initial_train_grad_norm": 0.11577105522155762,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.060856956988573074,
+            "action_mse": 0.8356968760490417,
+            "teacher_plan_action_mse": 0.04261096939444542
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.000305861234664917,
+            "action_mse": -0.003573372960090637,
+            "teacher_plan_action_mse": -0.00010118260979652405
+          },
+          "world_mse": 0.2940889596939087,
+          "action_mse": 0.041120391339063644,
+          "teacher_plan_action_mse": 0.028315123170614243,
+          "id_success": 0.03125,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "PAW_rotated_high",
+          "seed": 0,
+          "initial_train_grad_norm": 0.11488355696201324,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.062387846410274506,
+            "action_mse": 0.8387553691864014,
+            "teacher_plan_action_mse": 0.008517849259078503
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00031375885009765625,
+            "action_mse": -0.0035554170608520508,
+            "teacher_plan_action_mse": -2.0878389477729797e-05
+          },
+          "world_mse": 0.2850743234157562,
+          "action_mse": 0.03893423080444336,
+          "teacher_plan_action_mse": 0.02527925930917263,
+          "id_success": 0.010416666666666666,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "SG1",
+          "seed": 1,
+          "initial_train_grad_norm": 0.2343890368938446,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.08987773209810257,
+            "action_mse": 0.9149137735366821,
+            "teacher_plan_action_mse": -0.015318114310503006
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0004305839538574219,
+            "action_mse": -0.004201125353574753,
+            "teacher_plan_action_mse": 4.281476140022278e-05
+          },
+          "world_mse": 0.2616662085056305,
+          "action_mse": 0.03580453246831894,
+          "teacher_plan_action_mse": 0.023443367332220078,
+          "id_success": 0.010416666666666666,
+          "ood_success": 0.020833333333333332
+        },
+        {
+          "method": "E2E1",
+          "seed": 1,
+          "initial_train_grad_norm": 0.24889899790287018,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.08797001093626022,
+            "action_mse": 0.8884508609771729,
+            "teacher_plan_action_mse": 0.05372415855526924
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0004158616065979004,
+            "action_mse": -0.004375535994768143,
+            "teacher_plan_action_mse": -0.0001436583697795868
+          },
+          "world_mse": 0.2738589346408844,
+          "action_mse": 0.034027960151433945,
+          "teacher_plan_action_mse": 0.020829401910305023,
+          "id_success": 0.020833333333333332,
+          "ood_success": 0.020833333333333332
+        },
+        {
+          "method": "SG012",
+          "seed": 1,
+          "initial_train_grad_norm": 0.23267978429794312,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.00577447097748518,
+            "action_mse": 0.9225704669952393,
+            "teacher_plan_action_mse": -0.017053401097655296
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -2.720952033996582e-05,
+            "action_mse": -0.004198435693979263,
+            "teacher_plan_action_mse": 4.772655665874481e-05
+          },
+          "world_mse": 0.28395870327949524,
+          "action_mse": 0.03701078146696091,
+          "teacher_plan_action_mse": 0.024076392874121666,
+          "id_success": 0.010416666666666666,
+          "ood_success": 0.020833333333333332
+        },
+        {
+          "method": "PAW_low",
+          "seed": 1,
+          "initial_train_grad_norm": 0.24246330559253693,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.03839413821697235,
+            "action_mse": 0.8925132751464844,
+            "teacher_plan_action_mse": 0.022131958976387978
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0001800060272216797,
+            "action_mse": -0.004263937473297119,
+            "teacher_plan_action_mse": -6.39893114566803e-05
+          },
+          "world_mse": 0.29916253685951233,
+          "action_mse": 0.04130155220627785,
+          "teacher_plan_action_mse": 0.022350681945681572,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_high",
+          "seed": 1,
+          "initial_train_grad_norm": 0.23343892395496368,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.0140275489538908,
+            "action_mse": 0.9206615686416626,
+            "teacher_plan_action_mse": -0.007588408887386322
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -6.67572021484375e-05,
+            "action_mse": -0.004209775477647781,
+            "teacher_plan_action_mse": 2.1286308765411377e-05
+          },
+          "world_mse": 0.290485680103302,
+          "action_mse": 0.03810780867934227,
+          "teacher_plan_action_mse": 0.02115563675761223,
+          "id_success": 0.010416666666666666,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "PAW_rotated_high",
+          "seed": 1,
+          "initial_train_grad_norm": 0.23400670289993286,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.016366276890039444,
+            "action_mse": 0.9212828278541565,
+            "teacher_plan_action_mse": -0.00953985471278429
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -7.736682891845703e-05,
+            "action_mse": -0.0042237453162670135,
+            "teacher_plan_action_mse": 2.682209014892578e-05
+          },
+          "world_mse": 0.28671419620513916,
+          "action_mse": 0.03845212608575821,
+          "teacher_plan_action_mse": 0.02459820918738842,
+          "id_success": 0.010416666666666666,
+          "ood_success": 0.020833333333333332
+        },
+        {
+          "method": "SG1",
+          "seed": 2,
+          "initial_train_grad_norm": 0.11059141904115677,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.2338462918996811,
+            "action_mse": 0.68644118309021,
+            "teacher_plan_action_mse": 0.0011783649679273367
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0009796321392059326,
+            "action_mse": -0.0021471381187438965,
+            "teacher_plan_action_mse": -2.6598572731018066e-06
+          },
+          "world_mse": 0.26040273904800415,
+          "action_mse": 0.038974978029727936,
+          "teacher_plan_action_mse": 0.027597401291131973,
+          "id_success": 0.020833333333333332,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "E2E1",
+          "seed": 2,
+          "initial_train_grad_norm": 0.12188004702329636,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.19862529635429382,
+            "action_mse": 0.6543339490890503,
+            "teacher_plan_action_mse": 0.03319502994418144
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0008194148540496826,
+            "action_mse": -0.002072889357805252,
+            "teacher_plan_action_mse": -6.00665807723999e-05
+          },
+          "world_mse": 0.27106159925460815,
+          "action_mse": 0.04309723898768425,
+          "teacher_plan_action_mse": 0.03166155517101288,
+          "id_success": 0.03125,
+          "ood_success": 0.020833333333333332
+        },
+        {
+          "method": "SG012",
+          "seed": 2,
+          "initial_train_grad_norm": 0.10454130172729492,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.034986115992069244,
+            "action_mse": 0.718537449836731,
+            "teacher_plan_action_mse": -0.012164155952632427
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00014713406562805176,
+            "action_mse": -0.0022202245891094208,
+            "teacher_plan_action_mse": 2.9105693101882935e-05
+          },
+          "world_mse": 0.28825488686561584,
+          "action_mse": 0.04541724920272827,
+          "teacher_plan_action_mse": 0.03103093057870865,
+          "id_success": 0.020833333333333332,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "PAW_low",
+          "seed": 2,
+          "initial_train_grad_norm": 0.11986563354730606,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.10874076932668686,
+            "action_mse": 0.64930659532547,
+            "teacher_plan_action_mse": 0.11310072243213654
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0004361867904663086,
+            "action_mse": -0.0020659975707530975,
+            "teacher_plan_action_mse": -0.00026056356728076935
+          },
+          "world_mse": 0.3024680018424988,
+          "action_mse": 0.0471455417573452,
+          "teacher_plan_action_mse": 0.032300788909196854,
+          "id_success": 0.03125,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_high",
+          "seed": 2,
+          "initial_train_grad_norm": 0.10699469596147537,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.04067441076040268,
+            "action_mse": 0.7020690441131592,
+            "teacher_plan_action_mse": -0.005258496850728989
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0001640021800994873,
+            "action_mse": -0.0021615438163280487,
+            "teacher_plan_action_mse": 1.280568540096283e-05
+          },
+          "world_mse": 0.2945477068424225,
+          "action_mse": 0.04795917868614197,
+          "teacher_plan_action_mse": 0.03417269140481949,
+          "id_success": 0.020833333333333332,
+          "ood_success": 0.010416666666666666
+        },
+        {
+          "method": "PAW_rotated_high",
+          "seed": 2,
+          "initial_train_grad_norm": 0.10609845072031021,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.060864925384521484,
+            "action_mse": 0.7208030819892883,
+            "teacher_plan_action_mse": 0.002940295496955514
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00025454163551330566,
+            "action_mse": -0.002239357680082321,
+            "teacher_plan_action_mse": -7.465481758117676e-06
+          },
+          "world_mse": 0.29258623719215393,
+          "action_mse": 0.0475112646818161,
+          "teacher_plan_action_mse": 0.033781588077545166,
+          "id_success": 0.020833333333333332,
+          "ood_success": 0.010416666666666666
+        }
+      ]
+    },
+    "handover": {
+      "initial": {
+        "world_mse": 0.3315024971961975,
+        "action_mse": 0.10496477782726288,
+        "teacher_plan_action_mse": 0.06093849986791611,
+        "id_success": 0.0,
+        "ood_success": 0.0
+      },
+      "teacher": {
+        "id_success": 0.03125,
+        "ood_success": 0.0
+      },
+      "rows": [
+        {
+          "method": "SG1",
+          "seed": 0,
+          "initial_train_grad_norm": 0.1320083886384964,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.06579958647489548,
+            "action_mse": 0.5678320527076721,
+            "teacher_plan_action_mse": 0.02133765257894993
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00020802021026611328,
+            "action_mse": -0.0037115663290023804,
+            "teacher_plan_action_mse": -0.00018700212240219116
+          },
+          "world_mse": 0.2989548146724701,
+          "action_mse": 0.07721956074237823,
+          "teacher_plan_action_mse": 0.04636066406965256,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "E2E1",
+          "seed": 0,
+          "initial_train_grad_norm": 0.23425905406475067,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.16568481922149658,
+            "action_mse": 0.7135353088378906,
+            "teacher_plan_action_mse": 0.5203573703765869
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0003961622714996338,
+            "action_mse": -0.0038334056735038757,
+            "teacher_plan_action_mse": -0.0029296986758708954
+          },
+          "world_mse": 0.31634390354156494,
+          "action_mse": 0.07872769236564636,
+          "teacher_plan_action_mse": 0.05182760953903198,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "SG012",
+          "seed": 0,
+          "initial_train_grad_norm": 0.1300649642944336,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.008612165227532387,
+            "action_mse": 0.5666120052337646,
+            "teacher_plan_action_mse": 0.003940613009035587
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -2.6941299438476562e-05,
+            "action_mse": -0.0037116408348083496,
+            "teacher_plan_action_mse": -3.450363874435425e-05
+          },
+          "world_mse": 0.3288117051124573,
+          "action_mse": 0.07901539653539658,
+          "teacher_plan_action_mse": 0.05392047017812729,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_low",
+          "seed": 0,
+          "initial_train_grad_norm": 0.20792581140995026,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.10595908015966415,
+            "action_mse": 0.5737822651863098,
+            "teacher_plan_action_mse": 0.40651121735572815
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0002575218677520752,
+            "action_mse": -0.0032332688570022583,
+            "teacher_plan_action_mse": -0.002019118517637253
+          },
+          "world_mse": 0.3353423774242401,
+          "action_mse": 0.0824909508228302,
+          "teacher_plan_action_mse": 0.04336351156234741,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_high",
+          "seed": 0,
+          "initial_train_grad_norm": 0.1501648724079132,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.07101957499980927,
+            "action_mse": 0.6566919088363647,
+            "teacher_plan_action_mse": 0.3182314932346344
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00020208954811096191,
+            "action_mse": -0.004073046147823334,
+            "teacher_plan_action_mse": -0.002378057688474655
+          },
+          "world_mse": 0.33285054564476013,
+          "action_mse": 0.08136062324047089,
+          "teacher_plan_action_mse": 0.039586056023836136,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_rotated_high",
+          "seed": 0,
+          "initial_train_grad_norm": 0.1374361515045166,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.012622009962797165,
+            "action_mse": 0.5537280440330505,
+            "teacher_plan_action_mse": 0.017910592257976532
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -3.540515899658203e-05,
+            "action_mse": -0.0037026405334472656,
+            "teacher_plan_action_mse": -0.00016102194786071777
+          },
+          "world_mse": 0.3356453478336334,
+          "action_mse": 0.08042103052139282,
+          "teacher_plan_action_mse": 0.056081436574459076,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "SG1",
+          "seed": 1,
+          "initial_train_grad_norm": 0.11040356010198593,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.08146153390407562,
+            "action_mse": 0.48134613037109375,
+            "teacher_plan_action_mse": 0.03746802732348442
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00023886561393737793,
+            "action_mse": -0.002389192581176758,
+            "teacher_plan_action_mse": -0.00035108625888824463
+          },
+          "world_mse": 0.2914259135723114,
+          "action_mse": 0.07054506987333298,
+          "teacher_plan_action_mse": 0.03709939867258072,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "E2E1",
+          "seed": 1,
+          "initial_train_grad_norm": 0.16864396631717682,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.08540492504835129,
+            "action_mse": 0.34737011790275574,
+            "teacher_plan_action_mse": 0.1114409938454628
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00023123621940612793,
+            "action_mse": -0.002369225025177002,
+            "teacher_plan_action_mse": -0.0009971261024475098
+          },
+          "world_mse": 0.31267601251602173,
+          "action_mse": 0.08091765642166138,
+          "teacher_plan_action_mse": 0.048198163509368896,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "SG012",
+          "seed": 1,
+          "initial_train_grad_norm": 0.1082703173160553,
+          "heldout_gradient_cosine": {
+            "world_mse": -0.0017981977434828877,
+            "action_mse": 0.4818378984928131,
+            "teacher_plan_action_mse": 0.024088384583592415
+          },
+          "equal_step_delta_mse": {
+            "world_mse": 6.288290023803711e-06,
+            "action_mse": -0.0023149102926254272,
+            "teacher_plan_action_mse": -0.00022692978382110596
+          },
+          "world_mse": 0.32721245288848877,
+          "action_mse": 0.07138946652412415,
+          "teacher_plan_action_mse": 0.04490687698125839,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_low",
+          "seed": 1,
+          "initial_train_grad_norm": 0.23446419835090637,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.1245977059006691,
+            "action_mse": 0.4656655192375183,
+            "teacher_plan_action_mse": 0.38461050391197205
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0002828836441040039,
+            "action_mse": -0.003222428262233734,
+            "teacher_plan_action_mse": -0.0022895559668540955
+          },
+          "world_mse": 0.33514800667762756,
+          "action_mse": 0.07509370148181915,
+          "teacher_plan_action_mse": 0.03231864422559738,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_high",
+          "seed": 1,
+          "initial_train_grad_norm": 0.15930363535881042,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.1078481376171112,
+            "action_mse": 0.5218768119812012,
+            "teacher_plan_action_mse": 0.3665924370288849
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0002657473087310791,
+            "action_mse": -0.0034237727522850037,
+            "teacher_plan_action_mse": -0.002791956067085266
+          },
+          "world_mse": 0.3321191668510437,
+          "action_mse": 0.07576733082532883,
+          "teacher_plan_action_mse": 0.029199447482824326,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_rotated_high",
+          "seed": 1,
+          "initial_train_grad_norm": 0.12052194029092789,
+          "heldout_gradient_cosine": {
+            "world_mse": -0.005484143737703562,
+            "action_mse": 0.42442503571510315,
+            "teacher_plan_action_mse": 0.02049366571009159
+          },
+          "equal_step_delta_mse": {
+            "world_mse": 2.5987625122070312e-05,
+            "action_mse": -0.0022238940000534058,
+            "teacher_plan_action_mse": -0.00019272789359092712
+          },
+          "world_mse": 0.3326563835144043,
+          "action_mse": 0.07465872913599014,
+          "teacher_plan_action_mse": 0.04834293946623802,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "SG1",
+          "seed": 2,
+          "initial_train_grad_norm": 0.09955985844135284,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.1059073880314827,
+            "action_mse": 0.4875355660915375,
+            "teacher_plan_action_mse": 0.038072019815444946
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0003329813480377197,
+            "action_mse": -0.00293692946434021,
+            "teacher_plan_action_mse": -0.0003544613718986511
+          },
+          "world_mse": 0.29099026322364807,
+          "action_mse": 0.0717085525393486,
+          "teacher_plan_action_mse": 0.041855476796627045,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "E2E1",
+          "seed": 2,
+          "initial_train_grad_norm": 0.16808471083641052,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.15484818816184998,
+            "action_mse": 0.6275259256362915,
+            "teacher_plan_action_mse": 0.4861762225627899
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0004495978355407715,
+            "action_mse": -0.0043228790163993835,
+            "teacher_plan_action_mse": -0.0038762055337429047
+          },
+          "world_mse": 0.31258490681648254,
+          "action_mse": 0.07427596300840378,
+          "teacher_plan_action_mse": 0.046299099922180176,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "SG012",
+          "seed": 2,
+          "initial_train_grad_norm": 0.09647691994905472,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.014133401215076447,
+            "action_mse": 0.49476146697998047,
+            "teacher_plan_action_mse": 0.022689800709486008
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -4.398822784423828e-05,
+            "action_mse": -0.0029579997062683105,
+            "teacher_plan_action_mse": -0.00021284818649291992
+          },
+          "world_mse": 0.32507187128067017,
+          "action_mse": 0.07369011640548706,
+          "teacher_plan_action_mse": 0.05360116809606552,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_low",
+          "seed": 2,
+          "initial_train_grad_norm": 0.1860252171754837,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.19091205298900604,
+            "action_mse": 0.6752485036849976,
+            "teacher_plan_action_mse": 0.6385818123817444
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.0005107522010803223,
+            "action_mse": -0.004102542996406555,
+            "teacher_plan_action_mse": -0.004289977252483368
+          },
+          "world_mse": 0.3322419226169586,
+          "action_mse": 0.07755415141582489,
+          "teacher_plan_action_mse": 0.0398738756775856,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_high",
+          "seed": 2,
+          "initial_train_grad_norm": 0.12363601475954056,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.1180897206068039,
+            "action_mse": 0.6726454496383667,
+            "teacher_plan_action_mse": 0.4354274570941925
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00033918023109436035,
+            "action_mse": -0.004120677709579468,
+            "teacher_plan_action_mse": -0.0036066435277462006
+          },
+          "world_mse": 0.3292291760444641,
+          "action_mse": 0.07988786697387695,
+          "teacher_plan_action_mse": 0.03678012639284134,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        },
+        {
+          "method": "PAW_rotated_high",
+          "seed": 2,
+          "initial_train_grad_norm": 0.11458323150873184,
+          "heldout_gradient_cosine": {
+            "world_mse": 0.04718581959605217,
+            "action_mse": 0.39847055077552795,
+            "teacher_plan_action_mse": 0.020439129322767258
+          },
+          "equal_step_delta_mse": {
+            "world_mse": -0.00013682246208190918,
+            "action_mse": -0.0025429576635360718,
+            "teacher_plan_action_mse": -0.00019269436597824097
+          },
+          "world_mse": 0.33163896203041077,
+          "action_mse": 0.0755356103181839,
+          "teacher_plan_action_mse": 0.04670751094818115,
+          "id_success": 0.0,
+          "ood_success": 0.0
+        }
+      ]
+    }
+  },
+  "test_runtime_seconds": 71.53399539995007,
+  "original_budget_pretraining": {
+    "cabinet": {
+      "teacher_steps": 4800,
+      "base_steps": 600,
+      "batch": 256,
+      "expert_episodes": 900,
+      "narrow_expert_episodes": 140,
+      "teacher_seed": 11,
+      "base_seed": 22,
+      "encoder_seed": 42,
+      "full_dataset_seed": 101,
+      "narrow_dataset_seed": 202,
+      "evaluation_episodes": 160,
+      "evaluation_seed_id": 5000,
+      "evaluation_seed_ood": 5050,
+      "success": {
+        "teacher": {
+          "ID": 0.625,
+          "OOD": 0.21875
+        },
+        "base": {
+          "ID": 0.175,
+          "OOD": 0.0625
+        }
+      },
+      "runtime_seconds": 100.55615610000677
+    },
+    "handover": {
+      "teacher_steps": 4800,
+      "base_steps": 600,
+      "batch": 256,
+      "expert_episodes": 900,
+      "narrow_expert_episodes": 140,
+      "teacher_seed": 11,
+      "base_seed": 22,
+      "encoder_seed": 42,
+      "full_dataset_seed": 101,
+      "narrow_dataset_seed": 202,
+      "evaluation_episodes": 160,
+      "evaluation_seed_id": 5000,
+      "evaluation_seed_ood": 5050,
+      "success": {
+        "teacher": {
+          "ID": 0.65,
+          "OOD": 0.64375
+        },
+        "base": {
+          "ID": 0.3,
+          "OOD": 0.1
+        }
+      },
+      "runtime_seconds": 109.89070270000957
+    }
+  },
+  "original_budget_adaptation": {
+    "date": "2026-12-06",
+    "methods": [
+      "SG012",
+      "PAW_high",
+      "PAW_rotated_high",
+      "SG1",
+      "E2E1"
+    ],
+    "adaptation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "steps": 20,
+    "batch_size": 48,
+    "adaptation_optimizer": "AdamW(lr=.0022,weight_decay=.0001), clip global grad norm 2.",
+    "rank": 4,
+    "train_bank_seed": 4501,
+    "test_bank_seed": 8901,
+    "closed_loop_id_seed": 3910,
+    "closed_loop_ood_seed": 3960,
+    "episodes_per_bank": 96,
+    "tasks": {
+      "cabinet": {
+        "initial": {
+          "world_mse": 0.2924567759037018,
+          "action_mse": 0.04384712129831314,
+          "teacher_plan_action_mse": 0.024719446897506714,
+          "id_success": 0.23958333333333334,
+          "ood_success": 0.10416666666666667
+        },
+        "teacher": {
+          "id_success": 0.5416666666666666,
+          "ood_success": 0.20833333333333334
+        },
+        "rows": [
+          {
+            "method": "SG012",
+            "seed": 0,
+            "initial_train_grad_norm": 0.19155652821063995,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.04153949394822121,
+              "action_mse": 0.8769087791442871,
+              "teacher_plan_action_mse": 0.014866187237203121
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0005373358726501465,
+              "action_mse": -0.004413224756717682,
+              "teacher_plan_action_mse": -7.425621151924133e-05
+            },
+            "world_mse": 0.2205897867679596,
+            "action_mse": 0.041210584342479706,
+            "teacher_plan_action_mse": 0.019684627652168274,
+            "id_success": 0.1875,
+            "ood_success": 0.07291666666666667
+          },
+          {
+            "method": "PAW_high",
+            "seed": 0,
+            "initial_train_grad_norm": 0.19865618646144867,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.20443350076675415,
+              "action_mse": 0.8958775997161865,
+              "teacher_plan_action_mse": 0.14824730157852173
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.00261649489402771,
+              "action_mse": -0.004641890525817871,
+              "teacher_plan_action_mse": -0.0009483043104410172
+            },
+            "world_mse": 0.22338560223579407,
+            "action_mse": 0.04127549007534981,
+            "teacher_plan_action_mse": 0.020570259541273117,
+            "id_success": 0.19791666666666666,
+            "ood_success": 0.09375
+          },
+          {
+            "method": "PAW_rotated_high",
+            "seed": 0,
+            "initial_train_grad_norm": 0.19502173364162445,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.05204121023416519,
+              "action_mse": 0.8673718571662903,
+              "teacher_plan_action_mse": 0.02068842388689518
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0006598234176635742,
+              "action_mse": -0.004405435174703598,
+              "teacher_plan_action_mse": -0.00011334940791130066
+            },
+            "world_mse": 0.2267267405986786,
+            "action_mse": 0.0385768860578537,
+            "teacher_plan_action_mse": 0.02289421483874321,
+            "id_success": 0.21875,
+            "ood_success": 0.08333333333333333
+          },
+          {
+            "method": "SG1",
+            "seed": 0,
+            "initial_train_grad_norm": 0.2049141377210617,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.3389616310596466,
+              "action_mse": 0.8902820944786072,
+              "teacher_plan_action_mse": 0.16662751138210297
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.004320204257965088,
+              "action_mse": -0.004676304757595062,
+              "teacher_plan_action_mse": -0.0011414382606744766
+            },
+            "world_mse": 0.20191100239753723,
+            "action_mse": 0.045521195977926254,
+            "teacher_plan_action_mse": 0.02964870259165764,
+            "id_success": 0.09375,
+            "ood_success": 0.052083333333333336
+          },
+          {
+            "method": "E2E1",
+            "seed": 0,
+            "initial_train_grad_norm": 0.21921834349632263,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.3524243235588074,
+              "action_mse": 0.8218068480491638,
+              "teacher_plan_action_mse": 0.123562753200531
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.004490256309509277,
+              "action_mse": -0.004429969936609268,
+              "teacher_plan_action_mse": -0.0010170936584472656
+            },
+            "world_mse": 0.21377073228359222,
+            "action_mse": 0.04044400155544281,
+            "teacher_plan_action_mse": 0.02748551033437252,
+            "id_success": 0.15625,
+            "ood_success": 0.08333333333333333
+          },
+          {
+            "method": "SG012",
+            "seed": 1,
+            "initial_train_grad_norm": 0.2784672975540161,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.04216380417346954,
+              "action_mse": 0.8718123435974121,
+              "teacher_plan_action_mse": -0.011591651476919651
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.000667959451675415,
+              "action_mse": -0.004955146461725235,
+              "teacher_plan_action_mse": 6.322190165519714e-05
+            },
+            "world_mse": 0.2175997942686081,
+            "action_mse": 0.04431680962443352,
+            "teacher_plan_action_mse": 0.02163453958928585,
+            "id_success": 0.07291666666666667,
+            "ood_success": 0.052083333333333336
+          },
+          {
+            "method": "PAW_high",
+            "seed": 1,
+            "initial_train_grad_norm": 0.288239449262619,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.19691064953804016,
+              "action_mse": 0.8933328986167908,
+              "teacher_plan_action_mse": 0.1251683533191681
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0030712485313415527,
+              "action_mse": -0.005275614559650421,
+              "teacher_plan_action_mse": -0.0009912922978401184
+            },
+            "world_mse": 0.2204088419675827,
+            "action_mse": 0.04264706000685692,
+            "teacher_plan_action_mse": 0.020607981830835342,
+            "id_success": 0.125,
+            "ood_success": 0.041666666666666664
+          },
+          {
+            "method": "PAW_rotated_high",
+            "seed": 1,
+            "initial_train_grad_norm": 0.2800072729587555,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.05813531205058098,
+              "action_mse": 0.8734776973724365,
+              "teacher_plan_action_mse": 0.003858639858663082
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0009165108203887939,
+              "action_mse": -0.004995387047529221,
+              "teacher_plan_action_mse": -2.2921711206436157e-05
+            },
+            "world_mse": 0.22684311866760254,
+            "action_mse": 0.04525480791926384,
+            "teacher_plan_action_mse": 0.02468070387840271,
+            "id_success": 0.11458333333333333,
+            "ood_success": 0.052083333333333336
+          },
+          {
+            "method": "SG1",
+            "seed": 1,
+            "initial_train_grad_norm": 0.2937554717063904,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.30306392908096313,
+              "action_mse": 0.8751887083053589,
+              "teacher_plan_action_mse": 0.09579023718833923
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.004718184471130371,
+              "action_mse": -0.005178898572921753,
+              "teacher_plan_action_mse": -0.0008239485323429108
+            },
+            "world_mse": 0.201176717877388,
+            "action_mse": 0.047260671854019165,
+            "teacher_plan_action_mse": 0.0389556959271431,
+            "id_success": 0.09375,
+            "ood_success": 0.052083333333333336
+          },
+          {
+            "method": "E2E1",
+            "seed": 1,
+            "initial_train_grad_norm": 0.33992281556129456,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.4423976242542267,
+              "action_mse": 0.878983199596405,
+              "teacher_plan_action_mse": 0.37276965379714966
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.006785541772842407,
+              "action_mse": -0.005795534700155258,
+              "teacher_plan_action_mse": -0.0019220970571041107
+            },
+            "world_mse": 0.217015340924263,
+            "action_mse": 0.03834294527769089,
+            "teacher_plan_action_mse": 0.02189014106988907,
+            "id_success": 0.125,
+            "ood_success": 0.10416666666666667
+          },
+          {
+            "method": "SG012",
+            "seed": 2,
+            "initial_train_grad_norm": 0.1457657516002655,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.06428852677345276,
+              "action_mse": 0.735466480255127,
+              "teacher_plan_action_mse": 0.02560434676706791
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.000831902027130127,
+              "action_mse": -0.0033016204833984375,
+              "teacher_plan_action_mse": -0.0001838207244873047
+            },
+            "world_mse": 0.2211267203092575,
+            "action_mse": 0.043087705969810486,
+            "teacher_plan_action_mse": 0.023907583206892014,
+            "id_success": 0.14583333333333334,
+            "ood_success": 0.0625
+          },
+          {
+            "method": "PAW_high",
+            "seed": 2,
+            "initial_train_grad_norm": 0.16736742854118347,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.3671858012676239,
+              "action_mse": 0.7817169427871704,
+              "teacher_plan_action_mse": 0.2924247086048126
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.004634231328964233,
+              "action_mse": -0.0035725757479667664,
+              "teacher_plan_action_mse": -0.0010737106204032898
+            },
+            "world_mse": 0.2221723347902298,
+            "action_mse": 0.044953249394893646,
+            "teacher_plan_action_mse": 0.02475835755467415,
+            "id_success": 0.08333333333333333,
+            "ood_success": 0.052083333333333336
+          },
+          {
+            "method": "PAW_rotated_high",
+            "seed": 2,
+            "initial_train_grad_norm": 0.14857374131679535,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.06160620227456093,
+              "action_mse": 0.7195664644241333,
+              "teacher_plan_action_mse": 0.019989069551229477
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0007837414741516113,
+              "action_mse": -0.003245919942855835,
+              "teacher_plan_action_mse": -0.00011437013745307922
+            },
+            "world_mse": 0.22642500698566437,
+            "action_mse": 0.04381772503256798,
+            "teacher_plan_action_mse": 0.027674904093146324,
+            "id_success": 0.16666666666666666,
+            "ood_success": 0.010416666666666666
+          },
+          {
+            "method": "SG1",
+            "seed": 2,
+            "initial_train_grad_norm": 0.16869917511940002,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.47121933102607727,
+              "action_mse": 0.7613065838813782,
+              "teacher_plan_action_mse": 0.2239500731229782
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.005965977907180786,
+              "action_mse": -0.0034729652106761932,
+              "teacher_plan_action_mse": -0.000911245122551918
+            },
+            "world_mse": 0.19853205978870392,
+            "action_mse": 0.044766008853912354,
+            "teacher_plan_action_mse": 0.027017412707209587,
+            "id_success": 0.16666666666666666,
+            "ood_success": 0.010416666666666666
+          },
+          {
+            "method": "E2E1",
+            "seed": 2,
+            "initial_train_grad_norm": 0.2877715826034546,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.6242926716804504,
+              "action_mse": 0.7633950710296631,
+              "teacher_plan_action_mse": 0.6405819058418274
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.007725238800048828,
+              "action_mse": -0.003436245024204254,
+              "teacher_plan_action_mse": -0.0014932025223970413
+            },
+            "world_mse": 0.21243199706077576,
+            "action_mse": 0.04447951912879944,
+            "teacher_plan_action_mse": 0.027040962129831314,
+            "id_success": 0.052083333333333336,
+            "ood_success": 0.052083333333333336
+          }
+        ],
+        "checkpoint_sha256": "b0e4d601f3a27f02b13d031a18715abeb5bc10a6cb2a4544c39c59729131393a"
+      },
+      "handover": {
+        "initial": {
+          "world_mse": 0.2577524781227112,
+          "action_mse": 0.14942462742328644,
+          "teacher_plan_action_mse": 0.17425930500030518,
+          "id_success": 0.3020833333333333,
+          "ood_success": 0.052083333333333336
+        },
+        "teacher": {
+          "id_success": 0.65625,
+          "ood_success": 0.6875
+        },
+        "rows": [
+          {
+            "method": "SG012",
+            "seed": 0,
+            "initial_train_grad_norm": 0.32768750190734863,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.03378577530384064,
+              "action_mse": 0.637856662273407,
+              "teacher_plan_action_mse": 0.01717808097600937
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.00011092424392700195,
+              "action_mse": -0.013580843806266785,
+              "teacher_plan_action_mse": -0.0004649162292480469
+            },
+            "world_mse": 0.2589401304721832,
+            "action_mse": 0.07130609452724457,
+            "teacher_plan_action_mse": 0.12974564731121063,
+            "id_success": 0.17708333333333334,
+            "ood_success": 0.20833333333333334
+          },
+          {
+            "method": "PAW_high",
+            "seed": 0,
+            "initial_train_grad_norm": 0.36922454833984375,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.24265998601913452,
+              "action_mse": 0.7821488380432129,
+              "teacher_plan_action_mse": 0.33315515518188477
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0007722675800323486,
+              "action_mse": -0.01593656837940216,
+              "teacher_plan_action_mse": -0.009270161390304565
+            },
+            "world_mse": 0.26496919989585876,
+            "action_mse": 0.09725901484489441,
+            "teacher_plan_action_mse": 0.07212267816066742,
+            "id_success": 0.041666666666666664,
+            "ood_success": 0.03125
+          },
+          {
+            "method": "PAW_rotated_high",
+            "seed": 0,
+            "initial_train_grad_norm": 0.3422105312347412,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.05052827671170235,
+              "action_mse": 0.6214792132377625,
+              "teacher_plan_action_mse": 0.035929013043642044
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.00016131997108459473,
+              "action_mse": -0.013280555605888367,
+              "teacher_plan_action_mse": -0.0009636431932449341
+            },
+            "world_mse": 0.26285016536712646,
+            "action_mse": 0.07598406076431274,
+            "teacher_plan_action_mse": 0.14018948376178741,
+            "id_success": 0.19791666666666666,
+            "ood_success": 0.19791666666666666
+          },
+          {
+            "method": "SG1",
+            "seed": 0,
+            "initial_train_grad_norm": 0.32922881841659546,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.07667773216962814,
+              "action_mse": 0.6554499268531799,
+              "teacher_plan_action_mse": 0.046794429421424866
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.00025707483291625977,
+              "action_mse": -0.013903334736824036,
+              "teacher_plan_action_mse": -0.0012536942958831787
+            },
+            "world_mse": 0.24650751054286957,
+            "action_mse": 0.06852433830499649,
+            "teacher_plan_action_mse": 0.11791963875293732,
+            "id_success": 0.25,
+            "ood_success": 0.15625
+          },
+          {
+            "method": "E2E1",
+            "seed": 0,
+            "initial_train_grad_norm": 0.6051362156867981,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.39583316445350647,
+              "action_mse": 0.8210498690605164,
+              "teacher_plan_action_mse": 0.5973170399665833
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.001170128583908081,
+              "action_mse": -0.016274333000183105,
+              "teacher_plan_action_mse": -0.015714526176452637
+            },
+            "world_mse": 0.2566303014755249,
+            "action_mse": 0.0736268013715744,
+            "teacher_plan_action_mse": 0.11719781160354614,
+            "id_success": 0.28125,
+            "ood_success": 0.13541666666666666
+          },
+          {
+            "method": "SG012",
+            "seed": 1,
+            "initial_train_grad_norm": 0.4846664369106293,
+            "heldout_gradient_cosine": {
+              "world_mse": -0.014219347387552261,
+              "action_mse": 0.7635053396224976,
+              "teacher_plan_action_mse": -0.004655831027776003
+            },
+            "equal_step_delta_mse": {
+              "world_mse": 4.747509956359863e-05,
+              "action_mse": -0.018947243690490723,
+              "teacher_plan_action_mse": 0.00012926757335662842
+            },
+            "world_mse": 0.2585870027542114,
+            "action_mse": 0.07328467071056366,
+            "teacher_plan_action_mse": 0.12606780230998993,
+            "id_success": 0.11458333333333333,
+            "ood_success": 0.13541666666666666
+          },
+          {
+            "method": "PAW_high",
+            "seed": 1,
+            "initial_train_grad_norm": 0.5131592154502869,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.16027453541755676,
+              "action_mse": 0.8471797108650208,
+              "teacher_plan_action_mse": 0.22869282960891724
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0004963278770446777,
+              "action_mse": -0.02075769007205963,
+              "teacher_plan_action_mse": -0.005860835313796997
+            },
+            "world_mse": 0.26412269473075867,
+            "action_mse": 0.08552466332912445,
+            "teacher_plan_action_mse": 0.07934316247701645,
+            "id_success": 0.10416666666666667,
+            "ood_success": 0.041666666666666664
+          },
+          {
+            "method": "PAW_rotated_high",
+            "seed": 1,
+            "initial_train_grad_norm": 0.49600476026535034,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.004809592384845018,
+              "action_mse": 0.7507670521736145,
+              "teacher_plan_action_mse": 0.0010283439187332988
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -1.0013580322265625e-05,
+              "action_mse": -0.01873786747455597,
+              "teacher_plan_action_mse": -2.726912498474121e-05
+            },
+            "world_mse": 0.26291751861572266,
+            "action_mse": 0.08138859272003174,
+            "teacher_plan_action_mse": 0.1345278024673462,
+            "id_success": 0.11458333333333333,
+            "ood_success": 0.09375
+          },
+          {
+            "method": "SG1",
+            "seed": 1,
+            "initial_train_grad_norm": 0.4848831295967102,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.013696675188839436,
+              "action_mse": 0.7742399573326111,
+              "teacher_plan_action_mse": 0.01370671670883894
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -4.3332576751708984e-05,
+              "action_mse": -0.019177451729774475,
+              "teacher_plan_action_mse": -0.0003715306520462036
+            },
+            "world_mse": 0.24607868492603302,
+            "action_mse": 0.07849472761154175,
+            "teacher_plan_action_mse": 0.11519196629524231,
+            "id_success": 0.10416666666666667,
+            "ood_success": 0.13541666666666666
+          },
+          {
+            "method": "E2E1",
+            "seed": 1,
+            "initial_train_grad_norm": 0.7792173027992249,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.3785642385482788,
+              "action_mse": 0.8637259006500244,
+              "teacher_plan_action_mse": 0.5924873352050781
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0010474920272827148,
+              "action_mse": -0.020912572741508484,
+              "teacher_plan_action_mse": -0.015189498662948608
+            },
+            "world_mse": 0.25493118166923523,
+            "action_mse": 0.0784042626619339,
+            "teacher_plan_action_mse": 0.1311158388853073,
+            "id_success": 0.07291666666666667,
+            "ood_success": 0.08333333333333333
+          },
+          {
+            "method": "SG012",
+            "seed": 2,
+            "initial_train_grad_norm": 0.36377960443496704,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.029135284945368767,
+              "action_mse": 0.5866281986236572,
+              "teacher_plan_action_mse": 0.01267277356237173
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -9.623169898986816e-05,
+              "action_mse": -0.012557044625282288,
+              "teacher_plan_action_mse": -0.00034661591053009033
+            },
+            "world_mse": 0.25713926553726196,
+            "action_mse": 0.07163681089878082,
+            "teacher_plan_action_mse": 0.12415817379951477,
+            "id_success": 0.34375,
+            "ood_success": 0.40625
+          },
+          {
+            "method": "PAW_high",
+            "seed": 2,
+            "initial_train_grad_norm": 0.39826932549476624,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.2252064347267151,
+              "action_mse": 0.7348035573959351,
+              "teacher_plan_action_mse": 0.3214136064052582
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.000719219446182251,
+              "action_mse": -0.015397831797599792,
+              "teacher_plan_action_mse": -0.008717209100723267
+            },
+            "world_mse": 0.2641611397266388,
+            "action_mse": 0.0699739009141922,
+            "teacher_plan_action_mse": 0.06332209706306458,
+            "id_success": 0.3958333333333333,
+            "ood_success": 0.2916666666666667
+          },
+          {
+            "method": "PAW_rotated_high",
+            "seed": 2,
+            "initial_train_grad_norm": 0.37989163398742676,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.06803201884031296,
+              "action_mse": 0.570521354675293,
+              "teacher_plan_action_mse": 0.020651811733841896
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0002174973487854004,
+              "action_mse": -0.012271121144294739,
+              "teacher_plan_action_mse": -0.000567510724067688
+            },
+            "world_mse": 0.2630525827407837,
+            "action_mse": 0.07491176575422287,
+            "teacher_plan_action_mse": 0.14764687418937683,
+            "id_success": 0.4375,
+            "ood_success": 0.2604166666666667
+          },
+          {
+            "method": "SG1",
+            "seed": 2,
+            "initial_train_grad_norm": 0.3651624321937561,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.0703686848282814,
+              "action_mse": 0.6005778908729553,
+              "teacher_plan_action_mse": 0.03524241968989372
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.0002352893352508545,
+              "action_mse": -0.012837067246437073,
+              "teacher_plan_action_mse": -0.000971868634223938
+            },
+            "world_mse": 0.24493201076984406,
+            "action_mse": 0.0680471882224083,
+            "teacher_plan_action_mse": 0.11539719998836517,
+            "id_success": 0.46875,
+            "ood_success": 0.4270833333333333
+          },
+          {
+            "method": "E2E1",
+            "seed": 2,
+            "initial_train_grad_norm": 0.6800503134727478,
+            "heldout_gradient_cosine": {
+              "world_mse": 0.3642970621585846,
+              "action_mse": 0.7921832799911499,
+              "teacher_plan_action_mse": 0.5895171761512756
+            },
+            "equal_step_delta_mse": {
+              "world_mse": -0.001067429780960083,
+              "action_mse": -0.016099795699119568,
+              "teacher_plan_action_mse": -0.015513882040977478
+            },
+            "world_mse": 0.2574770152568817,
+            "action_mse": 0.07686689496040344,
+            "teacher_plan_action_mse": 0.13545666635036469,
+            "id_success": 0.15625,
+            "ood_success": 0.125
+          }
+        ],
+        "checkpoint_sha256": "0ed49fffb31124a76d514466658c75b48ec3e6a0e14991e1360fdf27f715ec15"
+      }
+    },
+    "runtime_seconds": 62.83826610003598
+  }
+}

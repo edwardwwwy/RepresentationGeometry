@@ -1,0 +1,361 @@
+{
+  "weights": "IMAGENET1K_V1",
+  "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "adapted_layer": "layer4.0.downsample.0",
+  "rank": 2,
+  "step_size": 0.05,
+  "vehicle_weight": 0.2,
+  "readout_l2": 0.1,
+  "readout_images_per_class": 128,
+  "calibration_images_per_vehicle_class": 64,
+  "step_images_per_class": 32,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "torch": "2.12.0+cu130",
+  "torchvision": "0.27.0+cu130",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "runs": [
+    {
+      "seed": 101,
+      "split_sha256_le64": {
+        "readout": "eeef468f049998499291979e080f321074d720c1ab13e87887aff85d30ebcb41",
+        "calibration": "9af811a27a1148311f2890e79b47658b9804d28d2e2ab73844cbc9a73ae93ffc",
+        "step": "3d7de052178f154f0ebdcbda4c5a7655699624d2b5d6618692080112fc212115"
+      },
+      "step_gradient_norm_sq": 1.1137828826904297,
+      "before": {
+        "vehicle": {
+          "ce": 0.43289409605199036,
+          "accuracy": 0.86925
+        },
+        "animal": {
+          "ce": 0.7096068181949279,
+          "accuracy": 0.7546666666666666
+        },
+        "mixture_ce": 0.6542642737663404
+      },
+      "frames": {
+        "plus": {
+          "actual_budget": 0.489169180393219,
+          "calibration_vehicle_slope": -0.06744492053985596,
+          "test": {
+            "vehicle": {
+              "ce": 0.43574196006925925,
+              "accuracy": 0.8675
+            },
+            "animal": {
+              "ce": 0.6944555989953708,
+              "accuracy": 0.7606666666666666
+            },
+            "mixture_ce": 0.6427128712101485
+          }
+        },
+        "minus": {
+          "actual_budget": 0.489169180393219,
+          "calibration_vehicle_slope": -0.1650649756193161,
+          "test": {
+            "vehicle": {
+              "ce": 0.44026228635723963,
+              "accuracy": 0.86725
+            },
+            "animal": {
+              "ce": 0.6936272572662758,
+              "accuracy": 0.7616666666666666
+            },
+            "mixture_ce": 0.6429542630844687
+          }
+        },
+        "top": {
+          "actual_budget": 0.9685452580451965,
+          "calibration_vehicle_slope": -0.2332412749528885,
+          "test": {
+            "vehicle": {
+              "ce": 0.4454188142267958,
+              "accuracy": 0.8635
+            },
+            "animal": {
+              "ce": 0.6850829574195668,
+              "accuracy": 0.7645
+            },
+            "mixture_ce": 0.6371501287810126
+          }
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "split_sha256_le64": {
+        "readout": "ef1652b88e89564c56ec2e30ad272f71dd317d389c17a1ae4b39afaacf1473c1",
+        "calibration": "6db78980f34dee1e727b7fe7cd4dac6812dfdac53952477d7c6a84f65546972f",
+        "step": "0c1ed0b442764833ead9940d6d155f1c8e6a5cb87b6df878b8be81da7fa1a7c4"
+      },
+      "step_gradient_norm_sq": 0.8175438642501831,
+      "before": {
+        "vehicle": {
+          "ce": 0.421416855675081,
+          "accuracy": 0.8775000000000001
+        },
+        "animal": {
+          "ce": 0.7063987574435686,
+          "accuracy": 0.7603333333333333
+        },
+        "mixture_ce": 0.6494023770898711
+      },
+      "frames": {
+        "plus": {
+          "actual_budget": 0.3434794545173645,
+          "calibration_vehicle_slope": -0.031407784670591354,
+          "test": {
+            "vehicle": {
+              "ce": 0.4222806646239915,
+              "accuracy": 0.8765000000000001
+            },
+            "animal": {
+              "ce": 0.6944274450293099,
+              "accuracy": 0.7636666666666666
+            },
+            "mixture_ce": 0.6399980889482462
+          }
+        },
+        "minus": {
+          "actual_budget": 0.3434794843196869,
+          "calibration_vehicle_slope": -0.1047934889793396,
+          "test": {
+            "vehicle": {
+              "ce": 0.4256832971427939,
+              "accuracy": 0.877
+            },
+            "animal": {
+              "ce": 0.6937319605437351,
+              "accuracy": 0.7651666666666667
+            },
+            "mixture_ce": 0.6401222278635469
+          }
+        },
+        "top": {
+          "actual_budget": 0.6780537962913513,
+          "calibration_vehicle_slope": -0.13902005553245544,
+          "test": {
+            "vehicle": {
+              "ce": 0.427780294294731,
+              "accuracy": 0.8735
+            },
+            "animal": {
+              "ce": 0.6840669873519061,
+              "accuracy": 0.7676666666666666
+            },
+            "mixture_ce": 0.6328096487404711
+          }
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "split_sha256_le64": {
+        "readout": "15463bdfdbdbff79a24ac591f2fd72c78b5313a7c22fb80acee49fc603b46163",
+        "calibration": "d399ff96247249041a369e9bfc24badef38ba6306babda6c666f92cb4c8f96de",
+        "step": "aeaba0cf586b6dadb161b3195f45a4255d5bef13396b80dfcc5dca1c55004f96"
+      },
+      "step_gradient_norm_sq": 1.2139638662338257,
+      "before": {
+        "vehicle": {
+          "ce": 0.4212857105395451,
+          "accuracy": 0.88
+        },
+        "animal": {
+          "ce": 0.7200050890722389,
+          "accuracy": 0.7636666666666666
+        },
+        "mixture_ce": 0.6602612133657002
+      },
+      "frames": {
+        "plus": {
+          "actual_budget": 0.5367014408111572,
+          "calibration_vehicle_slope": -0.20590536296367645,
+          "test": {
+            "vehicle": {
+              "ce": 0.43314477569929294,
+              "accuracy": 0.8745
+            },
+            "animal": {
+              "ce": 0.7015335552455605,
+              "accuracy": 0.7668333333333333
+            },
+            "mixture_ce": 0.647855799336307
+          }
+        },
+        "minus": {
+          "actual_budget": 0.5367014408111572,
+          "calibration_vehicle_slope": -0.3082791566848755,
+          "test": {
+            "vehicle": {
+              "ce": 0.43868267601163824,
+              "accuracy": 0.87375
+            },
+            "animal": {
+              "ce": 0.7005311603910134,
+              "accuracy": 0.7673333333333333
+            },
+            "mixture_ce": 0.6481614635151385
+          }
+        },
+        "top": {
+          "actual_budget": 1.060963749885559,
+          "calibration_vehicle_slope": -0.5108737945556641,
+          "test": {
+            "vehicle": {
+              "ce": 0.45409430579799664,
+              "accuracy": 0.86975
+            },
+            "animal": {
+              "ce": 0.688964658285171,
+              "accuracy": 0.7653333333333333
+            },
+            "mixture_ce": 0.6419905877877361
+          }
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "split_sha256_le64": {
+        "readout": "be9f2affa1d89c93855f44681eaec9e7dfbaae60683583c9739d7057108f4adb",
+        "calibration": "c6e51a7dd9c93c5cecff143f39d34edc6730fe3f6d4dc008f09e4445cb34b1b4",
+        "step": "45abb5b549ec530efa1ab5906fb4ec6679c4c7237097ada6cf98d490358d8f47"
+      },
+      "step_gradient_norm_sq": 1.1141384840011597,
+      "before": {
+        "vehicle": {
+          "ce": 0.43620352389394246,
+          "accuracy": 0.8725
+        },
+        "animal": {
+          "ce": 0.7046794522360675,
+          "accuracy": 0.7686666666666666
+        },
+        "mixture_ce": 0.6509842665676426
+      },
+      "frames": {
+        "plus": {
+          "actual_budget": 0.4916532039642334,
+          "calibration_vehicle_slope": -0.061833951622247696,
+          "test": {
+            "vehicle": {
+              "ce": 0.4409540815202854,
+              "accuracy": 0.86925
+            },
+            "animal": {
+              "ce": 0.6909060880633624,
+              "accuracy": 0.771
+            },
+            "mixture_ce": 0.6409156867547471
+          }
+        },
+        "minus": {
+          "actual_budget": 0.4916532039642334,
+          "calibration_vehicle_slope": -0.15616467595100403,
+          "test": {
+            "vehicle": {
+              "ce": 0.4447088834512906,
+              "accuracy": 0.86975
+            },
+            "animal": {
+              "ce": 0.6895008883342331,
+              "accuracy": 0.7716666666666666
+            },
+            "mixture_ce": 0.6405424873576446
+          }
+        },
+        "top": {
+          "actual_budget": 0.9738084673881531,
+          "calibration_vehicle_slope": -0.21924050152301788,
+          "test": {
+            "vehicle": {
+              "ce": 0.45193777651937855,
+              "accuracy": 0.8655
+            },
+            "animal": {
+              "ce": 0.6819106579761428,
+              "accuracy": 0.7725
+            },
+            "mixture_ce": 0.63591608168479
+          }
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "split_sha256_le64": {
+        "readout": "6d5dc286673454be381448e32c5b10318822945dea6cb69852f544fd4c113763",
+        "calibration": "5f7e21f05d850e48db195d9676dbbfa00a286e836422e347505029b00d50240f",
+        "step": "c33bce46cdb07ac7355ef0f1732690638b64753ee3424cc39451336235d6c5b6"
+      },
+      "step_gradient_norm_sq": 0.9002923369407654,
+      "before": {
+        "vehicle": {
+          "ce": 0.4445227031405375,
+          "accuracy": 0.8735
+        },
+        "animal": {
+          "ce": 0.7149730578448531,
+          "accuracy": 0.7665
+        },
+        "mixture_ce": 0.6608829869039899
+      },
+      "frames": {
+        "plus": {
+          "actual_budget": 0.38322705030441284,
+          "calibration_vehicle_slope": -0.04070751741528511,
+          "test": {
+            "vehicle": {
+              "ce": 0.4479131272568047,
+              "accuracy": 0.87225
+            },
+            "animal": {
+              "ce": 0.7031336581350066,
+              "accuracy": 0.7676666666666666
+            },
+            "mixture_ce": 0.6520895519593662
+          }
+        },
+        "minus": {
+          "actual_budget": 0.38322702050209045,
+          "calibration_vehicle_slope": -0.1350424885749817,
+          "test": {
+            "vehicle": {
+              "ce": 0.4522983602087479,
+              "accuracy": 0.87125
+            },
+            "animal": {
+              "ce": 0.7013308772533589,
+              "accuracy": 0.7695
+            },
+            "mixture_ce": 0.6515243738444367
+          }
+        },
+        "top": {
+          "actual_budget": 0.7579772472381592,
+          "calibration_vehicle_slope": -0.17920111119747162,
+          "test": {
+            "vehicle": {
+              "ce": 0.4575762283608492,
+              "accuracy": 0.868
+            },
+            "animal": {
+              "ce": 0.6920391153639394,
+              "accuracy": 0.7695
+            },
+            "mixture_ce": 0.6451465379633213
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 21.676731899846345
+}
