@@ -44,6 +44,18 @@ The loader obtains about 3.1 GB of public Qwen weights and tokenizer files on fi
 
 The `rows.json` order is the prompt axis. In `scores.npz`, `opposite` indexes the opposite question on the same fact. The stored `margin` is the higher-end person's logit minus the lower-end person's logit. [Shared readout code](language_readout.py) orients each edit towards the answer to the opposite question. The complete record includes fit prompts, explicit controls, ties and negative results. In stage three only clean states/scores were recorded on fitting rows; other arms have NaN or −1 placeholders there. The reversed sign-flip controls in the age discussion were a post-hoc check. Sources for the pre-outcome decisions are linked in the notebooks.
 
+## What was verified for V2.0
+
+The [portfolio content commit](https://github.com/edwardwwwy/RepresentationGeo/commit/73518d7d4a1f67b55d9e2a2fc7967263819bf117) was checked in a fresh clone.
+
+| Check | Result on the reference setup |
+| --- | --- |
+| Notebook execution from committed data | Three new kernels ran all 34 code cells with model downloads disabled. All 39 outputs matched the saved text, tables and figures, including 16 rendered tables and four PNG plots. The fixed-vector table in each language also matched a separate calculation from the prompt-level margins. |
+| Minimal installation | A clean Python 3.13.13 virtual environment installed only `requirements.txt` and passed `pip check`. The nbconvert command above reproduced all text, tables and figure pixels without PyTorch or Transformers installed. |
+| Model replay | Starting with the pinned weights, the Chinese main notebook reproduced 448, 256 and 640 prompt records and all 18, 18 and 21 array fields, respectively. Exact agreement covers the stored hidden states, intervention scores, control directions and unused fit slots. |
+| Technical log and cover figure | The log’s optional eight-prompt check matched the saved block-14 states and candidate margins. Rebuilding the README figure reproduced its SHA-256, `344384858fb8dcc0713171f5f36d412edc1c6b38f4e568da9e79ad5219060f49`. |
+| History and data | A separate clone restored from a self-contained Git bundle passed `git fsck --full --strict`. The four pre-existing annotated tags resolved to their original objects and commits. The seven visual notebooks matched their original Git blobs. |
+
 ## Release archive and history
 
 The [final V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) includes a Git bundle and `SHA256SUMS.txt`. Compare the downloaded bundle with the listed SHA-256, then recover it without contacting GitHub:
