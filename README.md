@@ -52,8 +52,6 @@ A natural next question is whether geometry informed by downstream computation c
 | Material | Contents |
 | --- | --- |
 | [English research notebook](language_reuse_en.ipynb) | Research questions, methods and results |
-| [Chinese research narrative](language_reuse.ipynb) | The progression of the investigation |
-| [Chinese technical research log](language_research_log_zh.ipynb) | Implementation, experiment records and numerical checks |
 | [Reproduction guide](REPRODUCING.md) | Environment, archived data, model replay and recovery |
 
 All notebooks include executed outputs. To recompute the analysis from archived data on CPU (Python 3.13):
