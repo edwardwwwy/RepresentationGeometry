@@ -98,24 +98,28 @@ def make_rows(tokenizer):
     return _make_panels(tokenizer, tokens, specs)
 
 
-def make_demonstration_rows(tokenizer):
-    """Fit with solved examples; compare the same fresh target prompts with/without them."""
-    example_pairs = [(first, second) for first, second, _, _ in EXAMPLES]
-    tokens = _token_map(tokenizer, (*FIT_PAIRS, *TEST_PAIRS, *FRESH_PAIRS, *example_pairs))
-    examples = []
-    height = PANELS["height"]
-    taller, shorter = height
+def solved_example_prefix(tokenizer, tokens, adjectives):
+    """Build the same four balanced demonstrations for the requested relation."""
+    high, low = adjectives
+    solved_examples = []
     for first, second, fact_high, ask_high in EXAMPLES:
-        prompt = _prompt(first, second, taller if fact_high else shorter,
-                         taller if ask_high else shorter)
+        prompt = _prompt(first, second, high if fact_high else low, high if ask_high else low)
         answer = first if fact_high == ask_high else second
         solved = prompt + " " + answer
         if tokenizer.encode(solved, add_special_tokens=False) != (
             tokenizer.encode(prompt, add_special_tokens=False) + tokens[answer]
         ):
-            raise ValueError("Unexpected demonstration answer token boundary.")
-        examples.append(solved)
-    prefix = "\n\n".join(examples) + "\n\n"
+            raise ValueError("Example answer token boundary changed: " + solved)
+        solved_examples.append(solved)
+    return "\n\n".join(solved_examples) + "\n\n"
+
+
+def make_demonstration_rows(tokenizer):
+    """Fit with solved examples; compare the same fresh target prompts with/without them."""
+    example_pairs = [(first, second) for first, second, _, _ in EXAMPLES]
+    tokens = _token_map(tokenizer, (*FIT_PAIRS, *TEST_PAIRS, *FRESH_PAIRS, *example_pairs))
+    height = PANELS["height"]
+    prefix = solved_example_prefix(tokenizer, tokens, height)
     specs = [("fit", FIT_PAIRS, height, prefix),
              ("bare", FRESH_PAIRS, height, ""), ("demo", FRESH_PAIRS, height, prefix)]
     return _make_panels(tokenizer, tokens, specs)

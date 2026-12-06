@@ -1,7 +1,7 @@
 """Counterbalanced question pairs with one changed token and an aligned four-token suffix."""
 
 from language_prompts import (
-    EXAMPLES, FIT_PAIRS, FRESH_PAIRS, PANELS, TEST_PAIRS, _make_panels, _prompt, _token_map,
+    EXAMPLES, FIT_PAIRS, FRESH_PAIRS, PANELS, TEST_PAIRS, _make_panels, _token_map, solved_example_prefix,
 )
 
 
@@ -13,21 +13,6 @@ SUFFIX_TEST_PAIRS = (
 )
 
 
-def _example_prefix(tokenizer, tokens, adjectives):
-    high, low = adjectives
-    solved_examples = []
-    for first, second, fact_high, ask_high in EXAMPLES:
-        prompt = _prompt(first, second, high if fact_high else low, high if ask_high else low)
-        answer = first if fact_high == ask_high else second
-        solved = prompt + " " + answer
-        if tokenizer.encode(solved, add_special_tokens=False) != (
-            tokenizer.encode(prompt, add_special_tokens=False) + tokens[answer]
-        ):
-            raise ValueError("Example answer token boundary changed: " + solved)
-        solved_examples.append(solved)
-    return "\n\n".join(solved_examples) + "\n\n"
-
-
 def make_suffix_rows(tokenizer):
     """Return 256 fit and 384 test rows, each with its final four token IDs.
 
@@ -37,8 +22,8 @@ def make_suffix_rows(tokenizer):
     demo_pairs = [(first, second) for first, second, _, _ in EXAMPLES]
     tokens = _token_map(tokenizer, (*FIT_PAIRS, *TEST_PAIRS, *FRESH_PAIRS, *demo_pairs, *SUFFIX_TEST_PAIRS))
     height, age = PANELS["height"], PANELS["age"]
-    height_prefix = _example_prefix(tokenizer, tokens, height)
-    age_prefix = _example_prefix(tokenizer, tokens, age)
+    height_prefix = solved_example_prefix(tokenizer, tokens, height)
+    age_prefix = solved_example_prefix(tokenizer, tokens, age)
     # The helper selects the longer question via its 'paraphrase' frame.
     specs = [
         ("height", "height", height, height_prefix),
