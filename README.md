@@ -1,34 +1,36 @@
-# 深度网络训练中的特征竞争与表征几何
+# 从 ResNet-18 学习图像表征与模型适配
 
-当总损失下降时，一个已经学到的特征为什么会在某一层变得更难读出？本项目研究损失函数怎样通过梯度更新改变隐藏层中的特征。我们在同一检查点分叉，用已知输入属性、独立样本上的读出和配对训练区分三件事：任务头怎样使用特征、隐藏层还能读出什么、这些变化能预测多久。
+一张照片经过卷积网络后，会变成一个 512 维向量。如果把原来的 ImageNet 分类头换成新的二分类头，这个向量还能提供多少有用信息？允许更新编码器时，哪些图像会更容易分类，它们的表征又会怎样改变？
 
-**[无窄瓶颈网络的逐层预测与 32 步留出检验](docs/depth-forecast.md)** · [特征竞争的数学推导与首轮反例](docs/feature-geometry.md) · [最接近的七项工作](docs/feature-geometry-literature.md)
+这是一个本科生可以亲自复现的深度学习项目。先沿一次前向传播学会读模型、写模块、核对结果，再根据一项小实验决定值得追问什么。**当前进度为第一阶段已运行，第二阶段只完成设计。**
 
-## 已经跑出的结果
+## 从主 Notebook 开始
 
-| 问题 | 实验及边界 |
-|---|---|
-| 能否从当前梯度预测哪一层会退化、持续多久？ | 普通与残差网络的三个隐藏层均为 64 维。80 条分支中有 12 条出现持续退化，首步外推只在 1 条上同时判对因子和起始层，二阶预测命中 2 条。扩大读出样本后，四个新种子的恒权实验中首步变化的方向命中率升至 97.9%。[锁定协议、具名失败案例与误差诊断](docs/depth-forecast.md) |
-| 总体进步能否掩盖绝对损害？ | 预训练 ResNet-18 的两种配对更新均降低加权 CIFAR-10 测试交叉熵，同时使车辆组交叉熵高于起点。只从损失无法判定具体受影响的特征。[原报告](docs/resnet-probe.md) |
-| 总体与组别损失约束了多少表征变化？ | 手写数字 CNN 与 Transformer 上，配平两项损失的一阶改变量和一步权重位移，定向干预后，两种架构各 6/6 个初始化都能预测哪一臂的笔画属性更易读出。在 1% 相对步长下，独立测试的平均两臂差为 0.00271、0.00367 个 $R^2$ 单位。[逐种子结果](results/matched_readout.json) |
-| 普通 SGD 会使两种独立特征发生竞争吗？ | 在同一个双因子任务上，分叉后偏重 A 训练 96 步，MLP、CNN 一维瓶颈的 B 测试读出 $R^2$ 都降至约 0.001；四维模型中 B 仍有平均改善。在新的数据和初始化上，窄瓶颈的首步变号权重也可以用分叉前的梯度预测。[全部权重、层与步数](results/feature_competition.json) |
-| 改善源任务难例能否推出迁移收益？ | 同一数字 Transformer 更新在种子 22 的冲突组交叉熵上占优 0.18259 nats，冻结表征并重拟合服装分类头后，准确率却低 0.29 个百分点。[同轨迹反例](docs/transfer-probe.md) |
+**[打开已执行的中文 Notebook](resnet18_lab.ipynb)**。第一次读时可以沿三个检查点走：
 
-![改变损失权重后，两种模型在窄、宽瓶颈处对特征 B 的测试读出轨迹](figures/feature_competition.png)
+1. **手写一个残差块。** 从两条支路的输入、输出尺寸出发，解释为什么其中一条要用步长 2 的 1×1 卷积。加载相同权重，在真实图像上与官方实现逐元素核对。
+2. **追踪一张照片。** 观察四组残差块中的空间表征，手动走完平均池化与线性分类头。用 PCA 将每个空间位置的通道向量投到一维，查看屋檐或花瓣在各层的呈现，并记录一维图中遗漏了多少方差。
+3. **核对一次反向传播。** 写出一个样本的交叉熵对分类头权重的梯度，用自动微分核对。再说明冻结编码器、全量微调和低秩适配分别允许哪些权重改变。
 
-图中每条线是八个配对种子的均值，阴影为一个标准误。每个检查点均重新拟合线性读出。[绘图代码](experiments/feature_competition_figure.py)
+使用官方 ImageNet-1K 权重和 scikit-learn 随包提供的两张真实照片，图片署名见 Notebook。这里用两张图理解计算过程，尚未进行有标签的测试集评估。[He 等，论文图 2、表 1](https://arxiv.org/pdf/1512.03385) · [本项目所用的 torchvision 实现](https://github.com/pytorch/vision/blob/v0.27.0/torchvision/models/resnet.py)
 
-## 复现
+## 在自己的机器上运行
 
-在项目根目录用安装了 [requirements.txt](requirements.txt) 中依赖的 Python 运行。两项新实验均可在 CPU 上复现，数字图像由 scikit-learn 随包提供。
+本次在 Python 3.13 和 CPU 上验证。新建 Python 环境后，在仓库根目录运行以下命令，在 Jupyter 中选择该环境的内核，然后重启内核并运行全部单元。
 
 ~~~sh
-python -m experiments.feature_competition --output replay/feature_competition.json
-python -m experiments.matched_readout --out replay/matched_readout.json
-python -m experiments.feature_competition_figure --input replay/feature_competition.json --output replay/feature_competition.png
+python -m pip install -r requirements.txt
+python -m jupyter lab resnet18_lab.ipynb
 ~~~
 
-## 已有研究与分支
+首次运行若没有缓存，torchvision 会下载约 45 MiB 的模型权重。Notebook 核对文件指纹，并在输出中显示使用的版本、预测、张量形状与误差。打开 GitHub 上的 Notebook 即可阅读已保存的结果和图片。
 
-- [低秩更新的等预算几何](low-rank-study.md)保留原研究总览、谱前沿推导和各项实验入口。可直接阅读[已执行的教学版](research_notebook.html)或运行[数字实验 Notebook](research_notebook.ipynb)。
-- [世界动作模型研究分支](branches/world-action/README.md)单独收录 WAM 与 PAW-JVP 的来源、协议、权重和任务结果。
+## 接下来只做哪一步？
+
+**阶段二（待检查）**　首个问题是，CIFAR-10 的“动物 / 交通工具”任务只换一个头是否已经够用。先比较冻结编码器与全量微调，配对观察新任务成绩和同图表征位移。对照中只要发现数据或冻结设置有问题，先修复再解释结果。[一页实验设计](study/next-experiment.md)
+
+**阶段三、四（待观察决定）**　从实际样本与曲线中选择值得复核的现象。只有在简单对照还解释不了它时，才引入额外探针、秩对照或数学分析。每轮把假设、运行条件、实测结果和没能解释的例子追加到同一本笔记。
+
+## 之前的研究
+
+重构前的代码、结果、图以及原 Notebook 均保存在[历史研究目录](archive/2026-12-research/README.md)，包括[世界动作模型独立分支](archive/2026-12-research/branches/world-action/README.md)。原命令可从该历史目录运行。GitHub 标签保留了当时的完整目录结构。[重构前的固定版本](https://github.com/edwardwwwy/RepresentationGeo/tree/v0.1.0-research-archive)
