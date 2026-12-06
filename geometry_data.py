@@ -127,9 +127,7 @@ def tail_vectors(tail, maps):
     return torch.cat([tail(batch).cpu() for batch in maps.split(64)])
 
 
-def make_objective_splits(raw_train, raw_test, study_dir=Path("study")):
-    """Return fresh fit and test indices for the upstream-objective pilot."""
-    study_dir = Path(study_dir)
+def _used_ids_through_task_value(study_dir):
     used_train, used_test = _binary_used_ids(study_dir)
     for filename, train_fields in [
         ("subspace_crossover.npz", ("head_ids", "axes_ids", "fit_ids")),
@@ -138,6 +136,12 @@ def make_objective_splits(raw_train, raw_test, study_dir=Path("study")):
         with np.load(study_dir / filename, allow_pickle=False) as run:
             used_train = np.concatenate([used_train, *(run[key] for key in train_fields)])
             used_test = np.concatenate([used_test, run["test_ids"]])
+    return used_train, used_test
+
+
+def make_objective_splits(raw_train, raw_test, study_dir=Path("study")):
+    """Return fresh fit and test indices for the upstream-objective pilot."""
+    used_train, used_test = _used_ids_through_task_value(Path(study_dir))
 
     splits = {}
     for name, dataset, used, count, seed, digest in [
@@ -161,3 +165,39 @@ def make_objective_splits(raw_train, raw_test, study_dir=Path("study")):
         assert sha256(indices.astype("<i8").tobytes()).hexdigest() == digest, name
         splits[name] = indices
     return splits
+
+
+def feature_filter_panels(raw_train, raw_test, front, tail, study_dir=Path("study")):
+    """Extract paired pooled features for calibration (train) and evaluation (test).
+
+    Both class-balanced panels exclude every earlier panel in their respective
+    official CIFAR-10 partition. Pass the frozen CPU front and tail from the pilot.
+    """
+    study_dir = Path(study_dir)
+    used_train, used_test = _used_ids_through_task_value(study_dir)
+    with np.load(study_dir / "upstream_objective.npz", allow_pickle=False) as previous:
+        used_train = np.union1d(used_train, previous["fit_ids"])
+        used_test = np.union1d(used_test, previous["test_ids"])
+
+    panels = {}
+    for name, dataset, used, count, seed, digest in [
+        ("cal", raw_train, used_train, 100, 6842,
+         "81bcca2c5deb31e9690efa11206884350e863d7df7d3376675ff4a7e303a5007"),
+        ("test", raw_test, used_test, 45, 6841,
+         "e85082f3da37ec067f192e25525ef4eea722261762ebb3f2fa841267b09876b8"),
+    ]:
+        labels = np.asarray(dataset.targets)
+        pool = np.setdiff1d(np.arange(len(labels)), used)
+        rng = np.random.default_rng(seed)
+        parts = [rng.choice(pool[labels[pool] == label], count, replace=False)
+                 for label in range(10)]
+        ids = rng.permutation(np.concatenate(parts))
+        assert not np.intersect1d(ids, used).size and np.unique(ids).size == len(ids)
+        np.testing.assert_array_equal(np.bincount(labels[ids], minlength=10), [count] * 10)
+        assert sha256(ids.astype("<i8").tobytes()).hexdigest() == digest, name
+        panels[f"{name}_ids"] = ids
+        panels[f"{name}_labels"] = labels[ids]
+        for view, condition in [("clean", "clean"), ("damaged", "gray_blur")]:
+            maps = middle_maps(front, dataset, ids, condition)
+            panels[f"{name}_{view}"] = tail_vectors(tail, maps).numpy()
+    return panels
