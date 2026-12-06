@@ -8,6 +8,8 @@
 
 **复算。** 在仓库根目录安装 `requirements.txt`，运行 `python -m jupyter lab reliable_directions.ipynb`。默认从归档特征重拟合；将 `rebuild_images` 设为 `True` 可从原图抽取新的评估面板。只运行“在相同图像上比较每一种写入方式”下的代码格，可直接核对表、图区间和对子空间重合度的测量。两条研究方向的规则都先于本次评分登记在 Git 提交 `fe4b18c`。[复用检验约定](study/reuse_protocol.md)
 
+**独立的复用分支。** 用相同原分类概率作为对照，检验另一个冻结读出能否利用这次学出的写入方向。该分支保存完整 Notebook、颜色探针与逐图结果，并核验四个修正系数能否从原分类分数增量解码。[打开复用检验](https://github.com/edwardwwwy/RepresentationGeo/blob/9748c4e/reuse_check.ipynb)
+
 ## 前一阶段的方法对照
 
 **[研究 Notebook · 任务方向的收益，常规降秩岭回归能解释多少？](joint_ridge.ipynb)**
