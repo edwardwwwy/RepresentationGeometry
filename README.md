@@ -6,7 +6,9 @@
 
 两种条件中，分类头在已学写入空间上均能辨认全部四个系数。知道完整写入基和原分类的分数变化时，可以复现颜色读数增量。这里的复用收益对应**怎样把修正写给现成读出**；单头分类成绩相同也可能掩盖这种差别。[读出参数、原始属性及逐图预测](study/reuse_readout.npz)
 
-**复算与切换。** 默认运行整本复用 Notebook 会重新拟合红蓝探针。将 `rebuild_rgb` 设为 `True` 可从 CIFAR-10 原图重新计算红蓝目标；只运行“在新内核独立复核结果”的代码格即可复算主要比较。最后的分数解码核验也可以独立运行。要查看几何学习主线，打开下方 Notebook 或切换到 [research/reliable-directions](https://github.com/edwardwwwy/RepresentationGeo/tree/research/reliable-directions)。[V2.0 固定检查点](https://github.com/edwardwwwy/RepresentationGeo/tree/v2.0.0)
+**进一步学习写入方式。** 固定直接分数回归的四个系数和十类概率，用配对图学习怎样把修正写入分类头零空间。前一节用作评估的 1,200 张图在这项试验中改作校准，另用 1,000 张新图评价。去色加模糊时，预测系数写入相对最小范数可见写入将红蓝 MSE 降低 **0.001066 [0.000584, 0.001578]**；仅模糊时，隐藏重建改善却没有相应的颜色收益。用预测系数或理想系数学习写入的两种方式，在颜色误差上仍分不出高下。[可部署的因子与验证数据](study/score_lift.npz)
+
+**复算与切换。** 默认运行整本复用 Notebook 会重新拟合红蓝探针。将 `rebuild_rgb` 设为 `True` 可从 CIFAR-10 原图重新计算红蓝目标；只运行“在新内核独立复核结果”的代码格即可复算主要比较。分数解码核验与最后的写入结果格也可以各自独立运行。将 `rebuild_lift_images` 设为 `True` 可从原图重建新的 1,000 张评估面板。要查看几何学习主线，打开下方 Notebook 或切换到 [research/reliable-directions](https://github.com/edwardwwwy/RepresentationGeo/tree/research/reliable-directions)。[V2.0 固定检查点](https://github.com/edwardwwwy/RepresentationGeo/tree/v2.0.0)
 
 ## 表征几何与容量分配
 
