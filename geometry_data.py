@@ -16,11 +16,14 @@ SPLIT_HASHES = {
 }
 
 
-def make_splits(raw_train, raw_test, study_dir=Path("study")):
-    """Return disjoint, class-balanced indices within the two official CIFAR-10 splits."""
-    study_dir = Path(study_dir)
-    train_labels = np.asarray(raw_train.targets)
-    test_labels = np.asarray(raw_test.targets)
+VALUE_SPLIT_HASHES = {
+    "cal": "6a5f2e2e2c447b81f05b1736b1a61354d3e1a209bd07cf40882561a06ef5cc39",
+    "fit": "339c8c55dfeebd9512b1646d84def53cf4ab9892abebbcfcd26ef0639e8548b1",
+    "test": "6d4c917738fc3b86bf652dda817540e1dae27c1beaf55c6c999300e137821419",
+}
+
+
+def _binary_used_ids(study_dir):
     with np.load(study_dir / "animal_vehicle_pair.npz", allow_pickle=False) as run:
         old_train = np.union1d(run["train_indices"], run["val_indices"])
         old_test_parts = [run["test_indices"]]
@@ -31,19 +34,25 @@ def make_splits(raw_train, raw_test, study_dir=Path("study")):
     ]:
         with np.load(study_dir / file_name, allow_pickle=False) as run:
             old_test_parts.append(run[field])
-    old_test = np.unique(np.concatenate(old_test_parts))
+    return old_train, np.unique(np.concatenate(old_test_parts))
 
-    rng = np.random.default_rng(4581)
-    train_parts = {"head": [], "axes": [], "fit": []}
+
+def _stratified_splits(raw_train, raw_test, used_ids, train_counts, seeds, hashes):
+    train_labels = np.asarray(raw_train.targets)
+    test_labels = np.asarray(raw_test.targets)
+    old_train, old_test = used_ids
+    rng = np.random.default_rng(seeds[0])
+    train_parts = {name: [] for name in train_counts}
     for label in range(10):
         candidates = np.setdiff1d(np.flatnonzero(train_labels == label), old_train)
         order = rng.permutation(candidates)
-        train_parts["head"].append(order[:250])
-        train_parts["axes"].append(order[250:310])
-        train_parts["fit"].append(order[310:470])
+        start = 0
+        for name, count in train_counts.items():
+            train_parts[name].append(order[start:start + count])
+            start += count
     splits = {name: rng.permutation(np.concatenate(parts)) for name, parts in train_parts.items()}
 
-    rng = np.random.default_rng(2381)
+    rng = np.random.default_rng(seeds[1])
     test_parts = []
     for label in range(10):
         candidates = np.setdiff1d(np.flatnonzero(test_labels == label), old_test)
@@ -55,26 +64,47 @@ def make_splits(raw_train, raw_test, study_dir=Path("study")):
     assert not np.intersect1d(train_ids, old_train).size
     assert len(np.unique(splits["test"])) == len(splits["test"])
     assert not np.intersect1d(splits["test"], old_test).size
-    for name, count in {"head": 250, "axes": 60, "fit": 160, "test": 100}.items():
+    for name, count in {**train_counts, "test": 100}.items():
         ids = splits[name]
         labels = test_labels if name == "test" else train_labels
         np.testing.assert_array_equal(np.bincount(labels[ids], minlength=10), [count] * 10)
-        assert sha256(ids.astype("<i8").tobytes()).hexdigest() == SPLIT_HASHES[name], name
+        assert sha256(ids.astype("<i8").tobytes()).hexdigest() == hashes[name], name
     return splits
+
+
+def make_splits(raw_train, raw_test, study_dir=Path("study")):
+    """Return disjoint, class-balanced indices for the original crossover experiment."""
+    return _stratified_splits(
+        raw_train, raw_test, _binary_used_ids(Path(study_dir)),
+        {"head": 250, "axes": 60, "fit": 160}, (4581, 2381), SPLIT_HASHES,
+    )
+
+
+def make_value_splits(raw_train, raw_test, study_dir=Path("study")):
+    """Draw fresh calibration, adapter-fit and test images after both previous experiments."""
+    study_dir = Path(study_dir)
+    old_train, old_test = _binary_used_ids(study_dir)
+    with np.load(study_dir / "subspace_crossover.npz", allow_pickle=False) as run:
+        old_train = np.concatenate([old_train, run["head_ids"], run["axes_ids"], run["fit_ids"]])
+        old_test = np.concatenate([old_test, run["test_ids"]])
+    return _stratified_splits(
+        raw_train, raw_test, (old_train, old_test),
+        {"cal": 60, "fit": 160}, (8107, 8108), VALUE_SPLIT_HASHES,
+    )
 
 
 def view_batch(raw, ids, condition):
     """Transform a batch at 32×32, resize to 64×64, then apply ImageNet normalization."""
     rgb = torch.from_numpy(raw.data[np.asarray(ids, dtype=np.int64)]).permute(0, 3, 1, 2)
     rgb = rgb.float().div_(255)
-    if condition == "gray":
+    if condition not in ("clean", "gray", "blur", "gray_blur"):
+        raise ValueError(f"Unknown image condition {condition!r}")
+    if condition in ("gray", "gray_blur"):
         weights = rgb.new_tensor([0.299, 0.587, 0.114]).view(1, 3, 1, 1)
         gray = (rgb * weights).sum(dim=1, keepdim=True)
         rgb = gray.expand(-1, 3, -1, -1)
-    elif condition == "blur":
+    if condition in ("blur", "gray_blur"):
         rgb = F.avg_pool2d(F.pad(rgb, (2, 2, 2, 2), mode="reflect"), kernel_size=5, stride=1)
-    elif condition != "clean":
-        raise ValueError(f"Unknown image condition {condition!r}; expected 'clean', 'gray' or 'blur'.")
     rgb = F.interpolate(rgb, size=(64, 64), mode="bilinear", align_corners=False, antialias=True)
     mean = rgb.new_tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
     std = rgb.new_tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
