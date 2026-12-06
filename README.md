@@ -2,7 +2,7 @@
 
 **Undergraduate research project · Qwen2.5-1.5B**
 
-[English Research Notebook](language_reuse_en.ipynb) · [Reproduction Guide](REPRODUCING.md) · [中文研究笔记](language_reuse.ipynb)
+**[Read the Research Notebook](language_reuse_en.ipynb)**
 
 ## Overview
 
@@ -47,20 +47,8 @@ The evidence covers one frozen model, one intermediate layer and controlled Engl
 
 A natural next question is whether geometry informed by downstream computation can better describe functional relationships between hidden representations. [Park, Choe & Veitch (ICML 2024)](https://proceedings.mlr.press/v235/park24c.html) offers a theoretical starting point for future replication and investigation.
 
-## Research materials and reproducibility
+## Research materials
 
-| Material | Contents |
-| --- | --- |
-| [English research notebook](language_reuse_en.ipynb) | Research questions, methods and results |
-| [Reproduction guide](REPRODUCING.md) | Environment, archived data, model replay and recovery |
+[Research Notebook](language_reuse_en.ipynb) — Research questions, experimental methods, findings and discussion.
 
-All notebooks include executed outputs. To recompute the analysis from archived data on CPU (Python 3.13):
-
-```bash
-python -m pip install -r requirements.txt
-python -m jupyter lab language_reuse_en.ipynb
-```
-
-Full replay from pinned model weights matched 1,344 prompt records and 57 archived arrays on the reference hardware.
-
-[Archived V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) · [Earlier visual-model investigations](archive/vision/README.md)
+Source code, experimental data and [reproduction instructions](REPRODUCING.md) are available in this repository. The notebook includes the executed results and figures for direct reading.
