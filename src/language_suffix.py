@@ -9,6 +9,7 @@ import torch
 from language_intervention import LAYER, _inputs, estimate_directions, paired_indices
 from language_model import MODEL_ID, MODEL_REVISION, get_blocks, load_model
 from language_suffix_prompts import make_suffix_rows
+from project_paths import QWEN_RUNS
 
 
 PANELS = ("height", "reword", "age", "bare")
@@ -45,7 +46,7 @@ def _fit(h, rows, opposite):
 
 
 @torch.inference_mode()
-def run_suffix(out_dir=Path("replay/language_suffix"), device=None, batch_size=8):
+def run_suffix(out_dir=QWEN_RUNS / "four_position_edits", device=None, batch_size=8):
     """Use real paired token norms at each site; this diagnostic needs both questions."""
     if batch_size < 2 or batch_size % 2:
         raise ValueError("Use an even batch size to keep counterfactual pairs together")

@@ -1,9 +1,10 @@
 """Check the existing three Qwen runs against the release, on the reference setup."""
 
 import json
-from pathlib import Path
 
 import numpy as np
+
+from project_paths import QWEN_RESULTS, QWEN_RUNS
 
 
 def verify_run(name, reference_root, replay_root):
@@ -29,6 +30,5 @@ def verify_run(name, reference_root, replay_root):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parent
-    for run in ("language_reuse", "language_examples", "language_suffix"):
-        verify_run(run, root / "study", root / "replay")
+    for run in ("single_position", "worked_examples", "four_position_edits"):
+        verify_run(run, QWEN_RESULTS, QWEN_RUNS)

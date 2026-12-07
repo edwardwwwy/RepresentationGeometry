@@ -5,8 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
+from project_paths import QWEN_RESULTS
 
-def read_run(folder, root=Path("study")):
+
+def read_run(folder, root=QWEN_RESULTS):
     path = Path(root) / folder
     rows = json.loads((path / "rows.json").read_text(encoding="utf-8"))
     with np.load(path / "scores.npz", allow_pickle=False) as archive:

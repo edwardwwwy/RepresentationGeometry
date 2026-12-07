@@ -1,85 +1,64 @@
-# Representation Geometry in Language Models
+# Representation Geometry in Language and Vision Models
 
-*Undergraduate research project · Qwen2.5-1.5B, with a follow-up in vision*
+*Undergraduate research project · Qwen2.5-1.5B, ResNet-18 and DeiT-Tiny*
 
-Language models represent text as vectors in a high-dimensional space. This project asks whether a change in meaning corresponds to a recurring geometric direction, and whether such a direction can be reused in a different context.
+Neural networks represent text and images as high-dimensional vectors. This project explores the geometry of those hidden representations: how changes in an input produce displacements in hidden space, how different directions affect predictions, and how changes in a representation can be reused.
 
-**[Read the research notebook](language_reuse_en.ipynb)**
+The language and vision experiments combine geometric measurements with controlled interventions on pretrained models. They study directions, subspaces and the relationship between hidden states and model outputs.
 
-## From language to geometry
+**[Read the research notebook →](notebooks/english/representation_geometry.ipynb)**
 
-Consider two types of comparison:
+## Language models — directions and reuse
 
-| Fact | Question | Correct answer |
-| --- | --- | --- |
-| Alice is taller than Emma. | Who is taller? | Alice |
-| Alice is taller than Emma. | Who is shorter? | Emma |
-| Diana is older than Marie. | Who is older? | Diana |
-| Diana is older than Marie. | Who is younger? | Marie |
+Consider the fact *Alice is taller than Emma.* Changing *Who is taller?* to *Who is shorter?* reverses the correct answer without changing the fact. In Qwen2.5-1.5B, the difference between the hidden states of these two questions gives a direction of change. Averaging that change over several name pairs produces a direction that can be tested on new questions.
 
-Height and age describe different properties, but switching from *taller* to *shorter* and from *older* to *younger* has something in common: both changes reverse which person should be selected without changing the stated fact.
+Now consider *Diana is older than Marie. Who is older?* The test keeps this question unchanged and writes the height-derived change associated with asking for the lower value into the model's intermediate states. Does Marie gain support relative to Diana? An age-derived direction is estimated in the same way for comparison. The model's weights stay frozen.
 
-For a language model, changing the question also changes its hidden-state vectors. Subtracting the states for the two questions gives a displacement in hidden space. Averaging these displacements across different names and fact formulations produces an estimated direction.
+![Geometric alignment and functional effect on age comparisons](assets/figures/age_question_interventions.png)
 
-The **height-derived direction** is estimated from height questions; the **age-derived direction** is estimated in the same way from age questions.
+The left panel measures cosine similarity to the hidden-state change caused by naturally switching the age question. The age-derived directions align better at all four positions. The right panel compares edits of matched length: the height-derived directions increase the opposite answer's log odds by **2.60**, versus **2.22** for the age-derived directions. One structured control produces an even larger effect. Higher cosine similarity alone does not predict which edit will be more effective.
 
-## Testing whether a direction can be reused
+In a separate test, the fixed height vectors shift answer preferences on age questions without using any states or displacement lengths from the opposite test prompt. This effect depends strongly on the receiving context. It supports conditional reuse of an activation edit, not a universal semantic direction.
 
-If the height direction captures something shared with other comparisons, could it also influence the answer to an age question?
+## Vision models — distance, direction and subspaces
 
-For example, keep the prompt asking *Who is older?* unchanged, but modify its intermediate representation in the direction associated with switching from *taller* to *shorter*. Then let the rest of the model make its prediction. Does Marie become more likely relative to Diana?
+### 1. Restoring a representation
 
-The experiments begin by intervening at the final token. The weak effect of this intervention motivates further investigation of the receiving context and of earlier token positions. The subsequent experiments modify four consecutive positions, from the comparative word to the answer colon, after Transformer block 14. The model's weights remain frozen throughout, and test names are held out from direction estimation.
+![CIFAR-10 image: clean, grayscale, blurred, grayscale plus blur](assets/figures/cifar10_input_views.png)
 
-## Does geometric similarity predict functional effect?
+A clean image and its degraded version have different hidden states. In ResNet-18, restore only the component of that difference within a chosen four-dimensional subspace, then let the rest of the model classify the image.
 
-On age questions, compare the height-derived and age-derived directions using two measurements:
+On 1,000 held-out images with both colour removal and blur, compare the fraction of the squared displacement length restored with the decrease in classification loss:
 
-- **Geometric alignment:** How closely does each direction resemble the actual hidden-state displacement produced by naturally switching the age question? Cosine similarity measures this alignment.
-- **Functional effect:** If the model is moved along each direction by the same distance at each token position, how much does its answer preference change?
+| Subspace estimated from | Recovered displacement energy | Reduction in classification loss |
+| --- | ---: | ---: |
+| Colour removal | 12.0% | 0.393 |
+| Blur | 15.6% | 0.228 |
 
-The second measurement is the increase in log odds of the name answering the opposite question, relative to the other name. A positive value means that the opposite answer gains support; it does not necessarily become the most likely prediction.
+Restoring more of the hidden representation does not necessarily benefit the classifier more. This is a diagnostic using paired clean images, not an image recovery method.
 
-![Geometric alignment and functional effect of height- and age-derived directions](figures/language_reuse.png)
+### 2. Directional sensitivity
 
-**Left:** The age direction is closer to the natural age-question displacement at all four positions. At the comparative word, its mean cosine similarity is 0.904, compared with 0.485 for the height direction.
+![Pet photograph, annotated foreground mask and saved segmentation predictions](assets/figures/oxford_pet_segmentation.png)
 
-**Right:** Yet on the same 96 age questions, equal-length intervention along the height directions produces a larger mean change in answer preference (+2.60 versus +2.22).
+DeiT-Tiny is adapted for pet segmentation while retaining a breed classifier. Removing breed-sensitive directions from learned patch updates, rather than equally many random directions, reduces the mean squared change in centred breed logits from **0.02738 to 0.00362**, even when the total update norm for each image is held fixed.
 
-The crosses represent four length-matched controls formed by reversing part of the fitting data's displacement signs. One reaches +2.90, exceeding both estimated directions. This prevents a stronger claim that the height direction uniquely encodes a shared comparison operation.
+A separate training comparison shows that making the old scores more stable does not necessarily improve breed recognition.
 
-**The central observation is that greater geometric similarity does not necessarily imply a greater functional effect.** The model's subsequent computations matter.
+### 3. Reuse in the classifier's null space
 
-The equal-length comparison uses the natural displacement lengths measured from paired test questions. It isolates the choice of direction at those lengths, rather than demonstrating transfer without access to the paired question.
+ResNet-18's pooled representation also supports a separately trained readout of the original image's colour balance (mean red minus mean blue pixel intensity). An update in the null space of the centred classification head leaves all ten class probabilities unchanged, but another readout may respond to it.
 
-## Reuse depends on context
+Changing where the same four predicted correction coefficients are written lowers the colour readout's mean squared error from **0.014895 to 0.013829** on 1,000 grayscale-and-blurred images, without changing the original classification probabilities. With blur alone, the colour readout shows no clear benefit.
 
-A separate experiment uses the original fitted height vectors without access to the opposite test states. On age questions with worked examples, the mean gain is +2.464 in the intended direction versus +0.379 for the reverse direction. Removing the worked examples from height questions makes the forward and reverse effects nearly indistinguishable (+0.277 versus +0.254).
+The same correction can therefore be organised in hidden space in ways that are more useful to another readout — under the tested condition.
 
-This supports conditional reuse of an activation edit, not the existence of a universal semantic axis.
+## What these experiments reveal
 
-## Does a similar gap appear in vision?
+Distance and angular similarity describe the geometry of changes in hidden states. They do not, by themselves, determine how the model will use a change in that state. Across these experiments, the receiving context, the direction of an intervention and the choice of readout all matter.
 
-In **ResNet-18**, a clean image gives a reference for repairing its corrupted representation. On the same 1,000 CIFAR-10 test images with colour removed and blur added, one four-dimensional subspace restored **12.0%** of the displacement energy and another **15.6%**. Restoring the smaller component reduced classification cross-entropy more (**0.393 vs 0.228**). For each corruption on its own, the energy and loss rankings agreed. [ResNet experiment and data](archive/vision/representation_adaptation.ipynb)
+The results are limited to the models and tasks studied. They motivate further research into function-aware geometry, informed by [The Linear Representation Hypothesis and the Geometry of Large Language Models (Park, Choe & Veitch, ICML 2024)](https://proceedings.mlr.press/v235/park24c.html).
 
-Those repairs had different lengths. In **DeiT-Tiny**, a second comparison held each image’s total patch-update length fixed. Removing directions to which the breed classifier was sensitive reduced the mean squared change in its centred logits to **0.00362**, compared with **0.02738** after removing equally many random directions. A separate test of trained models showed why stable scores and good predictions deserve separate checks: the unrestricted update improved both segmentation and true-breed cross-entropy over training the segmentation head alone. [DeiT experiment and data](archive/vision/pet_interference.ipynb)
+**[Full research notebook](notebooks/english/representation_geometry.ipynb)** · [Reproduction details](docs/reproduction.md)
 
-**Can another readout distinguish repairs that give identical class probabilities?** A third experiment kept each image’s four predicted correction coefficients fixed and varied how they were written into ResNet’s pooled representation. The writes differed only in the null space of the centred classification head. On 1,000 held-out grayscale and blurred images, one such write reduced a frozen readout’s mean squared error for the original image’s red–blue balance from **0.014895 to 0.013829**. All ten class probabilities agreed across writes. With blur alone, hidden reconstruction improved again, but the colour readout showed no clear gain. [Null-space experiment and data](archive/vision/reuse_check.ipynb)
-
-Sections 7–9 show the actual image transformations and a pet segmentation example, then recompute the three comparisons from archived arrays on CPU. [English research notebook](language_reuse_en.ipynb)
-
-## Further questions
-
-Cosine similarity describes a geometric relationship between vectors, but does not account for how the model uses them. Could a geometry informed by the model's downstream response better describe functional similarity?
-
-[Park, Choe & Veitch (ICML 2024), *The Linear Representation Hypothesis and the Geometry of Large Language Models*](https://proceedings.mlr.press/v235/park24c.html) offers a theoretical starting point for further investigation.
-
-The language evidence is limited to one frozen model, one layer and controlled English comparison tasks. The visual extension does not test that paper's proposed metric or establish broad task transfer.
-
-## Research materials
-
-[Research notebook](language_reuse_en.ipynb) — Full investigation, figures and results.
-
-[Experimental data](study/language_suffix/) · [Figure code](figures/plot_language_reuse.py) · [Reproduction instructions](REPRODUCING.md)
-
-[Language-only snapshot before the vision extension](https://github.com/edwardwwwy/RepresentationGeo/tree/8cab93b5fd5124ba9adb054c36766b1b076a4fbd) · [Archived V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final)
+The notebook contains executed figures and tables, with CPU recomputation from archived experimental data.

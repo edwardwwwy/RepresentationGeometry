@@ -1,17 +1,12 @@
 """Rebuild the README figure from the archived four-position Qwen experiment."""
 
-from pathlib import Path
-import sys
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-
-FIGURES = Path(__file__).resolve().parent
-sys.path.insert(0, str(FIGURES.parent))
 from language_readout import fields, read_run, signed_gains
+from project_paths import FIGURES
 
 HEIGHT = "#007673"
 AGE = "#8a5079"
@@ -19,7 +14,7 @@ TEXT = "#203039"
 
 
 def age_results():
-    rows, data = read_run("language_suffix", FIGURES.parent / "study")
+    rows, data = read_run("four_position_edits")
     age = fields(rows, "panel") == "age"
     ask_older = fields(rows, "ask_high")
     # Each fact has two questions. Orient each natural displacement as older minus younger.
@@ -79,7 +74,7 @@ def main():
         ax.grid(axis="x", color="#dde4e7", linewidth=.8)
         ax.tick_params(axis="both", length=0, pad=7)
         ax.xaxis.labelpad = 10
-    fig.savefig(FIGURES / "language_reuse.png", dpi=160, facecolor="white",
+    fig.savefig(FIGURES / "age_question_interventions.png", dpi=160, facecolor="white",
                 bbox_inches="tight", pad_inches=.18)
     plt.close(fig)
 

@@ -1,9 +1,9 @@
 """Rebuild the two example images from the first test item in each archived panel.
 
-From the repository root, run `python figures/vision_examples.py` with the
-archive/vision environment. Use --data-root for an existing torchvision data
-directory, or --download to obtain the original CIFAR-10 and Oxford-IIIT Pet
-datasets. The pet predictions are the saved masks from the original run.
+From the repository root, run `python src/plot_vision_examples.py` with the
+environment in research_history/vision_models. Use --data-root for an existing
+torchvision data directory, or --download to obtain the original CIFAR-10 and
+Oxford-IIIT Pet datasets. The pet predictions are saved masks from the original run.
 
 CIFAR-10: https://www.cs.toronto.edu/~kriz/cifar.html
 Oxford-IIIT Pet: https://www.robots.ox.ac.uk/~vgg/data/pets/
@@ -21,10 +21,9 @@ from matplotlib.patches import Patch
 import numpy as np
 from torchvision.datasets import CIFAR10
 
+from project_paths import FIGURES, PROJECT_ROOT, VISION_ARCHIVE
 
-FIGURES = Path(__file__).resolve().parent
-VISION = FIGURES.parent / "archive" / "vision"
-sys.path.insert(0, str(VISION))
+sys.path.insert(0, str(VISION_ARCHIVE))
 from geometry_data import VALUE_SPLIT_HASHES, view_batch
 from pet_data import make_pet_panels
 
@@ -47,7 +46,7 @@ def image_row(images, titles):
 
 def cifar_views(root, download):
     test = CIFAR10(root, train=False, download=download)
-    with np.load(VISION / "study" / "task_value.npz", allow_pickle=False) as run:
+    with np.load(VISION_ARCHIVE / "study" / "task_value.npz", allow_pickle=False) as run:
         ids = run["test_ids"]
         assert sha256(ids.astype("<i8").tobytes()).hexdigest() == VALUE_SPLIT_HASHES["test"]
         np.testing.assert_array_equal(np.asarray(test.targets)[ids], run["test_y"])
@@ -57,7 +56,7 @@ def cifar_views(root, download):
     fig = image_row(images, ["Clean", "Grayscale", "Blur", "Grayscale + blur"])
     label = test.classes[test.targets[index]]
     source = f"CIFAR-10 official test[{index}], {label}; first task_value test ID."
-    fig.savefig(FIGURES / "cifar_views.png", dpi=150, bbox_inches="tight",
+    fig.savefig(FIGURES / "cifar10_input_views.png", dpi=150, bbox_inches="tight",
                 metadata={"Description": source})
     plt.close(fig)
     print(source)
@@ -72,7 +71,7 @@ def pet_segmentation(root, download):
     palette = np.array([matplotlib.colors.to_rgb(c) for c in colours])
     images = [display_rgb(image), palette[np.where(truth == 255, 2, truth)]]
     titles = ["Input photograph", "Foreground annotation"]
-    with np.load(VISION / "study" / "pet_interference" / "scores.npz", allow_pickle=False) as run:
+    with np.load(VISION_ARCHIVE / "study" / "pet_interference" / "scores.npz", allow_pickle=False) as run:
         np.testing.assert_array_equal(panel.image_names, run["test_ids"])
         assert row == run["test_rows"][0] and breed == run["test_breeds"][0]
         np.testing.assert_array_equal(truth, run["example_truth"])
@@ -91,7 +90,7 @@ def pet_segmentation(root, download):
     fig.legend(handles=[Patch(color=c, label=label) for c, label in zip(colours, labels)],
                loc="outside lower center", ncols=3, frameon=False, fontsize=10)
     source = f"Oxford-IIIT Pet official test[{row}], {panel.image_names[0]}; first test image, seed {seed}."
-    fig.savefig(FIGURES / "pet_segmentation.png", dpi=150, bbox_inches="tight",
+    fig.savefig(FIGURES / "oxford_pet_segmentation.png", dpi=150, bbox_inches="tight",
                 metadata={"Description": source})
     plt.close(fig)
     print(source)
@@ -99,7 +98,7 @@ def pet_segmentation(root, download):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-root", type=Path, default=FIGURES.parent / "data")
+    parser.add_argument("--data-root", type=Path, default=PROJECT_ROOT / "datasets")
     parser.add_argument("--download", action="store_true")
     args = parser.parse_args()
     cifar_views(args.data_root, args.download)

@@ -8,6 +8,7 @@ import torch
 
 from language_model import MODEL_ID, MODEL_REVISION, get_blocks, load_model
 from language_prompts import make_rows
+from project_paths import QWEN_RUNS
 
 
 LAYER = 13  # Zero-based; the hook receives the output of the 14th block.
@@ -61,7 +62,7 @@ def _inputs(sequences, pad_id, device):
 
 
 @torch.inference_mode()
-def run_experiment(out_dir=Path("replay/language_reuse"), device=None, batch_size=8, row_builder=make_rows):
+def run_experiment(out_dir=QWEN_RUNS / "single_position", device=None, batch_size=8, row_builder=make_rows):
     """Capture the clean states, fit one contrast, and score all arms on every row."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

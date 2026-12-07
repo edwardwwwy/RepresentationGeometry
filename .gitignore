@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 data/
 replay/
+/datasets/
+/local_runs/

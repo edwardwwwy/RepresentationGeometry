@@ -1,13 +1,13 @@
 """Read the archived vision interventions used in the language notebook follow-up."""
 
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 import numpy as np
 
+from project_paths import VISION_ARCHIVE
 
-STUDY = Path(__file__).resolve().parent / "archive" / "vision" / "study"
+
+STUDY = VISION_ARCHIVE / "study"
 
 
 def _image_cross_entropy(logits, labels):

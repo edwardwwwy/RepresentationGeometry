@@ -8,6 +8,8 @@ import torch
 from huggingface_hub import snapshot_download
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from project_paths import PROJECT_ROOT
+
 
 MODEL_ID = "Qwen/Qwen2.5-1.5B"
 MODEL_REVISION = "8faed761d45a263340a0528343f099c05c9a4323"
@@ -26,7 +28,7 @@ FILES = {
 def load_model(device=None):
     """Load official safetensors; GEOMETRY_QWEN_DIR optionally points to an offline copy."""
     override = os.environ.get("GEOMETRY_QWEN_DIR")
-    local_copy = Path(__file__).parent / "replay" / "Qwen2.5-1.5B"
+    local_copy = PROJECT_ROOT / "local_runs" / "model_weights" / "Qwen2.5-1.5B"
     if override:
         source = Path(override)
     elif local_copy.is_dir():
