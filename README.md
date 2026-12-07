@@ -1,4 +1,4 @@
-# Representation Geometry in Language and Vision Models
+# Hidden-State Geometry in Language and Vision Models
 
 *Undergraduate research project · Qwen2.5-1.5B, ResNet-18 and DeiT-Tiny*
 
