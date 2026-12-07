@@ -2,7 +2,7 @@
 
 这里保留项目 V1.0 阶段的视觉探索。七本原始 Notebook、配套代码和逐条数据沿用当时的相对路径。要运行，请以本目录为工作目录（从今天的仓库根目录执行 `cd research_history/vision_models`），安装本目录的 [requirements.txt](requirements.txt)，再打开相应 Notebook。早期笔记里的“仓库根目录”指这些文件当时所在的位置。
 
-[返回语言与视觉模型的表征几何研究笔记](../../notebooks/中文/语言与视觉模型的表征几何.ipynb) · [视觉阶段原始目录](https://github.com/edwardwwwy/RepresentationGeo/tree/a9b6efd093494f1df376059f266a31f1260cb336)
+[返回语言与视觉模型的表征几何研究笔记](../../notebooks/CN_Exploration.ipynb) · [视觉阶段原始目录](https://github.com/edwardwwwy/RepresentationGeo/tree/a9b6efd093494f1df376059f266a31f1260cb336)
 
 这是一条回顾已有工作的阅读路线。每一站都能打开当时的 Notebook，查看原来的代码、图和未符合预期的结果。
 

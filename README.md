@@ -6,7 +6,7 @@ Neural networks represent text and images as high-dimensional vectors. This proj
 
 The language and vision experiments combine geometric measurements with controlled interventions on pretrained models. They study directions, subspaces and the relationship between hidden states and model outputs.
 
-**[Read the research notebook →](notebooks/english/representation_geometry.ipynb)**
+**[Read the research notebook →](notebooks/EN_Exploration.ipynb)**
 
 ## Language models — directions and reuse
 
@@ -59,6 +59,6 @@ Distance and angular similarity describe the geometry of changes in hidden state
 
 The results are limited to the models and tasks studied. They motivate further research into function-aware geometry, informed by [The Linear Representation Hypothesis and the Geometry of Large Language Models (Park, Choe & Veitch, ICML 2024)](https://proceedings.mlr.press/v235/park24c.html).
 
-**[Full research notebook](notebooks/english/representation_geometry.ipynb)** · [Reproduction details](docs/reproduction.md)
+**[Full research notebook](notebooks/EN_Exploration.ipynb)** · [Reproduction details](docs/reproduction.md)
 
 The notebook contains executed figures and tables, with CPU recomputation from archived experimental data.

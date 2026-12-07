@@ -1,6 +1,6 @@
 # Reproducing the language and vision experiments
 
-Start with the [English research notebook](../notebooks/english/representation_geometry.ipynb). The [Chinese research notebook](../notebooks/中文/语言与视觉模型的表征几何.ipynb) follows the questions and findings, and the [Chinese experiment log](../notebooks/中文/表征几何实验记录.ipynb) records the implementation and numerical checks. All three use the same saved experiments.
+Start with the [English research notebook](../notebooks/EN_Exploration.ipynb). The [Chinese research notebook](../notebooks/CN_Exploration.ipynb) follows the questions and findings, and the [Chinese experiment log](../notebooks/CN_Experiment_Log.ipynb) records the implementation and numerical checks. All three use the same saved experiments.
 
 The commands below run from the repository root on `main`. The vision sections use the [archived per-image arrays](../research_history/vision_models/study/) and [shared NumPy code](../src/vision_readout.py). The [V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) preserves the earlier language portfolio with its original paths and instructions.
 
@@ -11,7 +11,7 @@ Using Python 3.13, install `requirements.txt` and open any of the three notebook
 ```sh
 python -m pip install -r requirements.txt
 python -m ipykernel install --user --name reprgeo-language --display-name "RepresentationGeo V2"
-python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=reprgeo-language --output-dir=local_runs/notebooks notebooks/english/representation_geometry.ipynb "notebooks/中文/语言与视觉模型的表征几何.ipynb" "notebooks/中文/表征几何实验记录.ipynb"
+python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=reprgeo-language --output-dir=local_runs/notebooks notebooks/EN_Exploration.ipynb "notebooks/CN_Exploration.ipynb" "notebooks/CN_Experiment_Log.ipynb"
 ```
 
 Nbconvert writes executed copies under `local_runs/notebooks/`. Rebuild the README figure with `python src/plot_age_interventions.py`.
@@ -21,7 +21,7 @@ To regenerate the two example PNGs on `main` from the source images and archived
 ## Replay from pretrained weights
 
 1. Install `python -m pip install -r requirements-language.txt` into the same environment. For a GPU replay, use a CUDA build of PyTorch compatible with the device.
-2. Open [the Chinese main notebook](../notebooks/中文/语言与视觉模型的表征几何.ipynb) in that environment. In its first code cell set `rerun_model = True` and run all cells from a new kernel. This runs the three published experiments, preserves the reference data in `experiment_results/qwen/` and writes predictions to the corresponding directories in `local_runs/qwen/`.
+2. Open [the Chinese main notebook](../notebooks/CN_Exploration.ipynb) in that environment. In its first code cell set `rerun_model = True` and run all cells from a new kernel. This runs the three published experiments, preserves the reference data in `experiment_results/qwen/` and writes predictions to the corresponding directories in `local_runs/qwen/`.
 3. Run `python src/verify_language_replay.py` from the root. It checks the complete row records and every NPZ field, including shape, dtype and NaNs in matching unused fit slots. It checks the arrays themselves, independent of zip metadata.
 
 For a shorter hands-on check on the reference GPU, set `check_live_batch = True` in section 3 of the Chinese research log. It follows the first eight prompts through the tokenizer, the block-14 hook and the candidate logits, and compares the computed values with the reference batch. Section 8 of the log also exposes the three full replay calls and verifier in one cell.
