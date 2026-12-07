@@ -2,10 +2,10 @@
 
 Start with the [English research notebook](../notebooks/EN_Exploration.ipynb). The [Chinese research notebook](../notebooks/CN_Exploration.ipynb) follows the questions and findings, and the [Chinese experiment log](../notebooks/CN_Experiment_Log.ipynb) records the implementation and numerical checks. All three use the same saved experiments.
 
-To reproduce the [official 1.0 portfolio](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/portfolio-v1.0.0), clone the tagged snapshot and run the commands below from its root. The vision sections use the [archived per-image arrays](../research_history/vision_models/study/) and [shared NumPy code](../src/vision_readout.py).
+To reproduce the [official 1.0 portfolio](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/v1.0.0), clone the tagged snapshot and run the commands below from its root. The vision sections use the [archived per-image arrays](../research_history/vision_models/study/) and [shared NumPy code](../src/vision_readout.py).
 
 ```sh
-git clone --branch portfolio-v1.0.0 https://github.com/edwardwwwy/RepresentationGeo.git
+git clone --branch v1.0.0 https://github.com/edwardwwwy/RepresentationGeo.git
 cd RepresentationGeo
 ```
 
@@ -72,6 +72,7 @@ The bundle includes the tracked data, code, reachable history, branches present 
 | Archived bilingual language-only portfolio | `language-geometry-v2.0-final` |
 | Earlier Qwen V2.0 checkpoint and its original Chinese materials | [`language-geometry-v2.0.0`](https://github.com/edwardwwwy/RepresentationGeo/tree/language-geometry-v2.0.0) |
 | Visual studies, including the original complete DeiT layout | `a9b6efd093494f1df376059f266a31f1260cb336` |
-| Visual-stage checkpoints, and the earlier exploratory archive | `v1.0.0`, `v2.0.0`, `v0.1.0-research-archive` |
+| Early visual geometry study | [`vision-v1.0.0`](https://github.com/edwardwwwy/RepresentationGeo/tree/vision-v1.0.0) |
+| Later visual checkpoint and earlier exploratory archive | `v2.0.0`, `v0.1.0-research-archive` |
 
-The earlier stages used their own version numbers. In particular, `v1.0.0` identifies the [visual study](../research_history/vision_models/README.md). The combined language and vision portfolio starts at `portfolio-v1.0.0`.
+If an older local clone still resolves `v1.0.0` to the visual study, refresh that tag with `git fetch origin +refs/tags/v1.0.0:refs/tags/v1.0.0`.

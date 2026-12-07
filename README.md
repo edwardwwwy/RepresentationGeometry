@@ -6,7 +6,7 @@ Neural networks represent text and images as high-dimensional vectors. This proj
 
 The language and vision experiments combine geometric measurements with controlled interventions on pretrained models. They study directions, subspaces and the relationship between hidden states and model outputs.
 
-**[Read the research notebook →](notebooks/EN_Exploration.ipynb)** · [Portfolio release 1.0](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/portfolio-v1.0.0)
+**[Read the research notebook →](notebooks/EN_Exploration.ipynb)** · [Release 1.0](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/v1.0.0)
 
 ## Language models — directions and reuse
 
