@@ -2,7 +2,12 @@
 
 Start with the [English research notebook](../notebooks/EN_Exploration.ipynb). The [Chinese research notebook](../notebooks/CN_Exploration.ipynb) follows the questions and findings, and the [Chinese experiment log](../notebooks/CN_Experiment_Log.ipynb) records the implementation and numerical checks. All three use the same saved experiments.
 
-The commands below run from the repository root on `main`. The vision sections use the [archived per-image arrays](../research_history/vision_models/study/) and [shared NumPy code](../src/vision_readout.py). The [V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) preserves the earlier language portfolio with its original paths and instructions.
+To reproduce the [official 1.0 portfolio](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/portfolio-v1.0.0), clone the tagged snapshot and run the commands below from its root. The vision sections use the [archived per-image arrays](../research_history/vision_models/study/) and [shared NumPy code](../src/vision_readout.py).
+
+```sh
+git clone --branch portfolio-v1.0.0 https://github.com/edwardwwwy/RepresentationGeo.git
+cd RepresentationGeo
+```
 
 ## Read and execute offline
 
@@ -10,13 +15,13 @@ Using Python 3.13, install `requirements.txt` and open any of the three notebook
 
 ```sh
 python -m pip install -r requirements.txt
-python -m ipykernel install --user --name reprgeo-language --display-name "RepresentationGeo V2"
+python -m ipykernel install --user --name reprgeo-language --display-name "Representation Geometry"
 python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=reprgeo-language --output-dir=local_runs/notebooks notebooks/EN_Exploration.ipynb "notebooks/CN_Exploration.ipynb" "notebooks/CN_Experiment_Log.ipynb"
 ```
 
 Nbconvert writes executed copies under `local_runs/notebooks/`. Rebuild the README figure with `python src/plot_age_interventions.py`.
 
-To regenerate the two example PNGs on `main` from the source images and archived masks, use the [original vision environment](../research_history/vision_models/requirements.txt) and run `python src/plot_vision_examples.py --data-root <torchvision-data-directory>` from the repository root. Add `--download` to populate a fresh data directory. [Sample selection and plotting code](../src/plot_vision_examples.py)
+To regenerate the two example PNGs from the source images and archived masks, use the [original vision environment](../research_history/vision_models/requirements.txt) and run `python src/plot_vision_examples.py --data-root <torchvision-data-directory>` from the repository root. Add `--download` to populate a fresh data directory. [Sample selection and plotting code](../src/plot_vision_examples.py)
 
 ## Replay from pretrained weights
 
@@ -38,7 +43,7 @@ The loader obtains about 3.1 GB of public Qwen weights and tokenizer files on fi
 
 The `rows.json` order is the prompt axis. In `scores.npz`, `opposite` indexes the opposite question on the same fact. The stored `margin` is the higher-end person's logit minus the lower-end person's logit. [Shared readout code](../src/language_readout.py) orients each edit towards the answer to the opposite question. The complete record includes fit prompts, explicit controls, ties and negative results. In stage three only clean states/scores were recorded on fitting rows; other arms have NaN or −1 placeholders there. The reversed sign-flip controls in the age discussion were a post-hoc check. Sources for the pre-outcome decisions are linked in the notebooks.
 
-## What was verified for V2.0
+## Historical verification of the language-only V2.0 checkpoint
 
 The [portfolio content commit](https://github.com/edwardwwwy/RepresentationGeo/commit/73518d7d4a1f67b55d9e2a2fc7967263819bf117) was checked in a fresh clone.
 
@@ -50,7 +55,7 @@ The [portfolio content commit](https://github.com/edwardwwwy/RepresentationGeo/c
 | Technical log and cover figure | The log’s optional eight-prompt check matched the saved block-14 states and candidate margins. Rebuilding the README figure reproduced its SHA-256, `344384858fb8dcc0713171f5f36d412edc1c6b38f4e568da9e79ad5219060f49`. |
 | History and data | A separate clone restored from a self-contained Git bundle passed `git fsck --full --strict`. The four pre-existing annotated tags resolved to their original objects and commits. The seven visual notebooks matched their original Git blobs. |
 
-## Release archive and history
+## Earlier research checkpoints
 
 The [final V2.0 release](https://github.com/edwardwwwy/RepresentationGeo/releases/tag/language-geometry-v2.0-final) includes a Git bundle and `SHA256SUMS.txt`. Compare the downloaded bundle with the listed SHA-256, then recover it without contacting GitHub:
 
@@ -64,11 +69,9 @@ The bundle includes the tracked data, code, reachable history, branches present 
 
 | Snapshot | Git ref |
 | --- | --- |
-| Final bilingual V2.0 portfolio | **`language-geometry-v2.0-final`** |
+| Archived bilingual language-only portfolio | `language-geometry-v2.0-final` |
 | Earlier Qwen V2.0 checkpoint and its original Chinese materials | [`language-geometry-v2.0.0`](https://github.com/edwardwwwy/RepresentationGeo/tree/language-geometry-v2.0.0) |
 | Visual studies, including the original complete DeiT layout | `a9b6efd093494f1df376059f266a31f1260cb336` |
 | Visual-stage checkpoints, and the earlier exploratory archive | `v1.0.0`, `v2.0.0`, `v0.1.0-research-archive` |
 
-These names preserve the ordering of the actual Git history. Use the language-prefixed final tag for the portfolio. The [V1.0-stage visual notebooks](../research_history/vision_models/README.md) and their historical refs remain available.
-
-`main` serves the reviewed portfolio. The separate `codex/functional-geometry` branch starts at this final commit for any later work on metrics or paper replications. Future Chinese research narratives can link to their corresponding executable technical logs and reuse the same calculation code. Ordinary exploratory commits can stay on that branch until a later presentation is deliberately selected.
+The earlier stages used their own version numbers. In particular, `v1.0.0` identifies the [visual study](../research_history/vision_models/README.md). The combined language and vision portfolio starts at `portfolio-v1.0.0`.
